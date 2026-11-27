@@ -41,8 +41,8 @@
   - _Requisitos: R7_
   - notas: Criados `TelaBase.desenharFundo()` (`Imagem.FUNDO` em 0,0, com batch próprio) e `tocarSelecionar()`; Menu, Nova partida e Ranking chamam `desenharFundo()` antes dos textos. Som "selecionar": Menu nas teclas 1-4 fora da confirmação de limpeza; Nova partida em cima/baixo na etapa da dificuldade e ao iniciar; Ranking ao sair (Enter/Esc). Nenhum som ao digitar/apagar o nome. Todos os critérios de R7 são de verificação manual: sem teste automatizado (telas dependem de OpenGL), então não há red/green; o check.sh garante só compilação e que nada quebrou. Não verificado em janela. Decisões fora da spec: a tecla 3 (pedir limpeza) toca o som por ser escolher uma opção; Enter que só avança do nome para a dificuldade e Esc não tocam.
 
-- [ ] 7. Aceitar a semente reproduzível `-Dmissaomarte.semente=N`
-  - status: review
+- [x] 7. Aceitar a semente reproduzível `-Dmissaomarte.semente=N`
+  - status: done
   - `Semente` com TDD (`SementeTest`: reprodução com duas sessões, ausente, inválido com aviso); `Lwjgl3Launcher` usa `Semente.random(...)`; `lwjgl3/build.gradle` repassa `-Pmissaomarte.semente` ao `run`.
   - Conferir: duas aberturas com `./gradlew :lwjgl3:run -Pmissaomarte.semente=42` mostram o mesmo mapa; valor inválido avisa e abre normalmente.
   - _Requisitos: R8, R9_
