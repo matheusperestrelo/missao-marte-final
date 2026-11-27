@@ -3,6 +3,7 @@ package missaomarte.gdx.visual;
 import java.util.Optional;
 
 import missaomarte.domain.Posicao;
+import missaomarte.gdx.catalogo.Som;
 
 /**
  * Efeitos visuais da partida que duram no tempo: a explosão (4 quadros de
@@ -18,9 +19,12 @@ public class EfeitosPartida {
     private float tempoExplosao;
     private boolean destruicaoPendente;
     private boolean naveDestruida;
+    private Som somFinal;
+    private boolean caixaMostrada;
 
     /** Recebe a reação de um turno; uma colisão nova reinicia a explosão. */
     public void receber(ReacaoTurno reacao) {
+        reacao.somFinal().ifPresent(som -> somFinal = som);
         Optional<Posicao> explosao = reacao.explosao();
         if (explosao.isPresent()) {
             celulaExplosao = explosao.get();
@@ -59,5 +63,28 @@ public class EfeitosPartida {
     /** Falso depois que a explosão de uma nave destruída termina. */
     public boolean naveVisivel() {
         return !naveDestruida;
+    }
+
+    /**
+     * A caixa final só aparece com a partida terminada, a posição desenhada já na lógica
+     * e a explosão do último turno acabada. O primeiro quadro em que fica visível libera
+     * o som final ({@link #consumirSomFinal()}).
+     */
+    public boolean caixaVisivel(boolean partidaTerminada, boolean movimentoChegou) {
+        boolean visivel = partidaTerminada && movimentoChegou && celulaExplosao == null;
+        if (visivel) {
+            caixaMostrada = true;
+        }
+        return visivel;
+    }
+
+    /** Som de vitória ou derrota, devolvido uma única vez depois que a caixa ficou visível. */
+    public Optional<Som> consumirSomFinal() {
+        if (!caixaMostrada || somFinal == null) {
+            return Optional.empty();
+        }
+        Optional<Som> som = Optional.of(somFinal);
+        somFinal = null;
+        return som;
     }
 }

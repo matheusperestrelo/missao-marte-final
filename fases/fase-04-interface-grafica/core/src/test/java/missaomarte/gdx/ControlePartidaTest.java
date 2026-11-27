@@ -377,4 +377,23 @@ class ControlePartidaTest {
         assertEquals("Pontos: 29", c.estado().get(3));
         assertEquals("Movimentos: 1", c.estado().get(7));
     }
+
+    // ---------- R5.2: causa da derrota ----------
+
+    @Test
+    @DisplayName("R5.2 a causa guarda 'Nave destruída' na derrota e fica vazia antes do fim e na vitória")
+    void r5_2_causaDaDerrota() {
+        ControlePartida c = controle(missaoDeDerrota());
+        assertEquals(Optional.empty(), c.causa());
+        jogar(c, Acao.DIREITA);
+        assertEquals(Optional.empty(), c.causa());
+        jogar(c, Acao.EMBARCAR, Acao.EMBARCAR);
+        assertEquals(Optional.of("Nave destruída"), c.causa());
+        c.tecla(Optional.empty());
+        assertEquals(Optional.of("Nave destruída"), c.causa(), "tecla ignorada não apaga a causa");
+
+        ControlePartida v = controle(missaoDeVitoria());
+        vencer(v);
+        assertEquals(Optional.empty(), v.causa());
+    }
 }

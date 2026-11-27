@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.Align;
 
 import missaomarte.gdx.ControlePartida;
 import missaomarte.gdx.DestinoFim;
+import missaomarte.gdx.HudRenderer;
 import missaomarte.gdx.MapaGeometria;
 import missaomarte.gdx.MapeadorTeclas;
 import missaomarte.gdx.MissaoMarteGame;
@@ -42,6 +43,7 @@ public class TelaPartida extends TelaBase {
     private final MapeadorTeclas mapeador = new MapeadorTeclas();
     private final MapaGeometria geometria;
     private final MundoRenderer mundo;
+    private final HudRenderer hud;
     private final RelogioAnimacao relogio = new RelogioAnimacao();
     private final DirecaoVisual direcao = new DirecaoVisual();
     private final MovimentoSuave movimento = new MovimentoSuave();
@@ -52,6 +54,7 @@ public class TelaPartida extends TelaBase {
         this.controle = controle;
         this.geometria = MapaGeometria.de(controle.sessao().getMissao().getMapa(), ORIGEM_X, ORIGEM_Y, LADO);
         this.mundo = new MundoRenderer(game.getRecursos(), geometria);
+        this.hud = new HudRenderer(game, geometria);
     }
 
     @Override
@@ -64,7 +67,9 @@ public class TelaPartida extends TelaBase {
                     return false;
                 }
                 if (keycode == Keys.ENTER || keycode == Keys.NUMPAD_ENTER) {
-                    navegar(controle.enter());
+                    if (caixaVisivel()) {
+                        navegar(controle.enter());
+                    }
                     return true;
                 }
                 controle.tecla(mapeador.acao(keycode));
@@ -82,6 +87,13 @@ public class TelaPartida extends TelaBase {
         ReacaoTurno reacao = ReacaoTurno.de(turno, controle.sessao().getMissao().getNave().posicao());
         reacao.efeito().ifPresent(som -> game.getRecursos().som(som).play());
         efeitos.receber(reacao);
+        if (controle.terminada()) {
+            game.getMusica().aoTerminarPartida();
+        }
+    }
+
+    private boolean caixaVisivel() {
+        return efeitos.caixaVisivel(controle.terminada(), movimento.todosChegaram());
     }
 
     private void navegar(DestinoFim destino) {
@@ -110,6 +122,11 @@ public class TelaPartida extends TelaBase {
         mundo.desenhar(batch, controle.sessao().getMissao(), movimento, relogio, direcao, efeitos);
         batch.end();
         desenharTextos();
+        if (caixaVisivel()) {
+            efeitos.consumirSomFinal().ifPresent(som -> game.getRecursos().som(som).play());
+            hud.desenharCaixaFinal(controle.resumo(), controle.sessao().getMissao().getTotal(),
+                    controle.causa(), controle.entrouNoRanking());
+        }
     }
 
     private void desenharGrade() {
@@ -149,9 +166,6 @@ public class TelaPartida extends TelaBase {
         }
         if (controle.alerta().isPresent()) {
             y -= escrever(controle.alerta().get(), PAINEL_X, y, PAINEL_LARGURA, Align.left, Color.YELLOW, 1f) + 8;
-        }
-        if (controle.linhaFim().isPresent()) {
-            escrever(controle.linhaFim().get(), PAINEL_X, y - 6, PAINEL_LARGURA, Align.left, Color.CYAN, 1.1f);
         }
         escrever("W/A/S/D ou setas movem · E embarca · Q ou Esc sai", PAINEL_X, 70, PAINEL_LARGURA,
                 Align.left, Color.GRAY, 1f);

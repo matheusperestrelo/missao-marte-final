@@ -11,6 +11,8 @@ import missaomarte.application.ResultadoTurno;
 import missaomarte.application.ResumoPartida;
 import missaomarte.application.ranking.RankingException;
 import missaomarte.application.ranking.RankingService;
+import missaomarte.gdx.visual.ReacaoTurno;
+import missaomarte.gdx.visual.TextoCaixaFinal;
 
 /**
  * Controle da tela da Partida, sem libGDX. A regra do jogo continua na
@@ -19,7 +21,7 @@ import missaomarte.application.ranking.RankingService;
  */
 public class ControlePartida {
 
-    public static final String CONTINUAR = "Pressione Enter para continuar";
+    public static final String CONTINUAR = TextoCaixaFinal.CONTINUAR;
     public static final String ERRO_AO_SALVAR = "Não foi possível salvar o ranking: ";
 
     private final GameSession sessao;
@@ -31,6 +33,7 @@ public class ControlePartida {
     private boolean registrou;
     private boolean entrou;
     private String erroRanking;
+    private Optional<String> causa = Optional.empty();
 
     public ControlePartida(GameSession sessao, RankingService ranking) {
         this.sessao = sessao;
@@ -49,6 +52,7 @@ public class ControlePartida {
         }
         ResultadoTurno turno = sessao.jogar(acao.get());
         ultimoResultado = Optional.of(turno);
+        ReacaoTurno.de(turno, sessao.getMissao().getNave().posicao()).causa().ifPresent(c -> causa = Optional.of(c));
         if (abandonada()) {
             return;
         }
@@ -78,6 +82,11 @@ public class ControlePartida {
     /** Resultado do último turno executado; vazio se a última tecla foi ignorada (nenhum turno rodou). */
     public Optional<ResultadoTurno> ultimoResultado() {
         return ultimoResultado;
+    }
+
+    /** Causa da derrota ("Nave destruída" ou "Pontuação zerada"); vazia antes do fim e na vitória. */
+    public Optional<String> causa() {
+        return causa;
     }
 
     public boolean abandonada() {

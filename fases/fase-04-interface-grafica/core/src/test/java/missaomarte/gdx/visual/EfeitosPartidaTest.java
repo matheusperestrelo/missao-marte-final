@@ -15,6 +15,7 @@ import missaomarte.application.EventoJogo;
 import missaomarte.application.ResultadoTurno;
 import missaomarte.application.TipoEvento;
 import missaomarte.domain.Posicao;
+import missaomarte.gdx.catalogo.Som;
 
 class EfeitosPartidaTest {
 
@@ -97,5 +98,51 @@ class EfeitosPartidaTest {
         efeitos.receber(reacao(CELULA, TipoEvento.MOVIMENTO));
         assertEquals(Optional.empty(), efeitos.explosao());
         assertTrue(efeitos.naveVisivel());
+    }
+
+    @Test
+    @DisplayName("R5.5 a caixa só aparece com a partida terminada, o movimento chegado e sem explosão")
+    void r5_5_caixaEsperaMovimentoEExplosao() {
+        EfeitosPartida efeitos = new EfeitosPartida();
+        efeitos.receber(reacao(CELULA, TipoEvento.COLISAO, TipoEvento.DERROTA_NAVE_DESTRUIDA));
+
+        assertFalse(efeitos.caixaVisivel(true, true), "explosão ainda tocando");
+        efeitos.avancar(0.4f);
+        assertFalse(efeitos.caixaVisivel(true, false), "posição desenhada ainda não chegou");
+        assertFalse(efeitos.caixaVisivel(false, true), "partida não terminou");
+        assertTrue(efeitos.caixaVisivel(true, true));
+    }
+
+    @Test
+    @DisplayName("R5.5 sem explosão, a caixa aparece assim que o movimento chega")
+    void r5_5_caixaSemExplosao() {
+        EfeitosPartida efeitos = new EfeitosPartida();
+        efeitos.receber(reacao(CELULA, TipoEvento.MOVIMENTO, TipoEvento.VITORIA));
+        assertFalse(efeitos.caixaVisivel(true, false));
+        assertTrue(efeitos.caixaVisivel(true, true));
+    }
+
+    @Test
+    @DisplayName("R5.7 o som final toca uma única vez, só quando a caixa fica visível")
+    void r5_7_somFinalUmaVez() {
+        EfeitosPartida efeitos = new EfeitosPartida();
+        efeitos.receber(reacao(CELULA, TipoEvento.MOVIMENTO, TipoEvento.VITORIA));
+
+        assertEquals(Optional.empty(), efeitos.consumirSomFinal(), "caixa ainda não visível");
+        efeitos.caixaVisivel(true, false);
+        assertEquals(Optional.empty(), efeitos.consumirSomFinal());
+        efeitos.caixaVisivel(true, true);
+        assertEquals(Optional.of(Som.VITORIA), efeitos.consumirSomFinal());
+        efeitos.caixaVisivel(true, true);
+        assertEquals(Optional.empty(), efeitos.consumirSomFinal());
+    }
+
+    @Test
+    @DisplayName("R5.7 a derrota toca o som de derrota")
+    void r5_7_somDeDerrota() {
+        EfeitosPartida efeitos = new EfeitosPartida();
+        efeitos.receber(reacao(CELULA, TipoEvento.MOVIMENTO, TipoEvento.DERROTA_PONTUACAO_ZERADA));
+        efeitos.caixaVisivel(true, true);
+        assertEquals(Optional.of(Som.DERROTA), efeitos.consumirSomFinal());
     }
 }
