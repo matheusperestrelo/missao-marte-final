@@ -1,11 +1,11 @@
 # Tarefas: fase4-interface-grafica
 
 - [ ] 1. Desenhar a partida pelo `MundoRenderer`, com base, inimigos e propulsor animados e a nave girando pela direção
-  - status: todo
+  - status: review
   - Fatia vertical: `RelogioAnimacao` e `DirecaoVisual` com TDD em `gdx/visual/`; `ControlePartida` guarda `ultimaAcao()`; `MundoRenderer` assume o desenho do mapa que a spec 15 deixou na `TelaPartida` (terreno, elementos pelo símbolo, nave por último com propulsor atrás, girados).
   - Conferir na janela: animações em laço, nave começa para cima, gira a cada movimento (também na borda), `E` não gira.
   - _Requisitos: R1, R9_
-  - notas:
+  - notas: Criados `RelogioAnimacao`, `DirecaoVisual` (testes R1.2, R1.3, R1.4), `ControlePartida.ultimaAcao()` (guarda também a tecla ignorada, vazia) e `MundoRenderer`; a `TelaPartida` perdeu o desenho do mapa e só repassa delta, relógio e direção. Desvio do design: como `MovimentoSuave` e `EfeitosPartida` são das tarefas 2 e 3, `MundoRenderer.desenhar(batch, missao, relogio, direcao)` usa a posição lógica e não desenha explosão; o construtor recebe `Recursos` e `MapaGeometria`. Propulsor desenhado antes da nave, com a mesma rotação. Parte manual (animação, giro, borda, `E`) não verificada em janela; R1.1 e R1.5 por revisão.
 
 - [ ] 2. Fazer a nave e os inimigos deslizarem entre as células sem a lógica esperar o desenho
   - status: todo

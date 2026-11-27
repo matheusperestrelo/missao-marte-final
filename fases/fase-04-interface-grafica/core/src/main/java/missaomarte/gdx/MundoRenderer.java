@@ -1,0 +1,78 @@
+package missaomarte.gdx;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+
+import missaomarte.domain.ElementoMapa;
+import missaomarte.domain.Missao;
+import missaomarte.domain.TipoElemento;
+import missaomarte.gdx.catalogo.Imagem;
+import missaomarte.gdx.visual.DirecaoVisual;
+import missaomarte.gdx.visual.RelogioAnimacao;
+
+/**
+ * Desenha o mapa da partida: terreno, elementos e nave. Só desenha; a decisão de
+ * quadro e de rotação vem do {@link RelogioAnimacao} e da {@link DirecaoVisual}.
+ * O batch precisa estar entre {@code begin()} e {@code end()}.
+ */
+public class MundoRenderer {
+
+    private final Recursos recursos;
+    private final MapaGeometria geometria;
+
+    public MundoRenderer(Recursos recursos, MapaGeometria geometria) {
+        this.recursos = recursos;
+        this.geometria = geometria;
+    }
+
+    public void desenhar(SpriteBatch batch, Missao missao, RelogioAnimacao relogio, DirecaoVisual direcao) {
+        float lado = geometria.lado();
+        int n = geometria.celulasPorLado();
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                batch.draw(recursos.quadro(Imagem.TERRENO, 0),
+                        geometria.origemX() + i * lado, geometria.origemY() + j * lado, lado, lado);
+            }
+        }
+        ElementoMapa nave = null;
+        for (ElementoMapa elemento : emOrdemDeDesenho(missao)) {
+            if (elemento.tipo() == TipoElemento.NAVE) {
+                nave = elemento;
+            } else {
+                desenharElemento(batch, Imagem.doSimbolo(elemento.simbolo()), elemento, relogio, 0f);
+            }
+        }
+        if (nave != null) {
+            // Propulsor atrás da nave, girando junto com ela.
+            desenharElemento(batch, Imagem.PROPULSOR, nave, relogio, direcao.graus());
+            desenharElemento(batch, Imagem.NAVE, nave, relogio, direcao.graus());
+        }
+    }
+
+    // Base primeiro; a nave é desenhada por último, fora deste laço.
+    private static List<ElementoMapa> emOrdemDeDesenho(Missao missao) {
+        List<ElementoMapa> ordem = new ArrayList<>(missao.elementos());
+        ordem.sort((a, b) -> Integer.compare(camada(a.tipo()), camada(b.tipo())));
+        return ordem;
+    }
+
+    private static int camada(TipoElemento tipo) {
+        if (tipo == TipoElemento.BASE) {
+            return 0;
+        }
+        return tipo == TipoElemento.NAVE ? 2 : 1;
+    }
+
+    private void desenharElemento(SpriteBatch batch, Imagem imagem, ElementoMapa elemento,
+                                  RelogioAnimacao relogio, float graus) {
+        int quadro = imagem.emLaco() ? relogio.quadroEmLaco(imagem.quadros(), RelogioAnimacao.LACO) : 0;
+        TextureRegion regiao = recursos.quadro(imagem, quadro);
+        float lado = geometria.lado();
+        float x = geometria.x(elemento.posicao().x());
+        float y = geometria.y(elemento.posicao().y());
+        batch.draw(regiao, x, y, lado / 2f, lado / 2f, lado, lado, 1f, 1f, graus);
+    }
+}

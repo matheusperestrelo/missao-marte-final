@@ -25,6 +25,7 @@ public class ControlePartida {
     private final GameSession sessao;
     private final RankingService ranking;
 
+    private Optional<Acao> ultimaAcao = Optional.empty();
     private List<String> mensagens = List.of();
     private boolean registrou;
     private boolean entrou;
@@ -40,6 +41,7 @@ public class ControlePartida {
      * encerrada não fazem nada: nenhum turno é gasto e nada é registrado.
      */
     public void tecla(Optional<Acao> acao) {
+        ultimaAcao = acao;
         if (acao.isEmpty() || terminada() || abandonada()) {
             return;
         }
@@ -63,6 +65,11 @@ public class ControlePartida {
             default:
                 return DestinoFim.NENHUM;
         }
+    }
+
+    /** Última ação recebida por {@link #tecla}, vazia se a tecla foi ignorada; o desenho a usa para girar a nave. */
+    public Optional<Acao> ultimaAcao() {
+        return ultimaAcao;
     }
 
     public boolean abandonada() {

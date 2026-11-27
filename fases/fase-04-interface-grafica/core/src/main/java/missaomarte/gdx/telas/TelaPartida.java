@@ -1,8 +1,5 @@
 package missaomarte.gdx.telas;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.InputProcessor;
@@ -12,16 +9,15 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.utils.Align;
 
-import missaomarte.domain.ElementoMapa;
-import missaomarte.domain.TipoElemento;
 import missaomarte.gdx.ControlePartida;
 import missaomarte.gdx.DestinoFim;
 import missaomarte.gdx.MapaGeometria;
 import missaomarte.gdx.MapeadorTeclas;
 import missaomarte.gdx.MissaoMarteGame;
-import missaomarte.gdx.Recursos;
+import missaomarte.gdx.MundoRenderer;
 import missaomarte.gdx.TelaBase;
-import missaomarte.gdx.catalogo.Imagem;
+import missaomarte.gdx.visual.DirecaoVisual;
+import missaomarte.gdx.visual.RelogioAnimacao;
 
 /**
  * Partida: converte tecla em {@code Acao} (via {@link MapeadorTeclas} e {@link ControlePartida})
@@ -41,11 +37,15 @@ public class TelaPartida extends TelaBase {
     private final ControlePartida controle;
     private final MapeadorTeclas mapeador = new MapeadorTeclas();
     private final MapaGeometria geometria;
+    private final MundoRenderer mundo;
+    private final RelogioAnimacao relogio = new RelogioAnimacao();
+    private final DirecaoVisual direcao = new DirecaoVisual();
 
     public TelaPartida(MissaoMarteGame game, ControlePartida controle) {
         super(game);
         this.controle = controle;
         this.geometria = MapaGeometria.de(controle.sessao().getMissao().getMapa(), ORIGEM_X, ORIGEM_Y, LADO);
+        this.mundo = new MundoRenderer(game.getRecursos(), geometria);
     }
 
     @Override
@@ -62,6 +62,7 @@ public class TelaPartida extends TelaBase {
                     return true;
                 }
                 controle.tecla(mapeador.acao(keycode));
+                direcao.registrar(controle.ultimaAcao());
                 if (controle.abandonada()) {
                     game.irParaMenu();
                 }
@@ -86,24 +87,13 @@ public class TelaPartida extends TelaBase {
 
     @Override
     protected void desenhar(float delta) {
-        List<ElementoMapa> elementos = elementosEmOrdemDeDesenho();
+        relogio.avancar(delta);
         desenharGrade();
-        desenharElementos(elementos);
+        SpriteBatch batch = game.getBatch();
+        batch.begin();
+        mundo.desenhar(batch, controle.sessao().getMissao(), relogio, direcao);
+        batch.end();
         desenharTextos();
-    }
-
-    // Base primeiro, nave por último: a nave aparece por cima do que estiver na mesma célula.
-    private List<ElementoMapa> elementosEmOrdemDeDesenho() {
-        List<ElementoMapa> ordem = new ArrayList<>(controle.sessao().getMissao().elementos());
-        ordem.sort((a, b) -> Integer.compare(camada(a.tipo()), camada(b.tipo())));
-        return ordem;
-    }
-
-    private static int camada(TipoElemento tipo) {
-        if (tipo == TipoElemento.BASE) {
-            return 0;
-        }
-        return tipo == TipoElemento.NAVE ? 2 : 1;
     }
 
     private void desenharGrade() {
@@ -124,26 +114,6 @@ public class TelaPartida extends TelaBase {
                     geometria.origemX() + geometria.larguraGrade(), geometria.origemY() + deslocamento);
         }
         shapes.end();
-    }
-
-    // Terreno em cada célula e, por cima, a imagem de cada elemento escolhida pelo símbolo.
-    private void desenharElementos(List<ElementoMapa> elementos) {
-        SpriteBatch batch = game.getBatch();
-        Recursos recursos = game.getRecursos();
-        float lado = geometria.lado();
-        batch.begin();
-        int n = geometria.celulasPorLado();
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                batch.draw(recursos.quadro(Imagem.TERRENO, 0),
-                        geometria.origemX() + i * lado, geometria.origemY() + j * lado, lado, lado);
-            }
-        }
-        for (ElementoMapa elemento : elementos) {
-            batch.draw(recursos.quadro(Imagem.doSimbolo(elemento.simbolo()), 0),
-                    geometria.x(elemento.posicao().x()), geometria.y(elemento.posicao().y()), lado, lado);
-        }
-        batch.end();
     }
 
     private void desenharTextos() {

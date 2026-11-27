@@ -99,6 +99,21 @@ class ControlePartidaTest {
         assertEquals(new Posicao(1, 0), c.sessao().getMissao().getNave().posicao());
     }
 
+    // ---------- R1.3/R1.4: última ação ----------
+
+    @Test
+    @DisplayName("R1.3 ultimaAcao guarda a última ação recebida, inclusive a ignorada")
+    void r1_3_ultimaAcaoGuardaARecebida() {
+        ControlePartida c = controle(missaoDeVitoria());
+        assertEquals(Optional.empty(), c.ultimaAcao());
+
+        c.tecla(Optional.of(Acao.DIREITA));
+        assertEquals(Optional.of(Acao.DIREITA), c.ultimaAcao());
+
+        c.tecla(Optional.empty());
+        assertEquals(Optional.empty(), c.ultimaAcao());
+    }
+
     // ---------- R4: mensagens e alerta ----------
 
     @Test
