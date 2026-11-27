@@ -16,8 +16,11 @@ import missaomarte.gdx.MapeadorTeclas;
 import missaomarte.gdx.MissaoMarteGame;
 import missaomarte.gdx.MundoRenderer;
 import missaomarte.gdx.TelaBase;
+import missaomarte.application.ResultadoTurno;
 import missaomarte.gdx.visual.DirecaoVisual;
+import missaomarte.gdx.visual.EfeitosPartida;
 import missaomarte.gdx.visual.MovimentoSuave;
+import missaomarte.gdx.visual.ReacaoTurno;
 import missaomarte.gdx.visual.RelogioAnimacao;
 
 /**
@@ -42,6 +45,7 @@ public class TelaPartida extends TelaBase {
     private final RelogioAnimacao relogio = new RelogioAnimacao();
     private final DirecaoVisual direcao = new DirecaoVisual();
     private final MovimentoSuave movimento = new MovimentoSuave();
+    private final EfeitosPartida efeitos = new EfeitosPartida();
 
     public TelaPartida(MissaoMarteGame game, ControlePartida controle) {
         super(game);
@@ -65,12 +69,19 @@ public class TelaPartida extends TelaBase {
                 }
                 controle.tecla(mapeador.acao(keycode));
                 direcao.registrar(controle.ultimaAcao());
+                controle.ultimoResultado().ifPresent(TelaPartida.this::reagir);
                 if (controle.abandonada()) {
                     game.irParaMenu();
                 }
                 return true;
             }
         };
+    }
+
+    private void reagir(ResultadoTurno turno) {
+        ReacaoTurno reacao = ReacaoTurno.de(turno, controle.sessao().getMissao().getNave().posicao());
+        reacao.efeito().ifPresent(som -> game.getRecursos().som(som).play());
+        efeitos.receber(reacao);
     }
 
     private void navegar(DestinoFim destino) {
@@ -92,10 +103,11 @@ public class TelaPartida extends TelaBase {
         movimento.sincronizar(controle.sessao().getMissao().elementos());
         movimento.avancar(delta);
         relogio.avancar(delta);
+        efeitos.avancar(delta);
         desenharGrade();
         SpriteBatch batch = game.getBatch();
         batch.begin();
-        mundo.desenhar(batch, controle.sessao().getMissao(), movimento, relogio, direcao);
+        mundo.desenhar(batch, controle.sessao().getMissao(), movimento, relogio, direcao, efeitos);
         batch.end();
         desenharTextos();
     }

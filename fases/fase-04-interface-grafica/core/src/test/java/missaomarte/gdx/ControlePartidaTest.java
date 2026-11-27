@@ -114,6 +114,22 @@ class ControlePartidaTest {
         assertEquals(Optional.empty(), c.ultimaAcao());
     }
 
+    // ---------- R3: último resultado ----------
+
+    @Test
+    @DisplayName("R3.6 ultimoResultado guarda o turno executado e fica vazio na tecla ignorada")
+    void r3_6_ultimoResultadoVazioNaTeclaIgnorada() {
+        ControlePartida c = controle(missaoDeVitoria());
+        assertEquals(Optional.empty(), c.ultimoResultado());
+
+        c.tecla(Optional.of(Acao.DIREITA));
+        assertTrue(c.ultimoResultado().isPresent());
+        assertFalse(c.ultimoResultado().get().eventos().isEmpty());
+
+        c.tecla(Optional.empty());
+        assertEquals(Optional.empty(), c.ultimoResultado());
+    }
+
     // ---------- R4: mensagens e alerta ----------
 
     @Test

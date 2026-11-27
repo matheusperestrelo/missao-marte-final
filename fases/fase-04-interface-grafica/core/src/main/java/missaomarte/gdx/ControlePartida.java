@@ -26,6 +26,7 @@ public class ControlePartida {
     private final RankingService ranking;
 
     private Optional<Acao> ultimaAcao = Optional.empty();
+    private Optional<ResultadoTurno> ultimoResultado = Optional.empty();
     private List<String> mensagens = List.of();
     private boolean registrou;
     private boolean entrou;
@@ -42,10 +43,12 @@ public class ControlePartida {
      */
     public void tecla(Optional<Acao> acao) {
         ultimaAcao = acao;
+        ultimoResultado = Optional.empty();
         if (acao.isEmpty() || terminada() || abandonada()) {
             return;
         }
         ResultadoTurno turno = sessao.jogar(acao.get());
+        ultimoResultado = Optional.of(turno);
         if (abandonada()) {
             return;
         }
@@ -70,6 +73,11 @@ public class ControlePartida {
     /** Última ação recebida por {@link #tecla}, vazia se a tecla foi ignorada; o desenho a usa para girar a nave. */
     public Optional<Acao> ultimaAcao() {
         return ultimaAcao;
+    }
+
+    /** Resultado do último turno executado; vazio se a última tecla foi ignorada (nenhum turno rodou). */
+    public Optional<ResultadoTurno> ultimoResultado() {
+        return ultimoResultado;
     }
 
     public boolean abandonada() {

@@ -11,6 +11,7 @@ import missaomarte.domain.Missao;
 import missaomarte.domain.TipoElemento;
 import missaomarte.gdx.catalogo.Imagem;
 import missaomarte.gdx.visual.DirecaoVisual;
+import missaomarte.gdx.visual.EfeitosPartida;
 import missaomarte.gdx.visual.MovimentoSuave;
 import missaomarte.gdx.visual.PosicaoVisual;
 import missaomarte.gdx.visual.RelogioAnimacao;
@@ -31,7 +32,7 @@ public class MundoRenderer {
     }
 
     public void desenhar(SpriteBatch batch, Missao missao, MovimentoSuave movimento,
-                          RelogioAnimacao relogio, DirecaoVisual direcao) {
+                          RelogioAnimacao relogio, DirecaoVisual direcao, EfeitosPartida efeitos) {
         float lado = geometria.lado();
         int n = geometria.celulasPorLado();
         for (int i = 0; i < n; i++) {
@@ -48,11 +49,15 @@ public class MundoRenderer {
                 desenharElemento(batch, Imagem.doSimbolo(elemento.simbolo()), elemento, movimento, relogio, 0f);
             }
         }
-        if (nave != null) {
+        if (nave != null && efeitos.naveVisivel()) {
             // Propulsor atrás da nave, girando junto com ela.
             desenharElemento(batch, Imagem.PROPULSOR, nave, movimento, relogio, direcao.graus());
             desenharElemento(batch, Imagem.NAVE, nave, movimento, relogio, direcao.graus());
         }
+        // Explosão por cima de tudo, na célula da colisão (não segue a nave).
+        efeitos.explosao().ifPresent(celula -> batch.draw(
+                recursos.quadro(Imagem.EXPLOSAO, efeitos.quadroExplosao()),
+                geometria.x(celula.x()), geometria.y(celula.y()), lado, lado));
     }
 
     // Base primeiro; a nave é desenhada por último, fora deste laço.
