@@ -381,7 +381,19 @@ class ControlePartidaTest {
     // ---------- R5.2: causa da derrota ----------
 
     @Test
-    @DisplayName("R5.2 a causa guarda 'Nave destruída' na derrota e fica vazia antes do fim e na vitória")
+    @DisplayName("Fase 4 R5.6 Enter leva ao Ranking na vitória e ao Menu na derrota")
+    void r5_6_destinoDoEnter() {
+        ControlePartida v = controle(missaoDeVitoria());
+        vencer(v);
+        assertEquals(DestinoFim.RANKING, v.enter());
+
+        ControlePartida d = controle(missaoDeDerrota());
+        perder(d);
+        assertEquals(DestinoFim.MENU, d.enter());
+    }
+
+    @Test
+    @DisplayName("Fase 4 R5.2 a causa guarda 'Nave destruída' na derrota e fica vazia antes do fim e na vitória")
     void r5_2_causaDaDerrota() {
         ControlePartida c = controle(missaoDeDerrota());
         assertEquals(Optional.empty(), c.causa());

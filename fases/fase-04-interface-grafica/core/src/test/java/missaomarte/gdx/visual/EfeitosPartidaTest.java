@@ -114,6 +114,18 @@ class EfeitosPartidaTest {
     }
 
     @Test
+    @DisplayName("R5.6 Enter só vale com a caixa visível: falso antes do fim, na explosão e com o movimento por chegar")
+    void r5_6_enterSoComCaixaVisivel() {
+        EfeitosPartida efeitos = new EfeitosPartida();
+        assertFalse(efeitos.caixaVisivel(false, true), "antes do fim");
+        efeitos.receber(reacao(CELULA, TipoEvento.COLISAO, TipoEvento.DERROTA_NAVE_DESTRUIDA));
+        assertFalse(efeitos.caixaVisivel(true, true), "explosão tocando");
+        efeitos.avancar(0.4f);
+        assertFalse(efeitos.caixaVisivel(true, false), "movimento por chegar");
+        assertTrue(efeitos.caixaVisivel(true, true), "caixa visível");
+    }
+
+    @Test
     @DisplayName("R5.5 sem explosão, a caixa aparece assim que o movimento chega")
     void r5_5_caixaSemExplosao() {
         EfeitosPartida efeitos = new EfeitosPartida();
