@@ -9,6 +9,9 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.utils.ScreenUtils;
 
+import missaomarte.gdx.catalogo.Imagem;
+import missaomarte.gdx.catalogo.Som;
+
 /**
  * Base das telas: registra o ciclo de vida no log, mantém o viewport e liga
  * e desliga o {@link InputProcessor} em {@code show()} e {@code hide()}.
@@ -41,6 +44,18 @@ public abstract class TelaBase extends ScreenAdapter {
      */
     protected final boolean ativa() {
         return ativa;
+    }
+
+    /** Desenha a imagem de fundo em 0,0, atrás dos textos. Abre e fecha o próprio batch. */
+    protected void desenharFundo() {
+        game.getBatch().begin();
+        game.getBatch().draw(game.getRecursos().textura(Imagem.FUNDO), 0, 0);
+        game.getBatch().end();
+    }
+
+    /** Toca o som "selecionar". */
+    protected void tocarSelecionar() {
+        game.getRecursos().som(Som.SELECIONAR).play();
     }
 
     /**

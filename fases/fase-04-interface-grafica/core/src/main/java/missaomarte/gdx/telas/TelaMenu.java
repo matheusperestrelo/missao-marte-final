@@ -31,6 +31,10 @@ public class TelaMenu extends TelaBase {
                 if (!ativa()) {
                     return false;
                 }
+                boolean opcao = !controle.confirmando() && caractere >= '1' && caractere <= '4';
+                if (opcao) {
+                    tocarSelecionar();
+                }
                 executar(controle.caractere(caractere));
                 return true;
             }
@@ -65,6 +69,7 @@ public class TelaMenu extends TelaBase {
 
     @Override
     protected void desenhar(float delta) {
+        desenharFundo();
         game.getBatch().begin();
         escrever("Missão Marte Unifor", 0, 520, MissaoMarteGame.LARGURA, Align.center, Color.WHITE, 2.2f);
 

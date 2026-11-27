@@ -48,9 +48,11 @@ public class TelaNovaPartida extends TelaBase {
                         formulario.apagar();
                         return true;
                     case Keys.UP:
+                        tocarSeDificuldade();
                         formulario.cima();
                         return true;
                     case Keys.DOWN:
+                        tocarSeDificuldade();
                         formulario.baixo();
                         return true;
                     case Keys.ENTER:
@@ -67,9 +69,16 @@ public class TelaNovaPartida extends TelaBase {
         };
     }
 
+    private void tocarSeDificuldade() {
+        if (formulario.etapa() == Etapa.DIFICULDADE) {
+            tocarSelecionar();
+        }
+    }
+
     private void executar(ResultadoFormulario resultado) {
         switch (resultado) {
             case INICIAR:
+                tocarSelecionar();
                 game.iniciarPartida(formulario.nome(), formulario.selecionada());
                 break;
             case VOLTAR_MENU:
@@ -87,6 +96,7 @@ public class TelaNovaPartida extends TelaBase {
         Color corNome = noNome ? Color.YELLOW : Color.LIGHT_GRAY;
         Color corLista = noNome ? Color.LIGHT_GRAY : Color.YELLOW;
 
+        desenharFundo();
         game.getBatch().begin();
         escrever("Nova partida", 0, 540, MissaoMarteGame.LARGURA, Align.center, Color.WHITE, 2f);
 

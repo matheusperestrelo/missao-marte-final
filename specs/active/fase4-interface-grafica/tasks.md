@@ -36,10 +36,10 @@
   - notas: Criado `TextoHud` (barra, vidasCheias/Vazias, painel, vagasOcupadas/Livres, `RODAPE`, `tempo(long)`) com `TextoHudTest` (R6.1, R6.2, R6.3, R6.4 com relógio manual, R6.6); red visto com stubs (9 de 10 testes falhando por comportamento; o R6.6 passa de saída por ser teste de não-mutação). `HudRenderer.desenhar(sessao, mensagens, alerta)` desenha barra (ícones de vida cheia/vazia, pontos, tempo), painel (textos, ícones de vaga em linhas de 8, mensagens, alerta da Fase 3) e rodapé; a `TelaPartida` perdeu o painel antigo e só chama o HUD. Removidos `TextoPainel`, `TextoPainelTest`, `ControlePartida.estado()`, `linhaFim()` e `CONTINUAR`, com as asserções de `linhaFim()` (5 linhas) e o teste `r4_1_estadoDoPainel` do `ControlePartidaTest` (testavam código removido; nenhum outro teste alterado). `TextoCaixaFinal` agora usa `TextoHud.tempo` (unificação sugerida na tarefa 4). Layout 800x600 por coordenadas fixas (barra y 564-600, mapa em 16,36, painel x 560, rodapé y 24): não verificado em janela, assim como glifos acentuados (R6.5), sobreposição (R6.7) e o painel com mapas grandes (a barra só cabe se o mapa tiver no máximo 11 células por lado; não confirmei o tamanho máximo do formulário). Sem desvios do design.
 
 - [ ] 6. Desenhar o fundo e tocar "selecionar" no Menu, na Nova partida e no Ranking
-  - status: todo
+  - status: review
   - `TelaBase.desenharFundo()` e `tocarSelecionar()`; chamadas nas três telas, sem mudar disposição nem textos; sem som ao digitar ou apagar o nome.
   - _Requisitos: R7_
-  - notas:
+  - notas: Criados `TelaBase.desenharFundo()` (`Imagem.FUNDO` em 0,0, com batch próprio) e `tocarSelecionar()`; Menu, Nova partida e Ranking chamam `desenharFundo()` antes dos textos. Som "selecionar": Menu nas teclas 1-4 fora da confirmação de limpeza; Nova partida em cima/baixo na etapa da dificuldade e ao iniciar; Ranking ao sair (Enter/Esc). Nenhum som ao digitar/apagar o nome. Todos os critérios de R7 são de verificação manual: sem teste automatizado (telas dependem de OpenGL), então não há red/green; o check.sh garante só compilação e que nada quebrou. Não verificado em janela. Decisões fora da spec: a tecla 3 (pedir limpeza) toca o som por ser escolher uma opção; Enter que só avança do nome para a dificuldade e Esc não tocam.
 
 - [ ] 7. Aceitar a semente reproduzível `-Dmissaomarte.semente=N`
   - status: todo
