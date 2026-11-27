@@ -21,8 +21,8 @@
   - _Requisitos: R3, R9_
   - notas: Criados `ReacaoTurno` (R3.1, R3.2, R3.3, R3.4, R3.6, R5.4) e `EfeitosPartida` só com a parte da explosão (R3.3, R3.4, R3.5; `caixaVisivel` e `consumirSomFinal` ficam para a tarefa 4), com TDD: red visto com stubs (10 testes falhando por comportamento) antes da implementação. `ControlePartida.ultimoResultado()` (vazio na tecla ignorada; teste R3.6). `TelaPartida` toca `recursos.som(...)` pelo efeito da reação e repassa a reação ao `EfeitosPartida`; `MundoRenderer.desenhar` recebe `EfeitosPartida`, esconde nave+propulsor quando `naveVisivel()` é falso e desenha a explosão por cima na célula da colisão. `ReacaoTurno` já expõe `somFinal()` e `causa()` (tarefa 4 os usa); `causa()` e `somFinal()` têm teste. Sem desvios do design. Parte manual (sons, explosão com nave visível, sumiço da nave na derrota, teclas durante a explosão) não verificada em janela; R3.7 por inspeção (nenhum import `com.badlogic` em `gdx/visual`).
 
-- [ ] 4. Tocar a música em laço, pausar no fim e mostrar a caixa final com o som de vitória ou derrota
-  - status: review
+- [x] 4. Tocar a música em laço, pausar no fim e mostrar a caixa final com o som de vitória ou derrota
+  - status: done
   - `Trilha`, `ControleMusica`, `TrilhaGdx`, `TextoCaixaFinal` e o resto do `EfeitosPartida` (`caixaVisivel`, `consumirSomFinal`) com TDD; `ControlePartida` guarda a causa; `MissaoMarteGame` liga a música ao Menu; `TelaPartida` ignora `Enter` sem caixa; `HudRenderer` (só a caixa, nesta tarefa).
   - Conferir na janela: música desde o Menu sem recomeçar entre telas; vitória (caixa, som, Top 10, `Enter` → Ranking) e derrota por pontuação e por colisão (caixa depois da explosão, `Enter` → Menu, música volta); abandono mantém a música.
   - _Requisitos: R4, R5, R9_
