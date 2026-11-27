@@ -11,6 +11,8 @@ import missaomarte.domain.Missao;
 import missaomarte.domain.TipoElemento;
 import missaomarte.gdx.catalogo.Imagem;
 import missaomarte.gdx.visual.DirecaoVisual;
+import missaomarte.gdx.visual.MovimentoSuave;
+import missaomarte.gdx.visual.PosicaoVisual;
 import missaomarte.gdx.visual.RelogioAnimacao;
 
 /**
@@ -28,7 +30,8 @@ public class MundoRenderer {
         this.geometria = geometria;
     }
 
-    public void desenhar(SpriteBatch batch, Missao missao, RelogioAnimacao relogio, DirecaoVisual direcao) {
+    public void desenhar(SpriteBatch batch, Missao missao, MovimentoSuave movimento,
+                          RelogioAnimacao relogio, DirecaoVisual direcao) {
         float lado = geometria.lado();
         int n = geometria.celulasPorLado();
         for (int i = 0; i < n; i++) {
@@ -42,13 +45,13 @@ public class MundoRenderer {
             if (elemento.tipo() == TipoElemento.NAVE) {
                 nave = elemento;
             } else {
-                desenharElemento(batch, Imagem.doSimbolo(elemento.simbolo()), elemento, relogio, 0f);
+                desenharElemento(batch, Imagem.doSimbolo(elemento.simbolo()), elemento, movimento, relogio, 0f);
             }
         }
         if (nave != null) {
             // Propulsor atrás da nave, girando junto com ela.
-            desenharElemento(batch, Imagem.PROPULSOR, nave, relogio, direcao.graus());
-            desenharElemento(batch, Imagem.NAVE, nave, relogio, direcao.graus());
+            desenharElemento(batch, Imagem.PROPULSOR, nave, movimento, relogio, direcao.graus());
+            desenharElemento(batch, Imagem.NAVE, nave, movimento, relogio, direcao.graus());
         }
     }
 
@@ -67,12 +70,13 @@ public class MundoRenderer {
     }
 
     private void desenharElemento(SpriteBatch batch, Imagem imagem, ElementoMapa elemento,
-                                  RelogioAnimacao relogio, float graus) {
+                                  MovimentoSuave movimento, RelogioAnimacao relogio, float graus) {
         int quadro = imagem.emLaco() ? relogio.quadroEmLaco(imagem.quadros(), RelogioAnimacao.LACO) : 0;
         TextureRegion regiao = recursos.quadro(imagem, quadro);
         float lado = geometria.lado();
-        float x = geometria.x(elemento.posicao().x());
-        float y = geometria.y(elemento.posicao().y());
+        PosicaoVisual visual = movimento.posicao(elemento);
+        float x = geometria.x(visual.x());
+        float y = geometria.y(visual.y());
         batch.draw(regiao, x, y, lado / 2f, lado / 2f, lado, lado, 1f, 1f, graus);
     }
 }

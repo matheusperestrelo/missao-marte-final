@@ -17,6 +17,7 @@ import missaomarte.gdx.MissaoMarteGame;
 import missaomarte.gdx.MundoRenderer;
 import missaomarte.gdx.TelaBase;
 import missaomarte.gdx.visual.DirecaoVisual;
+import missaomarte.gdx.visual.MovimentoSuave;
 import missaomarte.gdx.visual.RelogioAnimacao;
 
 /**
@@ -40,6 +41,7 @@ public class TelaPartida extends TelaBase {
     private final MundoRenderer mundo;
     private final RelogioAnimacao relogio = new RelogioAnimacao();
     private final DirecaoVisual direcao = new DirecaoVisual();
+    private final MovimentoSuave movimento = new MovimentoSuave();
 
     public TelaPartida(MissaoMarteGame game, ControlePartida controle) {
         super(game);
@@ -87,11 +89,13 @@ public class TelaPartida extends TelaBase {
 
     @Override
     protected void desenhar(float delta) {
+        movimento.sincronizar(controle.sessao().getMissao().elementos());
+        movimento.avancar(delta);
         relogio.avancar(delta);
         desenharGrade();
         SpriteBatch batch = game.getBatch();
         batch.begin();
-        mundo.desenhar(batch, controle.sessao().getMissao(), relogio, direcao);
+        mundo.desenhar(batch, controle.sessao().getMissao(), movimento, relogio, direcao);
         batch.end();
         desenharTextos();
     }

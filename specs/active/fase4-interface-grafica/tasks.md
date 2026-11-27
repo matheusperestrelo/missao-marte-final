@@ -8,11 +8,11 @@
   - notas: Criados `RelogioAnimacao`, `DirecaoVisual` (testes R1.2, R1.3, R1.4), `ControlePartida.ultimaAcao()` (guarda também a tecla ignorada, vazia) e `MundoRenderer`; a `TelaPartida` perdeu o desenho do mapa e só repassa delta, relógio e direção. Desvio do design: como `MovimentoSuave` e `EfeitosPartida` são das tarefas 2 e 3, `MundoRenderer.desenhar(batch, missao, relogio, direcao)` usa a posição lógica e não desenha explosão; o construtor recebe `Recursos` e `MapaGeometria`. Propulsor desenhado antes da nave, com a mesma rotação. Parte manual (animação, giro, borda, `E`) não verificada em janela; R1.1 e R1.5 por revisão.
 
 - [ ] 2. Fazer a nave e os inimigos deslizarem entre as células sem a lógica esperar o desenho
-  - status: todo
+  - status: review
   - `PosicaoVisual` e `MovimentoSuave` com TDD; `MapaGeometria` com `x(float)`/`y(float)` e testes fracionários; `MundoRenderer` passa a usar a posição desenhada.
   - Conferir na janela: teclas rápidas executam todos os turnos, e o desenho alcança sem passar do alvo.
   - _Requisitos: R2, R9_
-  - notas:
+  - notas: Criados `PosicaoVisual` e `MovimentoSuave` (testes R2.1, R2.2, R2.3, incluindo elemento novo e removido) e `MapaGeometria.x(float)`/`y(float)` (teste R2.4); `MundoRenderer.desenhar` passou a receber o `MovimentoSuave` e desenha na posição desenhada; `TelaPartida` sincroniza e avança o movimento a cada quadro. A lógica segue executando o turno na hora (R2.3 vale por construção, sem espera do desenho). Sem desvios do design. Parte manual (teclas rápidas, alcance sem passar do alvo) não verificada em janela. Observação: o teste R2.4 estava com a expectativa errada na 1ª rodada (esqueci o `min`); corrigi o teste novo antes do commit.
 
 - [ ] 3. Responder aos eventos do turno com o efeito sonoro e a explosão
   - status: todo

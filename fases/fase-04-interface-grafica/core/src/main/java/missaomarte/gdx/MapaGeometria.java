@@ -37,6 +37,15 @@ public class MapaGeometria {
         return origemY + (max - celulaY) * lado;
     }
 
+    /** Mesma conversão, para a posição desenhada (fracionária) durante o deslize. */
+    public float x(float celulaX) {
+        return origemX + (celulaX - min) * lado;
+    }
+
+    public float y(float celulaY) {
+        return origemY + (max - celulaY) * lado;
+    }
+
     public float lado() {
         return lado;
     }
