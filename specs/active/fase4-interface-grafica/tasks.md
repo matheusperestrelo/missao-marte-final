@@ -1,7 +1,7 @@
 # Tarefas: fase4-interface-grafica
 
-- [ ] 1. Desenhar a partida pelo `MundoRenderer`, com base, inimigos e propulsor animados e a nave girando pela direção
-  - status: review
+- [x] 1. Desenhar a partida pelo `MundoRenderer`, com base, inimigos e propulsor animados e a nave girando pela direção
+  - status: done
   - Fatia vertical: `RelogioAnimacao` e `DirecaoVisual` com TDD em `gdx/visual/`; `ControlePartida` guarda `ultimaAcao()`; `MundoRenderer` assume o desenho do mapa que a spec 15 deixou na `TelaPartida` (terreno, elementos pelo símbolo, nave por último com propulsor atrás, girados).
   - Conferir na janela: animações em laço, nave começa para cima, gira a cada movimento (também na borda), `E` não gira.
   - _Requisitos: R1, R9_
