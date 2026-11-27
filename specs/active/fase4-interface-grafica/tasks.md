@@ -14,8 +14,8 @@
   - _Requisitos: R2, R9_
   - notas: Criados `PosicaoVisual` e `MovimentoSuave` (testes R2.1, R2.2, R2.3, incluindo elemento novo e removido) e `MapaGeometria.x(float)`/`y(float)` (teste R2.4); `MundoRenderer.desenhar` passou a receber o `MovimentoSuave` e desenha na posição desenhada; `TelaPartida` sincroniza e avança o movimento a cada quadro. A lógica segue executando o turno na hora (R2.3 vale por construção, sem espera do desenho). Sem desvios do design. Parte manual (teclas rápidas, alcance sem passar do alvo) não verificada em janela. Observação: o teste R2.4 estava com a expectativa errada na 1ª rodada (esqueci o `min`); corrigi o teste novo antes do commit.
 
-- [ ] 3. Responder aos eventos do turno com o efeito sonoro e a explosão
-  - status: review
+- [x] 3. Responder aos eventos do turno com o efeito sonoro e a explosão
+  - status: done
   - `ReacaoTurno` e a parte de explosão do `EfeitosPartida` com TDD; a `TelaPartida` toca `recursos.som(...)` e o `MundoRenderer` desenha a explosão por cima; nave some ao fim da explosão na destruição.
   - Conferir na janela: sons de mover, embarcar, entregar e colisão; recusa de embarque sem som; explosão com nave visível; derrota por colisão.
   - _Requisitos: R3, R9_
