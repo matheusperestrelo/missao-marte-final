@@ -179,7 +179,6 @@ class ControlePartidaTest {
         assertEquals(new RankingEntry("Ana", 38, Dificuldade.FACIL, 1, "2026-11-20 14:30:00", 0),
                 repo.entradas.get(0));
         assertTrue(c.entrouNoRanking());
-        assertEquals(Optional.of("Pressione Enter para continuar"), c.linhaFim());
         assertTrue(c.mensagens().contains("Retornando à órbita marciana com todos os passageiros. Missão cumprida!"));
     }
 
@@ -249,7 +248,6 @@ class ControlePartidaTest {
         assertEquals(0, repo.salvamentos);
         assertTrue(repo.entradas.isEmpty());
         assertTrue(c.mensagens().contains("GAME OVER! A nave foi destruída."));
-        assertEquals(Optional.of("Pressione Enter para continuar"), c.linhaFim());
         assertFalse(c.entrouNoRanking());
     }
 
@@ -295,7 +293,6 @@ class ControlePartidaTest {
         assertEquals(DestinoFim.NENHUM, c.enter());
         jogar(c, Acao.DIREITA);
         assertEquals(DestinoFim.NENHUM, c.enter());
-        assertEquals(Optional.empty(), c.linhaFim());
     }
 
     // ---------- R5.6: abandono ----------
@@ -311,7 +308,6 @@ class ControlePartidaTest {
         assertTrue(c.abandonada());
         assertFalse(c.terminada(), "abandono sai direto, sem a tela de fim");
         assertEquals(0, repo.salvamentos);
-        assertEquals(Optional.empty(), c.linhaFim());
         assertEquals(DestinoFim.NENHUM, c.enter());
     }
 
@@ -364,18 +360,6 @@ class ControlePartidaTest {
         vencer(segunda);
         assertEquals(2, repo.salvamentos);
         assertEquals(2, repo.entradas.size());
-    }
-
-    // ---------- estado do painel ----------
-
-    @Test
-    @DisplayName("R4.1 o estado do painel vem da sessão")
-    void r4_1_estadoDoPainel() {
-        ControlePartida c = controle(missaoDeVitoria());
-        jogar(c, Acao.DIREITA);
-
-        assertEquals("Pontos: 29", c.estado().get(3));
-        assertEquals("Movimentos: 1", c.estado().get(7));
     }
 
     // ---------- R5.2: causa da derrota ----------

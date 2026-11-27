@@ -26,7 +26,7 @@ public final class TextoCaixaFinal {
             causa.ifPresent(linhas::add);
         }
         linhas.add("Pontos: " + resumo.pontos());
-        linhas.add("Tempo: " + tempo(resumo.duracaoSegundos()));
+        linhas.add("Tempo: " + TextoHud.tempo(resumo.duracaoSegundos()));
         linhas.add("Movimentos: " + resumo.movimentos());
         linhas.add("Entregues: " + resumo.entregues() + "/" + total);
         if (entrouTop10) {
@@ -34,9 +34,5 @@ public final class TextoCaixaFinal {
         }
         linhas.add(CONTINUAR);
         return linhas;
-    }
-
-    private static String tempo(long segundos) {
-        return String.format("%02d:%02d", segundos / 60, segundos % 60);
     }
 }

@@ -7,7 +7,6 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
-import com.badlogic.gdx.utils.Align;
 
 import missaomarte.gdx.ControlePartida;
 import missaomarte.gdx.DestinoFim;
@@ -33,9 +32,6 @@ public class TelaPartida extends TelaBase {
     private static final float LADO = 48f;
     private static final float ORIGEM_X = 16f;
     private static final float ORIGEM_Y = 36f;
-    private static final float PAINEL_X = 560f;
-    private static final float PAINEL_LARGURA = 230f;
-    private static final float PAINEL_TOPO = 580f;
     private static final Color COR_FUNDO_GRADE = new Color(0.10f, 0.10f, 0.18f, 1f);
     private static final Color COR_LINHA_GRADE = new Color(0.30f, 0.30f, 0.42f, 1f);
 
@@ -121,7 +117,7 @@ public class TelaPartida extends TelaBase {
         batch.begin();
         mundo.desenhar(batch, controle.sessao().getMissao(), movimento, relogio, direcao, efeitos);
         batch.end();
-        desenharTextos();
+        hud.desenhar(controle.sessao(), controle.mensagens(), controle.alerta());
         if (caixaVisivel()) {
             efeitos.consumirSomFinal().ifPresent(som -> game.getRecursos().som(som).play());
             hud.desenharCaixaFinal(controle.resumo(), controle.sessao().getMissao().getTotal(),
@@ -147,27 +143,5 @@ public class TelaPartida extends TelaBase {
                     geometria.origemX() + geometria.larguraGrade(), geometria.origemY() + deslocamento);
         }
         shapes.end();
-    }
-
-    private void desenharTextos() {
-        game.getBatch().begin();
-        desenharPainel();
-        game.getBatch().end();
-    }
-
-    private void desenharPainel() {
-        float y = PAINEL_TOPO;
-        for (String linha : controle.estado()) {
-            y -= escrever(linha, PAINEL_X, y, PAINEL_LARGURA, Align.left, Color.WHITE, 1f) + 8;
-        }
-        y -= 12;
-        for (String mensagem : controle.mensagens()) {
-            y -= escrever(mensagem, PAINEL_X, y, PAINEL_LARGURA, Align.left, Color.LIGHT_GRAY, 1f) + 8;
-        }
-        if (controle.alerta().isPresent()) {
-            y -= escrever(controle.alerta().get(), PAINEL_X, y, PAINEL_LARGURA, Align.left, Color.YELLOW, 1f) + 8;
-        }
-        escrever("W/A/S/D ou setas movem · E embarca · Q ou Esc sai", PAINEL_X, 70, PAINEL_LARGURA,
-                Align.left, Color.GRAY, 1f);
     }
 }

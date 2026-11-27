@@ -12,7 +12,6 @@ import missaomarte.application.ResumoPartida;
 import missaomarte.application.ranking.RankingException;
 import missaomarte.application.ranking.RankingService;
 import missaomarte.gdx.visual.ReacaoTurno;
-import missaomarte.gdx.visual.TextoCaixaFinal;
 
 /**
  * Controle da tela da Partida, sem libGDX. A regra do jogo continua na
@@ -21,7 +20,6 @@ import missaomarte.gdx.visual.TextoCaixaFinal;
  */
 public class ControlePartida {
 
-    public static final String CONTINUAR = TextoCaixaFinal.CONTINUAR;
     public static final String ERRO_AO_SALVAR = "Não foi possível salvar o ranking: ";
 
     private final GameSession sessao;
@@ -99,11 +97,6 @@ public class ControlePartida {
         return resultado == ResultadoPartida.VITORIA || resultado == ResultadoPartida.DERROTA;
     }
 
-    /** Linhas de estado do painel (piloto, vidas, pontos...). */
-    public List<String> estado() {
-        return TextoPainel.estado(sessao);
-    }
-
     /** Mensagens do último turno, mais o erro de gravação do ranking, se houve. */
     public List<String> mensagens() {
         List<String> todas = new ArrayList<>(mensagens);
@@ -115,10 +108,6 @@ public class ControlePartida {
 
     public Optional<String> alerta() {
         return MensagensPainel.alerta(sessao.getMissao(), sessao.isEncerrada());
-    }
-
-    public Optional<String> linhaFim() {
-        return terminada() ? Optional.of(CONTINUAR) : Optional.empty();
     }
 
     public boolean entrouNoRanking() {
