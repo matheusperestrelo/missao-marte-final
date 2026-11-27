@@ -7,8 +7,8 @@
   - _Requisitos: R1, R9_
   - notas: Criados `RelogioAnimacao`, `DirecaoVisual` (testes R1.2, R1.3, R1.4), `ControlePartida.ultimaAcao()` (guarda também a tecla ignorada, vazia) e `MundoRenderer`; a `TelaPartida` perdeu o desenho do mapa e só repassa delta, relógio e direção. Desvio do design: como `MovimentoSuave` e `EfeitosPartida` são das tarefas 2 e 3, `MundoRenderer.desenhar(batch, missao, relogio, direcao)` usa a posição lógica e não desenha explosão; o construtor recebe `Recursos` e `MapaGeometria`. Propulsor desenhado antes da nave, com a mesma rotação. Parte manual (animação, giro, borda, `E`) não verificada em janela; R1.1 e R1.5 por revisão.
 
-- [ ] 2. Fazer a nave e os inimigos deslizarem entre as células sem a lógica esperar o desenho
-  - status: review
+- [x] 2. Fazer a nave e os inimigos deslizarem entre as células sem a lógica esperar o desenho
+  - status: done
   - `PosicaoVisual` e `MovimentoSuave` com TDD; `MapaGeometria` com `x(float)`/`y(float)` e testes fracionários; `MundoRenderer` passa a usar a posição desenhada.
   - Conferir na janela: teclas rápidas executam todos os turnos, e o desenho alcança sem passar do alvo.
   - _Requisitos: R2, R9_
