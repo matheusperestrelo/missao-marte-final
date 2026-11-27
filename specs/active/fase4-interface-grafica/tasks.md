@@ -48,8 +48,8 @@
   - _Requisitos: R8, R9_
   - notas: Criado `gdx/visual/Semente.random(String, Consumer<String>)` com `SementeTest` (R8.1 duas sessões com mesma semente dão o mesmo mapa e as mesmas posições após 5 turnos; R8.2; R8.3 com aviso `Semente inválida: <valor>; usando sorteio`); red visto com stub (3 de 4 falhando por comportamento; o R8.2 passa de saída por ser o comportamento do stub). `Lwjgl3Launcher` usa `Semente.random(System.getProperty("missaomarte.semente"), System.err::println)` e `lwjgl3/build.gradle` repassa `-Pmissaomarte.semente` ao `run`. O valor passa por `trim()` antes do `parseLong` (decisão minha, não prevista). R8.4 (duas aberturas mostram o mesmo mapa; inválido avisa e abre) não verificado em janela. Sem desvios do design. O README com o comando fica na tarefa 8.
 
-- [ ] 8. Escrever o README da Fase 4 e o `docs/fase-04-tutorial.md`
-  - status: review
+- [x] 8. Escrever o README da Fase 4 e o `docs/fase-04-tutorial.md`
+  - status: done
   - README em `fases/fase-04-interface-grafica/README.md` (R10.1) e tutorial em `docs/fase-04-tutorial.md` (R10.2), no padrão de seções do `docs/fase-03-tutorial.md`, citando só arquivos que existem na Fase 4. Só documentação, nenhum código.
   - Commit sugerido: `docs: adiciona readme e tutorial da fase 4`.
   - _Requisitos: R10_
