@@ -1,3 +1,5 @@
+> **Concluída em 2026-11-28.** Diferenças do planejado: o painel antigo da Fase 3 saiu (`TextoPainel`, `ControlePartida.linhaFim()`/`CONTINUAR`/`estado()` e seus testes), substituído pelo HUD e pela caixa final; `TextoCaixaFinal.linhas` recebe também o total de passageiros; o "selecionar" toca também na tecla 3 do Menu e nas setas na ponta da lista, e não toca no `Enter` do nome nem no `Esc` fora do Ranking; a semente passa por `trim()` (sem teste). Ficaram como pendências abertas: painel lateral sem limite de altura, tecla de movimento após o fim ainda gira a nave, "selecionar" da tecla 4 provavelmente inaudível, `ControlePartida` dependendo de `ReacaoTurno` só para a causa, dois testes com ID errado no nome (`ReacaoTurnoTest.r5_4_causa`, `EfeitosPartidaTest.r3_6_semColisaoSemExplosao`), o `design.md` ainda cita `ControlePartida.CONTINUAR` (hoje `TextoCaixaFinal.CONTINUAR`) e `Recursos.quadro()` alocando por chamada.
+
 # Requisitos: fase4-interface-grafica
 
 **Issue:** a criar ("[Fase 4] Interface gráfica") · **Trilha:** C · **Fase:** 4 · **Depende de:** 15 (`fase4-assets-recursos`)
