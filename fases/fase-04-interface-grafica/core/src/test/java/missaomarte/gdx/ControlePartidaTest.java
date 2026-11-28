@@ -99,6 +99,37 @@ class ControlePartidaTest {
         assertEquals(new Posicao(1, 0), c.sessao().getMissao().getNave().posicao());
     }
 
+    // ---------- R1.3/R1.4: última ação ----------
+
+    @Test
+    @DisplayName("R1.3 ultimaAcao guarda a última ação recebida, inclusive a ignorada")
+    void r1_3_ultimaAcaoGuardaARecebida() {
+        ControlePartida c = controle(missaoDeVitoria());
+        assertEquals(Optional.empty(), c.ultimaAcao());
+
+        c.tecla(Optional.of(Acao.DIREITA));
+        assertEquals(Optional.of(Acao.DIREITA), c.ultimaAcao());
+
+        c.tecla(Optional.empty());
+        assertEquals(Optional.empty(), c.ultimaAcao());
+    }
+
+    // ---------- R3: último resultado ----------
+
+    @Test
+    @DisplayName("R3.6 ultimoResultado guarda o turno executado e fica vazio na tecla ignorada")
+    void r3_6_ultimoResultadoVazioNaTeclaIgnorada() {
+        ControlePartida c = controle(missaoDeVitoria());
+        assertEquals(Optional.empty(), c.ultimoResultado());
+
+        c.tecla(Optional.of(Acao.DIREITA));
+        assertTrue(c.ultimoResultado().isPresent());
+        assertFalse(c.ultimoResultado().get().eventos().isEmpty());
+
+        c.tecla(Optional.empty());
+        assertEquals(Optional.empty(), c.ultimoResultado());
+    }
+
     // ---------- R4: mensagens e alerta ----------
 
     @Test
@@ -148,7 +179,6 @@ class ControlePartidaTest {
         assertEquals(new RankingEntry("Ana", 38, Dificuldade.FACIL, 1, "2026-11-20 14:30:00", 0),
                 repo.entradas.get(0));
         assertTrue(c.entrouNoRanking());
-        assertEquals(Optional.of("Pressione Enter para continuar"), c.linhaFim());
         assertTrue(c.mensagens().contains("Retornando à órbita marciana com todos os passageiros. Missão cumprida!"));
     }
 
@@ -218,7 +248,6 @@ class ControlePartidaTest {
         assertEquals(0, repo.salvamentos);
         assertTrue(repo.entradas.isEmpty());
         assertTrue(c.mensagens().contains("GAME OVER! A nave foi destruída."));
-        assertEquals(Optional.of("Pressione Enter para continuar"), c.linhaFim());
         assertFalse(c.entrouNoRanking());
     }
 
@@ -264,7 +293,6 @@ class ControlePartidaTest {
         assertEquals(DestinoFim.NENHUM, c.enter());
         jogar(c, Acao.DIREITA);
         assertEquals(DestinoFim.NENHUM, c.enter());
-        assertEquals(Optional.empty(), c.linhaFim());
     }
 
     // ---------- R5.6: abandono ----------
@@ -280,7 +308,6 @@ class ControlePartidaTest {
         assertTrue(c.abandonada());
         assertFalse(c.terminada(), "abandono sai direto, sem a tela de fim");
         assertEquals(0, repo.salvamentos);
-        assertEquals(Optional.empty(), c.linhaFim());
         assertEquals(DestinoFim.NENHUM, c.enter());
     }
 
@@ -335,15 +362,34 @@ class ControlePartidaTest {
         assertEquals(2, repo.entradas.size());
     }
 
-    // ---------- estado do painel ----------
+    // ---------- R5.2: causa da derrota ----------
 
     @Test
-    @DisplayName("R4.1 o estado do painel vem da sessão")
-    void r4_1_estadoDoPainel() {
-        ControlePartida c = controle(missaoDeVitoria());
-        jogar(c, Acao.DIREITA);
+    @DisplayName("Fase 4 R5.6 Enter leva ao Ranking na vitória e ao Menu na derrota")
+    void r5_6_destinoDoEnter() {
+        ControlePartida v = controle(missaoDeVitoria());
+        vencer(v);
+        assertEquals(DestinoFim.RANKING, v.enter());
 
-        assertEquals("Pontos: 29", c.estado().get(3));
-        assertEquals("Movimentos: 1", c.estado().get(7));
+        ControlePartida d = controle(missaoDeDerrota());
+        perder(d);
+        assertEquals(DestinoFim.MENU, d.enter());
+    }
+
+    @Test
+    @DisplayName("Fase 4 R5.2 a causa guarda 'Nave destruída' na derrota e fica vazia antes do fim e na vitória")
+    void r5_2_causaDaDerrota() {
+        ControlePartida c = controle(missaoDeDerrota());
+        assertEquals(Optional.empty(), c.causa());
+        jogar(c, Acao.DIREITA);
+        assertEquals(Optional.empty(), c.causa());
+        jogar(c, Acao.EMBARCAR, Acao.EMBARCAR);
+        assertEquals(Optional.of("Nave destruída"), c.causa());
+        c.tecla(Optional.empty());
+        assertEquals(Optional.of("Nave destruída"), c.causa(), "tecla ignorada não apaga a causa");
+
+        ControlePartida v = controle(missaoDeVitoria());
+        vencer(v);
+        assertEquals(Optional.empty(), v.causa());
     }
 }

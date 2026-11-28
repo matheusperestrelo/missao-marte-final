@@ -22,6 +22,7 @@ import missaomarte.gdx.telas.TelaMenu;
 import missaomarte.gdx.telas.TelaNovaPartida;
 import missaomarte.gdx.telas.TelaPartida;
 import missaomarte.gdx.telas.TelaRanking;
+import missaomarte.gdx.visual.ControleMusica;
 
 /**
  * Ponto de entrada do libGDX: cria os recursos gráficos compartilhados em
@@ -47,6 +48,7 @@ public class MissaoMarteGame extends Game {
     private ShapeRenderer shapeRenderer;
     private BitmapFont fonte;
     private Recursos recursos;
+    private ControleMusica musica;
 
     public MissaoMarteGame(MissaoFactory fabrica, Random random, Clock clock, RankingService ranking) {
         this.fabrica = fabrica;
@@ -64,6 +66,8 @@ public class MissaoMarteGame extends Game {
         fonte = new BitmapFont();
         recursos = new Recursos();
         recursos.carregar();
+        musica = new ControleMusica(new TrilhaGdx(recursos.musica()));
+        musica.aoAbrirMenu();
         setScreen(new TelaMenu(this));
     }
 
@@ -82,6 +86,7 @@ public class MissaoMarteGame extends Game {
     // ---------- Navegação ----------
 
     public void irParaMenu() {
+        musica.aoAbrirMenu();
         trocarTela(new TelaMenu(this));
     }
 
@@ -152,6 +157,10 @@ public class MissaoMarteGame extends Game {
 
     public ShapeRenderer getShapeRenderer() {
         return shapeRenderer;
+    }
+
+    public ControleMusica getMusica() {
+        return musica;
     }
 
     public Recursos getRecursos() {

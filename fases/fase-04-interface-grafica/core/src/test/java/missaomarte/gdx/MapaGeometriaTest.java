@@ -66,6 +66,16 @@ class MapaGeometriaTest {
     }
 
     @Test
+    @DisplayName("R2.4 posição fracionária mantém a orientação: menor y no topo")
+    void r2_4_fracionario() {
+        assertEquals(16f + 5.5f * 48f, geo.x(0.5f), DELTA);
+        assertEquals(36f + 4.5f * 48f, geo.y(0.5f), DELTA);
+        assertEquals(geo.x(3), geo.x(3f), DELTA);
+        assertEquals(geo.y(-2), geo.y(-2f), DELTA);
+        assertTrue(geo.y(1.5f) < geo.y(1f), "y maior no domínio é mais baixo na tela");
+    }
+
+    @Test
     @DisplayName("funciona com outro tamanho de mapa (limites min e max do domínio)")
     void outroTamanho() {
         MapaGeometria pequena = MapaGeometria.de(new Mapa(1), 0f, 0f, 10f);

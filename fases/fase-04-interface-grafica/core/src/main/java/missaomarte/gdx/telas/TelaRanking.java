@@ -47,6 +47,7 @@ public class TelaRanking extends TelaBase {
                     return false;
                 }
                 if (keycode == Keys.ENTER || keycode == Keys.NUMPAD_ENTER || keycode == Keys.ESCAPE) {
+                    tocarSelecionar();
                     game.irParaMenu();
                     return true;
                 }
@@ -57,6 +58,7 @@ public class TelaRanking extends TelaBase {
 
     @Override
     protected void desenhar(float delta) {
+        desenharFundo();
         game.getBatch().begin();
         float y = 570;
         if (!linhasResumo.isEmpty()) {
