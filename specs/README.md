@@ -12,6 +12,8 @@
 | Ordem | Spec | Issue | Trilha | Depende de | Status | Resumo |
 |---|---|---|---|---|---|---|
 | 17 | fase6-android-build | a criar | C | 14, cliente da Fase 5 (PR #45) | na fila | Fase 6 copiada da Fase 5: troca de APIs da API 26, módulo `android` opcional por SDK com APK de debug, toque mínimo (botões na partida em `ExtendViewport`, Menu, Nova partida com caixa nativa, Ranking, Voltar), servidor no build (`-PservidorPadrao`, padrão `10.0.2.2`), servidor com `SERVER_ADDRESS`/`SERVER_PORT`, JAR fixo e encerramento gracioso |
+| 18 | ajuste-docs-repositorio | a criar | A | 17 | na fila | `docs/arquitetura.md` (diagramas e ADRs da console ao Android) e `README.md` da raiz completo (estrutura, comandos de todas as fases, variáveis, rotas, equipe) |
+| 19 | ajuste-relatorio-final | a criar | A | 18 | na fila | `docs/relatorio-tecnico.md` (2–4 páginas, testes com números reais, participação, seção da Fase 7 marcada para preencher) e `docs/retrospectiva.md` (dificuldades do usuário + rascunho por evidência) |
 
 ## Backlog (planned/)
 
