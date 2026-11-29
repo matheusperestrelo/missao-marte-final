@@ -1,3 +1,5 @@
+> **Concluída em 2026-11-29.** Diferenças do planejado: a Fase 7 foi adiada por decisão do usuário, e os documentos consideram só o que foi implementado até a Fase 6, a atualizar quando a Fase 7 terminar; ficaram `<!-- preencher -->` para o usuário e os integrantes (resultados de QA manual, Kanban, prioridades das melhorias, detalhes das dificuldades, contribuições e comentários pessoais, Fase 7); as contagens de commits e PRs são de antes do merge desta spec; os commits foram feitos só no fim da spec.
+
 # Tarefas: ajuste-relatorio-final
 
 **Issue:** a criar ("Relatório técnico e retrospectiva") · **Depende de:** 18 (`ajuste-docs-repositorio`) · **Branch:** `chore/relatorio-final`
@@ -13,8 +15,8 @@ Pontos de partida: `docs/arquitetura.md` (ajuste 18), os tutoriais das
 fases, as seções de limitações e cortes dos tutoriais, as `notas:` e os
 `reviews/final.md` das specs em `specs/done/`, e o `git log`.
 
-- [ ] 1. Escrever `docs/relatorio-tecnico.md` e `docs/retrospectiva.md`
-  - status: todo
+- [x] 1. Escrever `docs/relatorio-tecnico.md` e `docs/retrospectiva.md`
+  - status: done
   - Não alterar nenhum arquivo fora desses dois. O `check.sh` deve continuar passando. Não inventar fatos: o que não vier do repositório ou deste arquivo fica marcado com `<!-- preencher: ... -->`.
   - **`docs/relatorio-tecnico.md`** (2 a 4 páginas; resumir e linkar `arquitetura.md` e os tutoriais em vez de repetir):
     1. Visão geral do projeto e da evolução por fase.
@@ -40,4 +42,4 @@ fases, as seções de limitações e cortes dos tutoriais, as `notas:` e os
     5. Um campo `<!-- preencher -->` por integrante para comentários pessoais.
   - Commit sugerido: `docs: adiciona relatorio tecnico e retrospectiva`.
   - _Requisitos: nenhum (ajuste)_
-  - notas:
+  - notas: Criados `docs/relatorio-tecnico.md` e `docs/retrospectiva.md`; nenhum outro arquivo alterado além deste `tasks.md`. Números de testes: `bash .workflow/check.sh` em 2026-11-29 (`./gradlew clean build` em cada projeto, JDK 17, tudo passou), somando `tests/failures/errors/skipped` dos XML de `build/test-results/test`: Fase 2 = 75; Fase 3 core = 157; Fase 4 core 221 + tools 18; Fase 5 cliente core 281 + tools 18, servidor 107; Fase 6 cliente core 320 + tools 21, servidor 111 (0 falhas em todos); Fase 1 só compila com `javac` (0 testes). Commits e PRs vêm de `git log` (150 sem merge: 143 Matheus nas duas identidades, 6 João, 1 André; 17 PRs integrados, 16 pelo Matheus e o #38 por Felipepss27). Datas dos PRs: `git log`. Código dos trechos copiado de `fases/fase-06-android`. Retrospectiva: seção 1 só com as quatro dificuldades do usuário, sem detalhes inventados; seções 2 e 3 marcadas "sugestão — revisar". Pendências em `<!-- preencher -->`: resultado do QA manual no celular (Fase 6) e do roteiro manual da Fase 1 (nenhum resultado registrado no repositório), "mover o Kanban todo dia" (o repositório não prova), prioridades de melhorias, detalhes das dificuldades, seção da Fase 7, "Outras contribuições" e comentários pessoais. Sem commit, por combinado (commits no final); `git add` não usado, stage intocado (só `specs/README.md`). Rodada 2 (review 01-r1): corrigido o intervalo de atraso das fases (4 a 13 dias) e a Fase 7 na Sprint 5, restrito o ID do critério aos testes das specs, mensagem de commit completa e "Andre Felipe" explicado como identidade do commit. Sem commit nem `git add`, por combinado. Rodada 3 (review 01-r2): a frase sobre a Fase 7 na Sprint 5 foi removida; os dois documentos dizem, por decisão do usuário ("fase 7 está movida para frente e as documentações serão atualizadas depois de ela terminar, por hora considerar o que já foi implementado"), que a Fase 7, prevista para a Sprint 4, não tinha começado em 29/11 e foi adiada, e que a documentação vale até a Fase 6. Sem sprint ou data nova (`<!-- preencher -->`). `relatorio-tecnico.md`: frase do ID reescrita ("testes dos critérios das specs"). Sem commit nem `git add`, por combinado.

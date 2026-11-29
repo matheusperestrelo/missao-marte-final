@@ -11,7 +11,6 @@
 
 | Ordem | Spec | Issue | Trilha | Depende de | Status | Resumo |
 |---|---|---|---|---|---|---|
-| 19 | ajuste-relatorio-final | a criar | A | 18 | na fila | `docs/relatorio-tecnico.md` (2–4 páginas, testes com números reais, participação, seção da Fase 7 marcada para preencher) e `docs/retrospectiva.md` (dificuldades do usuário + rascunho por evidência) |
 
 ## Backlog (planned/)
 
@@ -44,3 +43,4 @@ aberto. Cada briefing vira specs em `active/` quando a fase for planejada.
 | 16 | fase4-interface-grafica | 2026-11-28 | `MundoRenderer` com animações e nave girando, movimento suave (~12 células/s), um som por turno e explosão por cima, música em laço (pausa no fim, volta no Menu), caixa final, HUD (barra, painel, rodapé), fundo e "selecionar" nas outras telas, semente `-Dmissaomarte.semente=N`; README e `docs/fase-04-tutorial.md` |
 | 17 | fase6-android-build | 2026-11-29 | Fase 6 copiada da Fase 5: troca de APIs da API 26, módulo `android` opcional por SDK com APK de debug, toque mínimo (botões na partida em `ExtendViewport`, Menu, Nova partida com caixa nativa, Ranking, Voltar), servidor no build (`-PservidorPadrao`, padrão `10.0.2.2`), servidor com `SERVER_ADDRESS`/`SERVER_PORT`, JAR fixo e encerramento gracioso; README e `docs/fase-06-tutorial.md` |
 | 18 | ajuste-docs-repositorio | 2026-11-29 | `docs/arquitetura.md` (evolução da Fase 0 à 6, 4 diagramas Mermaid, regras de dependência, 10 ADRs, pontos de extensão da Fase 7) e `README.md` da raiz completo (estrutura, comandos de todas as fases, variáveis, rotas, equipe) (só documentação) |
+| 19 | ajuste-relatorio-final | 2026-11-29 | `docs/relatorio-tecnico.md` (4 páginas em A4, testes com números reais — 452 na Fase 6 —, commits e PRs pelo `git log`, participação, Fase 7 adiada) e `docs/retrospectiva.md` (as quatro dificuldades do usuário + rascunho por evidência marcado como sugestão) (só documentação) |
