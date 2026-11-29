@@ -1,3 +1,5 @@
+> **Concluída em 2026-11-29.** Diferenças do planejado: a coluna github da tabela da equipe no `README.md` ficou com `<!-- preencher -->`, pendente para o usuário; `fase-07-evolucao-livre/` aparece só como marcador, e os pontos de extensão da Fase 7 foram escritos a partir do código, sem consultar o `ESCOPO-PROJETO.md`; os commits foram feitos só no fim da spec.
+
 # Tarefas: ajuste-docs-repositorio
 
 **Issue:** a criar ("Documentação final do repositório") · **Depende de:** 17 (`fase6-android-build`) · **Branch:** `chore/docs-repositorio`
