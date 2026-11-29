@@ -59,6 +59,18 @@ cd fases/fase-05-servidor-ranking/cliente && ./gradlew :lwjgl3:run
 
 No Menu, `4` abre Entrar / criar conta. Detalhes em [fases/fase-05-servidor-ranking/README.md](fases/fase-05-servidor-ranking/README.md) e [docs/fase-05-tutorial.md](docs/fase-05-tutorial.md).
 
+### Fase 6 (Android)
+
+O mesmo jogo num APK de debug, com botões de toque. Precisa de JDK 17 e, para o APK, do Android SDK (plataforma 35, `ANDROID_HOME`). Sem o SDK o módulo Android é ignorado e o desktop segue igual.
+
+```bash
+cd fases/fase-06-android/cliente && ./gradlew :lwjgl3:run                 # desktop
+cd fases/fase-06-android/cliente && ./gradlew :android:assembleDebug      # APK
+adb install -r fases/fase-06-android/cliente/android/build/outputs/apk/debug/android-debug.apk
+```
+
+Para o celular falar com o servidor no Mac, gere o APK com `-PservidorPadrao=http://<ip-do-mac>:8080` e suba o servidor com `SERVER_ADDRESS=0.0.0.0`. Detalhes em [fases/fase-06-android/README.md](fases/fase-06-android/README.md) e [docs/fase-06-tutorial.md](docs/fase-06-tutorial.md).
+
 ## Equipe
 
 | Integrante | github |
