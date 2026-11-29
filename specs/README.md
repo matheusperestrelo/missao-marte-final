@@ -18,9 +18,8 @@ aberto. Cada briefing vira specs em `active/` quando a fase for planejada.
 
 | Spec | Resumo |
 |---|---|
-| briefing-fase5 | Cliente online (o servidor já está na fila, Ordens 13 e 14): specs `fase5-cliente-rede` (A) e `fase5-cliente-telas-online` (B), depois da Fase 4 |
-| briefing-fase6 | Android: specs `fase6-android-build` (C), `fase6-toque` (B) e `fase6-config-servidor` (A) |
-| briefing-fase7 | Melhoria: spec `fase7-escudo` (A), mecânica ainda a alinhar |
+| briefing-fase6 | Android, escopo reduzido em 2026-11-29: só a spec `fase6-android-build` (APK de debug ou evidência); toque e configuração do servidor cortados por prazo |
+| briefing-fase7 | Melhoria: spec `fase7-escudo`, mecânica ainda a alinhar; planejada antes da Fase 6 por prioridade (2026-11-29) |
 
 ## Concluídas (done/)
 

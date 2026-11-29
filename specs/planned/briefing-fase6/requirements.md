@@ -14,11 +14,17 @@ desktop. Pasta: `fases/fase-06-android/` (`cliente/` com `core`, `lwjgl3`,
 
 ## Specs previstas (fila aprovada)
 
+> **Escopo reduzido em 2026-11-29** (revisão contra o ESCOPO, a 4 dias da
+> entrega): só a `fase6-android-build` será planejada. `fase6-toque` e
+> `fase6-config-servidor` foram cortadas por prazo; os itens delas ficam
+> abaixo só como registro e devem entrar nas limitações do tutorial.
+> A Fase 7 (escudo) é planejada antes, por prioridade.
+
 | Ordem prevista | Spec | Issue | Trilha | Depende de |
 |---|---|---|---|---|
-| 15 | `fase6-android-build` | a criar | C | 14 (`fase5-cliente-telas-online`) |
-| 16 | `fase6-toque` | a criar | B | 15 |
-| 17 | `fase6-config-servidor` | a criar | A | 15 |
+| próxima livre | `fase6-android-build` | a criar | C | cliente da Fase 5 (PR #45, entregue fora da fila, sem spec) |
+| — | ~~`fase6-toque`~~ | — | — | cortada por prazo |
+| — | ~~`fase6-config-servidor`~~ | — | — | cortada por prazo |
 
 **Issues a criar:** uma "[Fase 6] ..." por spec, mais a de documentação, que
 fica sem spec.
@@ -57,6 +63,7 @@ fica sem spec.
 ## Fora de escopo (cortes intencionais)
 
 - Controle Bluetooth.
+- Specs `fase6-toque` e `fase6-config-servidor` inteiras (corte de prazo, 2026-11-29).
 - Repetição das setas por toque (dedo apoiado).
 - Botão "Testar conexão" na tela de configuração (a rota `/api/saude`
   continua existindo no servidor desde a Fase 5).
