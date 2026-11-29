@@ -63,9 +63,14 @@ public class TelaPartida extends TelaBase {
                     return false;
                 }
                 if (keycode == Keys.ENTER || keycode == Keys.NUMPAD_ENTER) {
+                    // Durante o envio ao servidor o controle devolve NENHUM: o Enter é ignorado.
                     if (caixaVisivel()) {
                         navegar(controle.enter());
                     }
+                    return true;
+                }
+                if (keycode == Keys.R && controle.terminada()) {
+                    controle.tentarEnviarDeNovo();
                     return true;
                 }
                 controle.tecla(mapeador.acao(keycode));
@@ -95,7 +100,13 @@ public class TelaPartida extends TelaBase {
     private void navegar(DestinoFim destino) {
         switch (destino) {
             case RANKING:
-                game.irParaRanking(controle.resumo(), controle.entrouNoRanking());
+                if (!controle.online()) {
+                    game.irParaRanking(controle.resumo(), controle.entrouNoRanking());
+                } else if (game.getConta().logado()) {
+                    game.irParaRankingGlobal(controle.resumo(), controle.posicaoGlobal());
+                } else {
+                    game.irParaMenu(); // a sessão expirou durante o envio: volta ao Menu como convidado
+                }
                 break;
             case MENU:
                 game.irParaMenu();
@@ -121,7 +132,7 @@ public class TelaPartida extends TelaBase {
         if (caixaVisivel()) {
             efeitos.consumirSomFinal().ifPresent(som -> game.getRecursos().som(som).play());
             hud.desenharCaixaFinal(controle.resumo(), controle.sessao().getMissao().getTotal(),
-                    controle.causa(), controle.entrouNoRanking());
+                    controle.causa(), controle.entrouNoRanking(), controle.linhasEnvio(), !controle.enviando());
         }
     }
 

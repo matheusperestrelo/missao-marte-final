@@ -18,10 +18,13 @@ import missaomarte.application.GameSession;
 import missaomarte.application.MissaoFactory;
 import missaomarte.application.ResumoPartida;
 import missaomarte.application.ranking.RankingService;
+import missaomarte.application.servidor.ServidorDoJogo;
+import missaomarte.gdx.telas.TelaConta;
 import missaomarte.gdx.telas.TelaMenu;
 import missaomarte.gdx.telas.TelaNovaPartida;
 import missaomarte.gdx.telas.TelaPartida;
 import missaomarte.gdx.telas.TelaRanking;
+import missaomarte.gdx.telas.TelaRankingGlobal;
 import missaomarte.gdx.visual.ControleMusica;
 
 /**
@@ -41,6 +44,8 @@ public class MissaoMarteGame extends Game {
     private final Random random;
     private final Clock clock;
     private final RankingService ranking;
+    private final ServidorDoJogo servidor;
+    private final ContaAtual conta = new ContaAtual(); // começa como convidado; sessão só em memória
 
     private OrthographicCamera camera;
     private FitViewport viewport;
@@ -50,11 +55,13 @@ public class MissaoMarteGame extends Game {
     private Recursos recursos;
     private ControleMusica musica;
 
-    public MissaoMarteGame(MissaoFactory fabrica, Random random, Clock clock, RankingService ranking) {
+    public MissaoMarteGame(MissaoFactory fabrica, Random random, Clock clock, RankingService ranking,
+                           ServidorDoJogo servidor) {
         this.fabrica = fabrica;
         this.random = random;
         this.clock = clock;
         this.ranking = ranking;
+        this.servidor = servidor;
     }
 
     @Override
@@ -104,11 +111,32 @@ public class MissaoMarteGame extends Game {
         trocarTela(new TelaRanking(this, Optional.of(resumo), entrou));
     }
 
-    /** Cria uma sessão nova (partida do zero) e abre a tela da Partida. */
+    /** Tela Entrar/Criar conta (modo convidado). */
+    public void irParaConta() {
+        trocarTela(new TelaConta(this));
+    }
+
+    /** Ranking global aberto pelo Menu (modo logado). */
+    public void irParaRankingGlobal() {
+        trocarTela(new TelaRankingGlobal(this, Optional.empty(), Optional.empty()));
+    }
+
+    /** Ranking global depois de uma vitória logada, com o resumo e a posição devolvida pelo servidor. */
+    public void irParaRankingGlobal(ResumoPartida resumo, Optional<Integer> posicao) {
+        trocarTela(new TelaRankingGlobal(this, Optional.of(resumo), posicao));
+    }
+
+    /**
+     * Cria uma sessão nova (partida do zero) e abre a tela da Partida. Logado, o
+     * resultado vai para o servidor; convidado, a vitória vai para o ranking local.
+     */
     public void iniciarPartida(String piloto, Dificuldade dificuldade) {
         GameSession sessao = new GameSession(fabrica, random, clock);
         sessao.iniciar(piloto, dificuldade, TAMANHO_MAPA);
-        trocarTela(new TelaPartida(this, new ControlePartida(sessao, ranking)));
+        ControlePartida controle = conta.logado()
+                ? new ControlePartida(sessao, ranking, new EnvioPartida(servidor, conta))
+                : new ControlePartida(sessao, ranking);
+        trocarTela(new TelaPartida(this, controle));
     }
 
     /** Fecha o jogo; o libGDX chama {@code dispose()} e libera os recursos. */
@@ -141,6 +169,14 @@ public class MissaoMarteGame extends Game {
 
     public RankingService getRanking() {
         return ranking;
+    }
+
+    public ServidorDoJogo getServidor() {
+        return servidor;
+    }
+
+    public ContaAtual getConta() {
+        return conta;
     }
 
     public OrthographicCamera getCamera() {

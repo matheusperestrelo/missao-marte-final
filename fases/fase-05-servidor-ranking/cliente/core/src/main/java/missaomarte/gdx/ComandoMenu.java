@@ -4,6 +4,11 @@ package missaomarte.gdx;
 public enum ComandoMenu {
     NADA,
     NOVA_PARTIDA,
+    /** Ranking local (modo convidado). */
     RANKING,
+    /** Ranking global do servidor (modo logado). */
+    RANKING_GLOBAL,
+    /** Tela Entrar/Criar conta (modo convidado). */
+    ENTRAR_CONTA,
     SAIR
 }

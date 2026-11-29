@@ -20,10 +20,16 @@ public class TelaNovaPartida extends TelaBase {
     private static final String DICA_DIFICULDADE =
             "Setas (cima/baixo) escolhem · Enter inicia · Esc volta ao nome";
 
-    private final FormularioNovaPartida formulario = new FormularioNovaPartida();
+    private static final String DICA_CONTA = "Logado: a partida usa o nome da conta";
+    private static final String DICA_DIFICULDADE_CONTA =
+            "Setas (cima/baixo) escolhem · Enter inicia · Esc volta ao Menu";
+
+    private final FormularioNovaPartida formulario;
 
     public TelaNovaPartida(MissaoMarteGame game) {
         super(game);
+        // Logado: o nome é o da conta e a tela começa na dificuldade.
+        this.formulario = new FormularioNovaPartida(game.getConta().nome());
     }
 
     @Override
@@ -102,7 +108,7 @@ public class TelaNovaPartida extends TelaBase {
 
         escrever("Nome do piloto:", 120, 440, 560, Align.left, corNome, 1.2f);
         escrever(formulario.nome() + (noNome ? "_" : ""), 120, 410, 560, Align.left, Color.WHITE, 1.4f);
-        escrever(DICA_NOME, 120, 375, 560, Align.left, Color.GRAY, 1f);
+        escrever(formulario.nomeDaConta() ? DICA_CONTA : DICA_NOME, 120, 375, 560, Align.left, Color.GRAY, 1f);
 
         escrever("Dificuldade:", 120, 310, 560, Align.left, corLista, 1.2f);
         float y = 280;
@@ -113,7 +119,8 @@ public class TelaNovaPartida extends TelaBase {
             y -= escrever(texto, 140, y, 400, Align.left, cor, 1.4f) + 14;
         }
         if (!noNome) {
-            escrever(DICA_DIFICULDADE, 120, 150, 560, Align.left, Color.GRAY, 1f);
+            escrever(formulario.nomeDaConta() ? DICA_DIFICULDADE_CONTA : DICA_DIFICULDADE,
+                    120, 150, 560, Align.left, Color.GRAY, 1f);
         }
         game.getBatch().end();
     }

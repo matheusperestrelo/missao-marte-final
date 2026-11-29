@@ -36,15 +36,16 @@ class ControleMenuTest {
     }
 
     @Test
-    @DisplayName("R1.4 tecla 4 pede para sair")
-    void r1_4_quatroSai() {
-        assertEquals(ComandoMenu.SAIR, menu.caractere('4'));
+    @DisplayName("Fase 5 convidado: tecla 4 abre Entrar/criar conta e tecla 5 sai")
+    void convidado_quatroEntraECincoSai() {
+        assertEquals(ComandoMenu.ENTRAR_CONTA, menu.caractere('4'));
+        assertEquals(ComandoMenu.SAIR, menu.caractere('5'));
     }
 
     @Test
     @DisplayName("R1.5 outras teclas são ignoradas, sem mensagem nem confirmação")
     void r1_5_outrasTeclasIgnoradas() {
-        for (char c : new char[] {'a', 'x', '5', '0', ' ', 's', 'n', '\n'}) {
+        for (char c : new char[] {'a', 'x', '6', '0', ' ', 's', 'n', '\n'}) {
             assertEquals(ComandoMenu.NADA, menu.caractere(c), "tecla '" + (int) c + "'");
         }
         assertFalse(menu.confirmando());

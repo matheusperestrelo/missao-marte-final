@@ -16,6 +16,11 @@ run {
     // O ranking.json fica na raiz da fase, não em lwjgl3/.
     workingDir = rootProject.projectDir
 
+    // Endereço do servidor: ./gradlew :lwjgl3:run -Pmissaomarte.servidor=http://localhost:8080
+    if (project.hasProperty('missaomarte.servidor')) {
+        systemProperty 'missaomarte.servidor', project.property('missaomarte.servidor')
+    }
+
     // Semente reproduzível: ./gradlew :lwjgl3:run -Pmissaomarte.semente=42
     if (project.hasProperty('missaomarte.semente')) {
         systemProperty 'missaomarte.semente', project.property('missaomarte.semente')

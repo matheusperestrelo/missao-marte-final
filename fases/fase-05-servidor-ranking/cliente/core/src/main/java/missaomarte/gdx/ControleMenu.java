@@ -1,12 +1,18 @@
 package missaomarte.gdx;
 
+import java.util.List;
 import java.util.Optional;
 
 import missaomarte.application.ranking.RankingException;
 import missaomarte.application.ranking.RankingService;
 
 /**
- * Navegação do Menu e confirmação de limpar o ranking, sem libGDX.
+ * Navegação do Menu, sem libGDX. As opções dependem do modo:
+ * <ul>
+ *   <li>convidado: 1 Jogar, 2 Ranking local, 3 Limpar local (com confirmação),
+ *       4 Entrar/criar conta, 5 Sair;</li>
+ *   <li>logado: 1 Jogar, 2 Ranking global, 3 Sair da conta, 4 Sair.</li>
+ * </ul>
  * A tela só converte o evento do teclado em chamada e executa o comando devolvido.
  */
 public class ControleMenu {
@@ -15,15 +21,28 @@ public class ControleMenu {
     public static final String RANKING_LIMPO = "Ranking limpo.";
     public static final String CANCELADO = "Operação cancelada.";
     public static final String ERRO_AO_LIMPAR = "Não foi possível limpar o ranking: ";
+    public static final String SAIU_DA_CONTA = "Você saiu da conta. Modo convidado.";
+
+    public static final List<String> OPCOES_CONVIDADO = List.of(
+            "1 - Jogar", "2 - Ranking local", "3 - Limpar ranking local", "4 - Entrar / criar conta", "5 - Sair");
+    public static final List<String> OPCOES_LOGADO = List.of(
+            "1 - Jogar", "2 - Ranking global", "3 - Sair da conta", "4 - Sair");
 
     private enum Estado { NORMAL, CONFIRMANDO_LIMPEZA }
 
     private final RankingService ranking;
+    private final ContaAtual conta;
     private Estado estado = Estado.NORMAL;
     private String mensagem;
 
+    /** Menu sempre em modo convidado. */
     public ControleMenu(RankingService ranking) {
+        this(ranking, new ContaAtual());
+    }
+
+    public ControleMenu(RankingService ranking, ContaAtual conta) {
         this.ranking = ranking;
+        this.conta = conta;
     }
 
     /** Tecla de caractere (letra, número). Devolve o comando que o jogo deve executar. */
@@ -34,6 +53,10 @@ public class ControleMenu {
             tratarConfirmacao(c);
             return ComandoMenu.NADA;
         }
+        return conta.logado() ? logado(c) : convidado(c);
+    }
+
+    private ComandoMenu convidado(char c) {
         switch (c) {
             case '1':
                 return ComandoMenu.NOVA_PARTIDA;
@@ -41,6 +64,25 @@ public class ControleMenu {
                 return ComandoMenu.RANKING;
             case '3':
                 estado = Estado.CONFIRMANDO_LIMPEZA;
+                return ComandoMenu.NADA;
+            case '4':
+                return ComandoMenu.ENTRAR_CONTA;
+            case '5':
+                return ComandoMenu.SAIR;
+            default:
+                return ComandoMenu.NADA;
+        }
+    }
+
+    private ComandoMenu logado(char c) {
+        switch (c) {
+            case '1':
+                return ComandoMenu.NOVA_PARTIDA;
+            case '2':
+                return ComandoMenu.RANKING_GLOBAL;
+            case '3':
+                conta.sair();
+                mensagem = SAIU_DA_CONTA;
                 return ComandoMenu.NADA;
             case '4':
                 return ComandoMenu.SAIR;
@@ -56,6 +98,21 @@ public class ControleMenu {
             cancelar();
         }
         return ComandoMenu.NADA;
+    }
+
+    /** Opções do modo atual, na ordem das teclas. */
+    public List<String> opcoes() {
+        return conta.logado() ? OPCOES_LOGADO : OPCOES_CONVIDADO;
+    }
+
+    /** Linha de status do modo: "Logado como X" ou "Modo convidado". */
+    public String modo() {
+        return conta.nome().map(n -> "Logado como " + n).orElse("Modo convidado");
+    }
+
+    /** Maior tecla de opção válida no modo atual ('5' convidado, '4' logado). */
+    public char ultimaOpcao() {
+        return (char) ('0' + opcoes().size());
     }
 
     public boolean confirmando() {

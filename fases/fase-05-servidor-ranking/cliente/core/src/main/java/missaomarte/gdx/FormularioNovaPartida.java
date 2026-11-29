@@ -1,6 +1,7 @@
 package missaomarte.gdx;
 
 import java.util.List;
+import java.util.Optional;
 
 import missaomarte.application.Dificuldade;
 
@@ -8,6 +9,9 @@ import missaomarte.application.Dificuldade;
  * Formulário da tela Nova partida, sem libGDX: primeiro o nome do piloto
  * (até 20 caracteres) e depois a dificuldade, escolhida com as setas.
  * O nome vazio vira "Piloto Anônimo" na {@code GameSession}, não aqui.
+ *
+ * No modo logado o nome é o da conta: o formulário começa direto na
+ * dificuldade e o nome não pode ser editado.
  */
 public class FormularioNovaPartida {
 
@@ -18,8 +22,23 @@ public class FormularioNovaPartida {
     private static final List<Dificuldade> OPCOES = List.of(Dificuldade.values());
 
     private final StringBuilder nome = new StringBuilder();
+    private final boolean nomeDaConta;
     private Etapa etapa = Etapa.NOME;
     private int selecionada = 0; // começa em FACIL
+
+    /** Modo convidado: o jogador digita o nome. */
+    public FormularioNovaPartida() {
+        this(Optional.empty());
+    }
+
+    /** Com o nome da conta, pula a etapa do nome. */
+    public FormularioNovaPartida(Optional<String> nomeConta) {
+        this.nomeDaConta = nomeConta.isPresent();
+        nomeConta.ifPresent(n -> {
+            nome.append(n);
+            etapa = Etapa.DIFICULDADE;
+        });
+    }
 
     /** Caractere digitado; só vale na etapa do nome, e ignora controle e o que passar de 20. */
     public void caractere(char c) {
@@ -60,11 +79,16 @@ public class FormularioNovaPartida {
     }
 
     public ResultadoFormulario esc() {
-        if (etapa == Etapa.DIFICULDADE) {
+        if (etapa == Etapa.DIFICULDADE && !nomeDaConta) {
             etapa = Etapa.NOME;
             return ResultadoFormulario.CONTINUA;
         }
         return ResultadoFormulario.VOLTAR_MENU;
+    }
+
+    /** Verdadeiro quando o nome é o da conta logada (não editável). */
+    public boolean nomeDaConta() {
+        return nomeDaConta;
     }
 
     public Etapa etapa() {

@@ -11,16 +11,17 @@ import missaomarte.gdx.ControleMenu;
 import missaomarte.gdx.MissaoMarteGame;
 import missaomarte.gdx.TelaBase;
 
-/** Menu principal. Converte o teclado em chamadas ao {@link ControleMenu} e desenha o estado dele. */
+/**
+ * Menu principal. Converte o teclado em chamadas ao {@link ControleMenu} e desenha o estado dele.
+ * As opções mudam entre o modo convidado e o modo logado.
+ */
 public class TelaMenu extends TelaBase {
-
-    private static final String[] OPCOES = {"1 - Jogar", "2 - Ranking", "3 - Limpar ranking", "4 - Sair"};
 
     private final ControleMenu controle;
 
     public TelaMenu(MissaoMarteGame game) {
         super(game);
-        this.controle = new ControleMenu(game.getRanking());
+        this.controle = new ControleMenu(game.getRanking(), game.getConta());
     }
 
     @Override
@@ -31,7 +32,7 @@ public class TelaMenu extends TelaBase {
                 if (!ativa()) {
                     return false;
                 }
-                boolean opcao = !controle.confirmando() && caractere >= '1' && caractere <= '4';
+                boolean opcao = !controle.confirmando() && caractere >= '1' && caractere <= controle.ultimaOpcao();
                 if (opcao) {
                     tocarSelecionar();
                 }
@@ -58,6 +59,12 @@ public class TelaMenu extends TelaBase {
             case RANKING:
                 game.irParaRanking();
                 break;
+            case RANKING_GLOBAL:
+                game.irParaRankingGlobal();
+                break;
+            case ENTRAR_CONTA:
+                game.irParaConta();
+                break;
             case SAIR:
                 game.sair();
                 break;
@@ -72,17 +79,19 @@ public class TelaMenu extends TelaBase {
         desenharFundo();
         game.getBatch().begin();
         escrever("Missão Marte Unifor", 0, 520, MissaoMarteGame.LARGURA, Align.center, Color.WHITE, 2.2f);
+        escrever(controle.modo(), 0, 455, MissaoMarteGame.LARGURA, Align.center,
+                game.getConta().logado() ? Color.CYAN : Color.LIGHT_GRAY, 1.1f);
 
         float y = 400;
-        for (String opcao : OPCOES) {
-            y -= escrever(opcao, 300, y, 300, Align.left, Color.WHITE, 1.4f) + 16;
+        for (String opcao : controle.opcoes()) {
+            y -= escrever(opcao, 280, y, 340, Align.left, Color.WHITE, 1.4f) + 16;
         }
 
         if (controle.confirmando()) {
-            escrever(ControleMenu.PERGUNTA_LIMPAR, 0, 200, MissaoMarteGame.LARGURA, Align.center,
+            escrever(ControleMenu.PERGUNTA_LIMPAR, 0, 150, MissaoMarteGame.LARGURA, Align.center,
                     Color.YELLOW, 1.2f);
         } else {
-            controle.mensagem().ifPresent(texto -> escrever(texto, 0, 200, MissaoMarteGame.LARGURA,
+            controle.mensagem().ifPresent(texto -> escrever(texto, 0, 150, MissaoMarteGame.LARGURA,
                     Align.center, Color.GREEN, 1.2f));
         }
         game.getBatch().end();

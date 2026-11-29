@@ -20,6 +20,15 @@ public final class TextoCaixaFinal {
      */
     public static List<String> linhas(ResumoPartida resumo, int total, Optional<String> causa,
                                       boolean entrouTop10) {
+        return linhas(resumo, total, causa, entrouTop10, List.of(), true);
+    }
+
+    /**
+     * Igual à anterior, com as linhas do envio ao servidor (modo logado) antes do aviso
+     * de continuar. Sem {@code podeContinuar} (envio em andamento) o aviso não aparece.
+     */
+    public static List<String> linhas(ResumoPartida resumo, int total, Optional<String> causa,
+                                      boolean entrouTop10, List<String> envio, boolean podeContinuar) {
         List<String> linhas = new ArrayList<>();
         linhas.add(resumo.vitoria() ? "MISSÃO CUMPRIDA" : "GAME OVER");
         if (!resumo.vitoria()) {
@@ -32,7 +41,10 @@ public final class TextoCaixaFinal {
         if (entrouTop10) {
             linhas.add("Você entrou no Top 10!");
         }
-        linhas.add(CONTINUAR);
+        linhas.addAll(envio);
+        if (podeContinuar) {
+            linhas.add(CONTINUAR);
+        }
         return linhas;
     }
 }

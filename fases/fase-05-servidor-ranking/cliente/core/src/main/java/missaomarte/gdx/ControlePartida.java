@@ -11,12 +11,17 @@ import missaomarte.application.ResultadoTurno;
 import missaomarte.application.ResumoPartida;
 import missaomarte.application.ranking.RankingException;
 import missaomarte.application.ranking.RankingService;
+import missaomarte.application.servidor.PartidaConcluida;
 import missaomarte.gdx.visual.ReacaoTurno;
 
 /**
  * Controle da tela da Partida, sem libGDX. A regra do jogo continua na
- * {@link GameSession} e a do ranking no {@link RankingService}; aqui ficam só
- * as mensagens do último turno, o registro único da vitória e o destino do Enter.
+ * {@link GameSession}; aqui ficam as mensagens do último turno, o registro
+ * único do resultado e o destino do Enter.
+ *
+ * No modo convidado a vitória vai para o ranking local ({@link RankingService}).
+ * No modo logado, vitória e derrota vão para o servidor ({@link EnvioPartida});
+ * abortar não é enviado. Enquanto o envio está em andamento o Enter é ignorado.
  */
 public class ControlePartida {
 
@@ -24,6 +29,7 @@ public class ControlePartida {
 
     private final GameSession sessao;
     private final RankingService ranking;
+    private final EnvioPartida envio; // nulo no modo convidado
 
     private Optional<Acao> ultimaAcao = Optional.empty();
     private Optional<ResultadoTurno> ultimoResultado = Optional.empty();
@@ -33,9 +39,16 @@ public class ControlePartida {
     private String erroRanking;
     private Optional<String> causa = Optional.empty();
 
+    /** Modo convidado: vitória gravada no ranking local. */
     public ControlePartida(GameSession sessao, RankingService ranking) {
+        this(sessao, ranking, null);
+    }
+
+    /** Modo logado: vitória e derrota enviadas pelo {@code envio}. */
+    public ControlePartida(GameSession sessao, RankingService ranking, EnvioPartida envio) {
         this.sessao = sessao;
         this.ranking = ranking;
+        this.envio = envio;
     }
 
     /**
@@ -55,13 +68,19 @@ public class ControlePartida {
             return;
         }
         mensagens = MensagensPainel.traduzir(turno);
-        if (sessao.getResultado() == ResultadoPartida.VITORIA && !registrou) {
-            registrarVitoria();
+        if (terminada() && !registrou) {
+            registrarResultado();
         }
     }
 
-    /** Enter: depois da vitória vai ao Ranking, depois da derrota ao Menu; antes do fim não faz nada. */
+    /**
+     * Enter depois do fim: vitória vai ao Ranking, derrota ao Menu. Antes do fim,
+     * ou enquanto a partida está sendo enviada ao servidor, não faz nada.
+     */
     public DestinoFim enter() {
+        if (envio != null && envio.enviando()) {
+            return DestinoFim.NENHUM;
+        }
         switch (sessao.getResultado()) {
             case VITORIA:
                 return DestinoFim.RANKING;
@@ -70,6 +89,28 @@ public class ControlePartida {
             default:
                 return DestinoFim.NENHUM;
         }
+    }
+
+    /** Tecla R no fim da partida: tenta enviar de novo depois de uma falha (só no modo logado). */
+    public void tentarEnviarDeNovo() {
+        if (envio != null && terminada()) {
+            envio.tentarDeNovo();
+        }
+    }
+
+    /** Verdadeiro se a partida é do modo logado (resultado enviado ao servidor). */
+    public boolean online() {
+        return envio != null;
+    }
+
+    /** Linhas do envio para a caixa final; vazia no modo convidado. */
+    public List<String> linhasEnvio() {
+        return envio == null ? List.of() : envio.linhas();
+    }
+
+    /** Verdadeiro enquanto a partida está sendo enviada (Enter bloqueado). */
+    public boolean enviando() {
+        return envio != null && envio.enviando();
     }
 
     /** Última ação recebida por {@link #tecla}, vazia se a tecla foi ignorada; o desenho a usa para girar a nave. */
@@ -97,7 +138,7 @@ public class ControlePartida {
         return resultado == ResultadoPartida.VITORIA || resultado == ResultadoPartida.DERROTA;
     }
 
-    /** Mensagens do último turno, mais o erro de gravação do ranking, se houve. */
+    /** Mensagens do último turno, mais o erro de gravação do ranking local, se houve. */
     public List<String> mensagens() {
         List<String> todas = new ArrayList<>(mensagens);
         if (erroRanking != null) {
@@ -110,8 +151,14 @@ public class ControlePartida {
         return MensagensPainel.alerta(sessao.getMissao(), sessao.isEncerrada());
     }
 
+    /** Se a vitória entrou no Top 10: local (convidado) ou global, pela posição devolvida pelo servidor (logado). */
     public boolean entrouNoRanking() {
-        return entrou;
+        return envio == null ? entrou : envio.posicao().isPresent();
+    }
+
+    /** Posição no Top 10 global (só modo logado, depois do envio). */
+    public Optional<Integer> posicaoGlobal() {
+        return envio == null ? Optional.empty() : envio.posicao();
     }
 
     public ResumoPartida resumo() {
@@ -122,8 +169,15 @@ public class ControlePartida {
         return sessao;
     }
 
-    private void registrarVitoria() {
+    private void registrarResultado() {
         registrou = true;
+        if (envio != null) {
+            PartidaConcluida.de(sessao.resumo(), sessao.getResultado()).ifPresent(envio::enviar);
+            return;
+        }
+        if (sessao.getResultado() != ResultadoPartida.VITORIA) {
+            return; // convidado: derrota não vai para o ranking local
+        }
         try {
             entrou = ranking.registrar(sessao.resumo());
         } catch (RankingException e) {

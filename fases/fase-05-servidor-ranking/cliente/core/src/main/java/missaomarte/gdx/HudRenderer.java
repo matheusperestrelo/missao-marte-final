@@ -26,7 +26,7 @@ import missaomarte.gdx.visual.TextoHud;
 public class HudRenderer {
 
     private static final float CAIXA_LARGURA = 360f;
-    private static final float CAIXA_ALTURA = 240f;
+    private static final float CAIXA_ALTURA = 300f; // cabe o status do envio ao servidor
     private static final Color COR_CAIXA = new Color(0f, 0f, 0f, 0.8f);
 
     private static final float TELA_LARGURA = 800f;
@@ -106,6 +106,12 @@ public class HudRenderer {
 
     /** Caixa centralizada sobre o mapa. Chamar com o batch fora de {@code begin()}/{@code end()}. */
     public void desenharCaixaFinal(ResumoPartida resumo, int total, Optional<String> causa, boolean entrouTop10) {
+        desenharCaixaFinal(resumo, total, causa, entrouTop10, List.of(), true);
+    }
+
+    /** Caixa final com as linhas do envio ao servidor (modo logado). */
+    public void desenharCaixaFinal(ResumoPartida resumo, int total, Optional<String> causa, boolean entrouTop10,
+                                   List<String> envio, boolean podeContinuar) {
         float x = geometria.origemX() + (geometria.larguraGrade() - CAIXA_LARGURA) / 2f;
         float y = geometria.origemY() + (geometria.alturaGrade() - CAIXA_ALTURA) / 2f;
 
@@ -117,7 +123,7 @@ public class HudRenderer {
         shapes.end();
 
         game.getBatch().begin();
-        List<String> linhas = TextoCaixaFinal.linhas(resumo, total, causa, entrouTop10);
+        List<String> linhas = TextoCaixaFinal.linhas(resumo, total, causa, entrouTop10, envio, podeContinuar);
         float cursor = y + CAIXA_ALTURA - 16f;
         for (int i = 0; i < linhas.size(); i++) {
             Color cor = Color.WHITE;
