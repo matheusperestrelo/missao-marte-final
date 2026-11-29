@@ -45,6 +45,20 @@ Controles: `w`, `a`, `s`, `d` movem a nave, `c` embarca o passageiro e `q` abort
 
 O arquivo `ranking.json` é criado na pasta de onde o jogo é executado e não é versionado.
 
+### Fase 5 (servidor e ranking global)
+
+Dois projetos: suba o servidor e depois abra o jogo, cada um no seu terminal (JDK 17).
+
+```bash
+cd fases/fase-05-servidor-ranking/servidor && ./gradlew bootRun
+```
+
+```bash
+cd fases/fase-05-servidor-ranking/cliente && ./gradlew :lwjgl3:run
+```
+
+No Menu, `4` abre Entrar / criar conta. Detalhes em [fases/fase-05-servidor-ranking/README.md](fases/fase-05-servidor-ranking/README.md) e [docs/fase-05-tutorial.md](docs/fase-05-tutorial.md).
+
 ## Equipe
 
 | Integrante | github |

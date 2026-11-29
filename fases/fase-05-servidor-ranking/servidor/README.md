@@ -29,9 +29,29 @@ curl http://127.0.0.1:8080/api/saude
 |---|---|---|
 | `MISSAOMARTE_DADOS` | Pasta do arquivo H2 (`missaomarte.mv.db`) | `./dados`, relativo à pasta de onde o servidor é iniciado |
 | `MISSAOMARTE_JWT_SEGREDO` | Segredo de assinatura dos tokens, mínimo de **32 bytes** em UTF-8 | O servidor sobe com um segredo aleatório e avisa no log: os tokens deixam de valer ao reiniciar |
+| `SERVER_PORT` | Porta HTTP | `8080` |
+| `SERVER_ADDRESS` | Endereço de escuta | `127.0.0.1` (só a própria máquina) |
 
 Um segredo com 1 a 31 bytes impede o servidor de subir. Nunca coloque o
-segredo no repositório.
+segredo no repositório. Para gerar um (macOS/Linux/Git Bash):
+
+```bash
+export MISSAOMARTE_JWT_SEGREDO="$(head -c 48 /dev/urandom | base64)"
+```
+
+`SERVER_PORT` e `SERVER_ADDRESS` são lidos pelo próprio Spring Boot (são as
+propriedades `server.port` e `server.address` do `application.properties`).
+Para outra máquina da rede jogar, suba com `SERVER_ADDRESS=0.0.0.0` e passe
+ao cliente `-Pmissaomarte.servidor=http://<ip-desta-máquina>:8080`.
+
+## Onde o token é validado
+
+O token não é conferido nos controllers. Quem confere é o filtro do Spring
+Security configurado em `api/ConfiguracaoSeguranca` (`oauth2ResourceServer`
+com JWT): ele lê o cabeçalho `Authorization: Bearer`, valida a assinatura
+HS256 e a expiração com o `JwtDecoder` de `infrastructure/ConfiguracaoJwt`, e
+só então deixa a requisição chegar ao controller. O id do usuário vem do `sub`
+do token (`ResolvedorUsuarioAutenticado`), nunca do corpo da requisição.
 
 ## Banco de dados
 
@@ -97,5 +117,12 @@ fora do Top 10 devolvem `null`.
   barram valores absurdos (faixas numéricas, enums, campos obrigatórios).
 - O ranking é calculado em memória a cada consulta, a partir de todas as vitórias com
   pontuação > 0; serve para o porte deste projeto, não para muitos dados.
+- O login não tem limite de tentativas: nada impede alguém de testar muitas senhas
+  seguidas. Em produção, seria preciso limitar tentativas por nome e por IP (ou bloquear
+  temporariamente depois de vários erros).
+- Não há publicação em nuvem: o servidor roda na máquina de quem joga (ou numa máquina
+  da rede local, com `SERVER_ADDRESS=0.0.0.0`). Publicar de verdade exigiria HTTPS,
+  segredo e banco gerenciados e migrações no lugar do `ddl-auto=update`; fica para o caso
+  de o professor exigir.
 
 Exemplos prontos em [`requests.http`](requests.http).
