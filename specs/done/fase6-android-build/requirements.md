@@ -1,3 +1,5 @@
+> **Concluída em 2026-11-29.** Diferenças do planejado: QA manual feito num celular Android físico via USB, sem emulador (R7.2, padrão `10.0.2.2`, conferido só por revisão); o Menu do desktop passou a usar passo fixo de 50 entre as opções (até ~61 px de deslocamento), aceito no QA; desvios aceitos nas revisões: AGP no `pluginManagement`, `LayoutBotoes` como instância, `setCatchKey(BACK)` movido da tarefa 5 para a 6, `ConfiguracaoServidorTest` com `ConfigDataEnvironmentPostProcessor`, modo imersivo e `allowBackup="false"`; o Ranking global volta só pelo Voltar do Android; os commits das tarefas foram feitos só no fim da spec, em um commit de código para as tarefas 1 a 8.
+
 # Requisitos: fase6-android-build
 
 **Issue:** a criar ("[Fase 6] Android com toque mínimo") · **Trilha:** C · **Fase:** 6 · **Depende de:** cliente da Fase 5 (PR #45, entregue fora da fila, sem spec) e 14 (`fase5-servidor-partidas-ranking`)
