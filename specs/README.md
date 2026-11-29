@@ -11,7 +11,6 @@
 
 | Ordem | Spec | Issue | Trilha | Depende de | Status | Resumo |
 |---|---|---|---|---|---|---|
-| 17 | fase6-android-build | a criar | C | 14, cliente da Fase 5 (PR #45) | na fila | Fase 6 copiada da Fase 5: troca de APIs da API 26, módulo `android` opcional por SDK com APK de debug, toque mínimo (botões na partida em `ExtendViewport`, Menu, Nova partida com caixa nativa, Ranking, Voltar), servidor no build (`-PservidorPadrao`, padrão `10.0.2.2`), servidor com `SERVER_ADDRESS`/`SERVER_PORT`, JAR fixo e encerramento gracioso |
 | 18 | ajuste-docs-repositorio | a criar | A | 17 | na fila | `docs/arquitetura.md` (diagramas e ADRs da console ao Android) e `README.md` da raiz completo (estrutura, comandos de todas as fases, variáveis, rotas, equipe) |
 | 19 | ajuste-relatorio-final | a criar | A | 18 | na fila | `docs/relatorio-tecnico.md` (2–4 páginas, testes com números reais, participação, seção da Fase 7 marcada para preencher) e `docs/retrospectiva.md` (dificuldades do usuário + rascunho por evidência) |
 
@@ -44,3 +43,4 @@ aberto. Cada briefing vira specs em `active/` quando a fase for planejada.
 | 14 | fase5-servidor-partidas-ranking | 2026-11-26 | `POST /api/partidas` (usuário do token, validação, `posicaoRanking`), histórico paginado (`pagina` 0, `tamanho` 1–50) e ranking global Top 10 (melhor vitória por jogador, desempates); limitação da pontuação no README |
 | 15 | fase4-assets-recursos | 2026-11-27 | Cria a Fase 4 copiando a Fase 3; módulo `tools` gera e commita imagens (PNG, animações em faixa) e sons (WAV sintetizados, música de ~8 s) em `core/assets`; catálogo `Imagem`/`Som` sem libGDX, símbolo → imagem (genérica se desconhecido), `Recursos` com `AssetManager` carregado uma vez; partida desenhada com imagens |
 | 16 | fase4-interface-grafica | 2026-11-28 | `MundoRenderer` com animações e nave girando, movimento suave (~12 células/s), um som por turno e explosão por cima, música em laço (pausa no fim, volta no Menu), caixa final, HUD (barra, painel, rodapé), fundo e "selecionar" nas outras telas, semente `-Dmissaomarte.semente=N`; README e `docs/fase-04-tutorial.md` |
+| 17 | fase6-android-build | 2026-11-29 | Fase 6 copiada da Fase 5: troca de APIs da API 26, módulo `android` opcional por SDK com APK de debug, toque mínimo (botões na partida em `ExtendViewport`, Menu, Nova partida com caixa nativa, Ranking, Voltar), servidor no build (`-PservidorPadrao`, padrão `10.0.2.2`), servidor com `SERVER_ADDRESS`/`SERVER_PORT`, JAR fixo e encerramento gracioso; README e `docs/fase-06-tutorial.md` |
