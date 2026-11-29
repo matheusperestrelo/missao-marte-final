@@ -14,8 +14,8 @@ Pontos de partida: `docs/fase-00-arquitetura.md`, `docs/contratos.md`,
 os READMEs de cada fase e as specs em `specs/done/` (requisitos, design e
 "Decisões e alternativas descartadas").
 
-- [ ] 1. Escrever `docs/arquitetura.md` e completar o `README.md` da raiz
-  - status: todo
+- [x] 1. Escrever `docs/arquitetura.md` e completar o `README.md` da raiz
+  - status: done
   - Não alterar nenhum arquivo fora desses dois: nada em `fases/`, `specs/` ou nos outros `docs/`. O `check.sh` deve continuar passando. Toda afirmação sobre o código cita a classe ou o arquivo real.
   - **`docs/arquitetura.md`:**
     1. Visão geral da evolução (console → camadas → Gradle → libGDX → interface gráfica → cliente/servidor → Android), com um diagrama Mermaid por etapa relevante: antes (Fase 0, reaproveitando o de `fase-00-arquitetura.md`), camadas (Fase 1), módulos `core`/`lwjgl3`/`tools`/`android` (Fases 3 a 6) e cliente ↔ servidor (Fase 5).
@@ -31,4 +31,4 @@ os READMEs de cada fase e as specs em `specs/done/` (requisitos, design e
     6. Equipe: manter a tabela e deixar a coluna "github" com `<!-- preencher -->` em cada linha vazia (não inventar usuários).
   - Commit sugerido: `docs: adiciona arquitetura e completa o readme da raiz`.
   - _Requisitos: nenhum (ajuste)_
-  - notas:
+  - notas: Criado `docs/arquitetura.md` (evolução com 4 diagramas Mermaid, regras de dependência e como o `check.sh` as verifica, 10 ADRs com alternativas tiradas dos `design.md`, pontos de extensão da Fase 7) e completado o `README.md` da raiz (estrutura de `fases/` 0 a 7, tabela de READMEs e tutoriais, requisitos, comandos das Fases 0 a 6, tabela de rotas e variáveis do servidor, propriedades do cliente, coluna github com `<!-- preencher -->`). A seção da Fase 6 foi mantida, só com a linha do servidor antes do cliente. Nenhum outro arquivo alterado; `check.sh` passou. Combinado com o usuário: sem commit até o fim da spec, mudanças fora do stage. Pendências para o revisor/usuário: a pasta `fase-07-*` do README é um marcador (ainda não existe); a descrição da Fase 7 em `ESCOPO-PROJETO.md` não foi consultada. Os comandos foram conferidos nos README e `build.gradle` das fases, não executados um a um (só o `check.sh` completo rodou). Rodada 2 (revisão 01-r1): linha da Fase 0 do README agora linka `fases/fase-00-console/src/README.md` (avisando que descreve a pasta original `fase-0-oopuro`); marcador da Fase 7 passou a `fase-07-evolucao-livre/` (nome do `ESCOPO-PROJETO.md:64`); seta `infra --> dom` do diagrama 1.4 trocada por `infra -. implementa .-> app`. Sugestões 3 e 4 ficam para o usuário: preencher a coluna github antes da entrega (o comentário HTML não aparece renderizado) e rodar no QA `./build.sh run` (Fase 1) e `./gradlew :tools:gerarAssets` (Fase 4). Sem commit, nada no stage (combinado: commits no final); `check.sh` passou.
