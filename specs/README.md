@@ -6,10 +6,12 @@
 > foram entregues (PR #38). As specs 13 e 14 (servidor da Fase 5) são do
 > Matheus, assim como as specs 15 e 16 (Fase 4). Cada orquestrador só
 > pega as specs do próprio integrante, mesmo que outra esteja elegível
-> antes na fila.
+> antes na fila. A spec 17 (Fase 6) é do Matheus; a Fase 7 será de outro
+> integrante, depois dela.
 
 | Ordem | Spec | Issue | Trilha | Depende de | Status | Resumo |
 |---|---|---|---|---|---|---|
+| 17 | fase6-android-build | a criar | C | 14, cliente da Fase 5 (PR #45) | na fila | Fase 6 copiada da Fase 5: troca de APIs da API 26, módulo `android` opcional por SDK com APK de debug, toque mínimo (botões na partida em `ExtendViewport`, Menu, Nova partida com caixa nativa, Ranking, Voltar), servidor no build (`-PservidorPadrao`, padrão `10.0.2.2`), servidor com `SERVER_ADDRESS`/`SERVER_PORT`, JAR fixo e encerramento gracioso |
 
 ## Backlog (planned/)
 
@@ -18,8 +20,7 @@ aberto. Cada briefing vira specs em `active/` quando a fase for planejada.
 
 | Spec | Resumo |
 |---|---|
-| briefing-fase6 | Android, escopo reduzido em 2026-11-29: só a spec `fase6-android-build` (APK de debug ou evidência); toque e configuração do servidor cortados por prazo |
-| briefing-fase7 | Melhoria: spec `fase7-escudo`, mecânica ainda a alinhar; planejada antes da Fase 6 por prioridade (2026-11-29) |
+| briefing-fase7 | Melhoria: spec `fase7-escudo`, mecânica ainda a alinhar; copia a Fase 6, depois da spec 17; será planejada por outro integrante |
 
 ## Concluídas (done/)
 

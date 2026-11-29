@@ -13,9 +13,15 @@ copiados da Fase 6).
 
 ## Spec prevista (fila aprovada)
 
+> **2026-11-29:** a Fase 6 foi reduzida à spec 17 (`fase6-android-build`),
+> sem `fase6-toque` nem `fase6-config-servidor`. A Fase 7 copia a Fase 6
+> depois da spec 17 e será planejada por outro integrante. O Android da
+> Fase 6 tem toque mínimo (botões na partida); se o escudo precisar de algo
+> no toque, avaliar no grill.
+
 | Ordem prevista | Spec | Issue | Trilha | Depende de |
 |---|---|---|---|---|
-| 18 | `fase7-escudo` | a criar | A | 16 (`fase6-toque`), 17 (`fase6-config-servidor`) |
+| próxima livre | `fase7-escudo` | a criar | C | 17 (`fase6-android-build`) |
 
 **Issues a criar:** "[Fase 7] Implementar o escudo" e a de documentação, que
 fica sem spec.
