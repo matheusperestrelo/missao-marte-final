@@ -11,7 +11,7 @@
 
 | Ordem | Spec | Issue | Trilha | Depende de | Status | Resumo |
 |---|---|---|---|---|---|---|
-| 18 | ajuste-docs-repositorio | a criar | A | 17 | na fila | `docs/arquitetura.md` (diagramas e ADRs da console ao Android) e `README.md` da raiz completo (estrutura, comandos de todas as fases, variáveis, rotas, equipe) |
+| 18 | ajuste-docs-repositorio | a criar | A | 17 | aguardando QA | `docs/arquitetura.md` (diagramas e ADRs da console ao Android) e `README.md` da raiz completo (estrutura, comandos de todas as fases, variáveis, rotas, equipe) |
 | 19 | ajuste-relatorio-final | a criar | A | 18 | na fila | `docs/relatorio-tecnico.md` (2–4 páginas, testes com números reais, participação, seção da Fase 7 marcada para preencher) e `docs/retrospectiva.md` (dificuldades do usuário + rascunho por evidência) |
 
 ## Backlog (planned/)
