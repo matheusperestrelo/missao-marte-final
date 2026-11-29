@@ -1,0 +1,35 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        // Só é baixado quando o módulo android entra no build.
+        id 'com.android.application' version '8.6.1'
+    }
+}
+
+rootProject.name = 'missao-marte'
+include 'core', 'lwjgl3', 'tools'
+
+// O módulo android só entra se houver o SDK do Android: ANDROID_HOME,
+// ANDROID_SDK_ROOT ou sdk.dir no local.properties. Sem SDK, o resto compila.
+def temSdk = { ->
+    def env = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+    if (env) return true
+    def local = new File(settingsDir, 'local.properties')
+    if (local.exists()) {
+        def props = new Properties()
+        local.withInputStream { props.load(it) }
+        return props.getProperty('sdk.dir') != null
+    }
+    return false
+}
+
+if (temSdk()) {
+    include 'android'
+} else {
+    logger.lifecycle('AVISO: SDK do Android não encontrado (ANDROID_HOME, ANDROID_SDK_ROOT ou sdk.dir no local.properties). ' +
+            'O módulo android foi ignorado; core, lwjgl3 e tools compilam normalmente.')
+}

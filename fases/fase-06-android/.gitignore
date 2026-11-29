@@ -1,0 +1,7 @@
+build/
+.gradle/
+out/
+ranking.json
+local.properties
+dados/
+bin/
