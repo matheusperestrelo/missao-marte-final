@@ -1,3 +1,5 @@
+> **Concluída em 2026-11-29.** Diferenças do planejado: a Fase 7 foi adiada por decisão do usuário, e os documentos consideram só o que foi implementado até a Fase 6, a atualizar quando a Fase 7 terminar; ficaram `<!-- preencher -->` para o usuário e os integrantes (resultados de QA manual, Kanban, prioridades das melhorias, detalhes das dificuldades, contribuições e comentários pessoais, Fase 7); as contagens de commits e PRs são de antes do merge desta spec; os commits foram feitos só no fim da spec.
+
 # Tarefas: ajuste-relatorio-final
 
 **Issue:** a criar ("Relatório técnico e retrospectiva") · **Depende de:** 18 (`ajuste-docs-repositorio`) · **Branch:** `chore/relatorio-final`
