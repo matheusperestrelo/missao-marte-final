@@ -11,7 +11,7 @@
 
 | Ordem | Spec | Issue | Trilha | Depende de | Status | Resumo |
 |---|---|---|---|---|---|---|
-| 19 | ajuste-relatorio-final | a criar | A | 18 | na fila | `docs/relatorio-tecnico.md` (2–4 páginas, testes com números reais, participação, seção da Fase 7 marcada para preencher) e `docs/retrospectiva.md` (dificuldades do usuário + rascunho por evidência) |
+| 19 | ajuste-relatorio-final | a criar | A | 18 | aguardando QA | `docs/relatorio-tecnico.md` (2–4 páginas, testes com números reais, participação, seção da Fase 7 marcada para preencher) e `docs/retrospectiva.md` (dificuldades do usuário + rascunho por evidência) |
 
 ## Backlog (planned/)
 
