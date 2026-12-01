@@ -17,8 +17,8 @@ Todo texto entre aspas abaixo veio do usuário ou foi aprovado por ele:
 use-o como está (pode ajustar pontuação e concordância, não o conteúdo).
 Não invente fatos, números ou opiniões além do que está aqui.
 
-- [ ] 1. Higiene: ignorar `bin/` e versionar a coleção do Insomnia
-  - status: todo
+- [x] 1. Higiene: ignorar `bin/` e versionar a coleção do Insomnia
+  - status: done
   - `.gitignore` da raiz: acrescentar `bin/` na seção "Compilação" (saída
     de IDE presente em todas as fases). Conferir antes com
     `git ls-files | grep '/bin/'` que nenhum arquivo versionado é afetado.
@@ -38,10 +38,10 @@ Não invente fatos, números ou opiniões além do que está aqui.
     a Fase 5 (preservação de fases anteriores).
   - Commit: `chore: ignora bin/ e versiona a coleção do Insomnia`.
   - _Requisitos: nenhum (ajuste)_
-  - notas:
+  - notas: `bin/` ignorado (nenhum arquivo versionado afetado). Coleção movida com `git mv` para `fases/fase-06-android/servidor/insomnia.json`, workspace renomeado para "Missão Marte — API"; sem token fixo. Desvio mínimo: o JSON original tinha uma quebra de linha crua dentro de uma string (corpo da requisição de derrota, linha 58), o que o tornava JSON inválido; troquei a quebra por um espaço (o corpo é JSON, o espaço é irrelevante) para a importação funcionar. Links acrescentados nos READMEs da Fase 6 e da raiz; Fase 5 intacta. Tarefa sem critério testável; check.sh passou. Pasta `insumos/` removida.
 
-- [ ] 2. Preencher as lacunas do README, do relatório e da retrospectiva
-  - status: todo
+- [x] 2. Preencher as lacunas do README, do relatório e da retrospectiva
+  - status: done
   - Remover cada `<!-- preencher -->` tratado abaixo; os que tratam da
     Fase 7 ficam (ver "Fora deste ajuste").
   - **`README.md`, tabela "Equipe" (≈172-176):** coluna github com
@@ -124,10 +124,10 @@ Não invente fatos, números ou opiniões além do que está aqui.
     seção 7; retrospectiva, linha da data da Fase 7).
   - Commit: `docs: preenche lacunas do relatorio, retrospectiva e README`.
   - _Requisitos: nenhum (ajuste)_
-  - notas:
+  - notas: Lacunas preenchidas em `README.md` (tabela Equipe), `docs/relatorio-tecnico.md` (seções 4 e 7, melhorias futuras) e `docs/retrospectiva.md` (abertura, seções 1, 2, 3 e 5), com os textos do usuário. Na seção 4 do relatório, a frase "Evidências registradas" passou a citar o roteiro da Fase 0 em vez do da Fase 1. `grep preencher` só devolve as lacunas da Fase 7 (relatório linhas 149 e 162; retrospectiva linha 39). Sem código nem teste; check.sh passou. Sem commit, por decisão do usuário (commits só no final da spec).
 
-- [ ] 3. Acertar o GitHub Project e as issues
-  - status: todo
+- [x] 3. Acertar o GitHub Project e as issues
+  - status: done
   - Sem commit de código: a mudança é no GitHub, via `gh`. Registrar em
     `notas:` o que foi executado e o estado final (o commit da tarefa é
     só a atualização deste `tasks.md`). Se a sessão não tiver permissão
@@ -162,4 +162,4 @@ Não invente fatos, números ou opiniões além do que está aqui.
     se faltar, avisar o usuário.
   - Commit: `docs: registra acerto do GitHub Project em ajuste-fechamento-entrega`.
   - _Requisitos: nenhum (ajuste)_
-  - notas:
+  - notas: Executado via `gh` (escopo `project` presente): responsáveis acrescentados nas 30 issues listadas (matheusperestrelo, JoaoRochaC, Felipepss27, inclusive fechadas). Status no Project nº 12: #24 e #25 Concluído; #26 e #29 Em Andamento; #27 e #28 Em Revisão. #24 e #25 já estavam fechadas (não foi preciso fechar); acrescentei o comentário "Entregue no PR #46 (spec fase6-android-build)" em ambas. #26-#29 seguem abertas. Milestones Fase 0 a Fase 6 fechadas (0 issues abertas cada); Fase 7 (1 aberta) e Sprint 5 (3 abertas) ficam abertas. Projects nº 3 a 11 ("untitled"): listados, todos com 0 itens; mantidos por decisão do usuário ("pode manter"), nada apagado (o nº 12, com 30 itens, também intacto). check.sh passou. Sem commit, por decisão do usuário (commits só no final da spec).
