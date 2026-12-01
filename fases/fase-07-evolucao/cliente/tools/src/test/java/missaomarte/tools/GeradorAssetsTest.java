@@ -52,12 +52,38 @@ class GeradorAssetsTest {
         GeradorAssets.gerar(tmp);
 
         for (Imagem imagem : Imagem.values()) {
-            assertMesmosPixels(tmp.resolve(imagem.caminho()),
+            assertPixelsProximos(tmp.resolve(imagem.caminho()),
                     ImagensAssetsTest.pastaAssets().resolve(imagem.caminho()));
         }
         for (Som som : Som.values()) {
             assertArrayEquals(Files.readAllBytes(tmp.resolve(som.caminho())),
                     Files.readAllBytes(ImagensAssetsTest.pastaAssets().resolve(som.caminho())), som.caminho());
+        }
+    }
+
+    /**
+     * Diferença máxima por canal (ARGB) aceita entre o PNG commitado e o gerado nesta máquina.
+     * O antialiasing do Java2D varia um pouco entre sistemas e processadores (ex.: o escudo
+     * gerado em outra máquina difere em 4 pixels de borda, até 18 no alfa); mudanças reais
+     * no desenho passam bem desse limite.
+     */
+    static final int TOLERANCIA_ENTRE_MAQUINAS = 32;
+
+    static void assertPixelsProximos(Path esperado, Path atual) throws IOException {
+        BufferedImage x = ImageIO.read(esperado.toFile());
+        BufferedImage y = ImageIO.read(atual.toFile());
+        assertEquals(x.getWidth(), y.getWidth(), atual.toString());
+        assertEquals(x.getHeight(), y.getHeight(), atual.toString());
+        for (int py = 0; py < x.getHeight(); py++) {
+            for (int px = 0; px < x.getWidth(); px++) {
+                int a = x.getRGB(px, py);
+                int b = y.getRGB(px, py);
+                for (int deslocamento = 0; deslocamento < 32; deslocamento += 8) {
+                    int diferenca = Math.abs(((a >>> deslocamento) & 0xFF) - ((b >>> deslocamento) & 0xFF));
+                    assertTrue(diferenca <= TOLERANCIA_ENTRE_MAQUINAS, atual + " em " + px + "," + py
+                            + ": esperado " + Integer.toHexString(a) + " mas foi " + Integer.toHexString(b));
+                }
+            }
         }
     }
 
