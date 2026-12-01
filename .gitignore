@@ -5,6 +5,7 @@ ranking*.json
 # Compilação
 out/
 build/
+bin/
 .gradle/
 
 # Android

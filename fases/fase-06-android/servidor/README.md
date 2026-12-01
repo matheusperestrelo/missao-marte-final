@@ -125,4 +125,4 @@ fora do Top 10 devolvem `null`.
   segredo e banco gerenciados e migrações no lugar do `ddl-auto=update`; fica para o caso
   de o professor exigir.
 
-Exemplos prontos em [`requests.http`](requests.http).
+Exemplos prontos em [`requests.http`](requests.http) e na coleção do Insomnia [`insomnia.json`](insomnia.json) (Insomnia → Import).

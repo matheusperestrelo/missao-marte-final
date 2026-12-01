@@ -133,7 +133,7 @@ Para o celular falar com o servidor no Mac, gere o APK com `-PservidorPadrao=htt
 
 ### Servidor (Fases 5 e 6)
 
-API REST em Spring Boot 4 (Java 17, H2 em arquivo). O README do servidor traz todos os detalhes ([Fase 5](fases/fase-05-servidor-ranking/servidor/README.md), [Fase 6](fases/fase-06-android/servidor/README.md)) e o `requests.http` da pasta tem exemplos prontos de cada chamada.
+API REST em Spring Boot 4 (Java 17, H2 em arquivo). O README do servidor traz todos os detalhes ([Fase 5](fases/fase-05-servidor-ranking/servidor/README.md), [Fase 6](fases/fase-06-android/servidor/README.md)) e o `requests.http` da pasta tem exemplos prontos de cada chamada (também há a coleção do Insomnia, [`insomnia.json`](fases/fase-06-android/servidor/insomnia.json)).
 
 | Método | Rota | Token | O que faz |
 |---|---|---|---|
