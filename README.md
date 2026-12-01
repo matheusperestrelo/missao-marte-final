@@ -17,7 +17,7 @@ fases/
   fase-04-interface-grafica/  imagens, sons e animações; módulo tools gera os assets
   fase-05-servidor-ranking/   servidor Spring Boot (servidor/) e jogo conectado (cliente/)
   fase-06-android/            servidor/ e cliente/ com o módulo android (APK de debug)
-  fase-07-evolucao-livre/     em andamento (melhoria própria da equipe)
+  fase-07-evolucao/           melhoria própria: escudo que absorve a próxima colisão
 docs/                         análises, arquitetura e tutoriais de cada fase
 specs/                        specs do workflow de desenvolvimento (active, planned, done)
 ESCOPO-PROJETO.md             guia de escopo do projeto
@@ -36,16 +36,17 @@ Cada fase nova é criada numa pasta própria em `fases/`, sem alterar as anterio
 | 4 | [fases/fase-04-interface-grafica/README.md](fases/fase-04-interface-grafica/README.md) | [docs/fase-04-tutorial.md](docs/fase-04-tutorial.md) |
 | 5 | [fases/fase-05-servidor-ranking/README.md](fases/fase-05-servidor-ranking/README.md) (e [servidor](fases/fase-05-servidor-ranking/servidor/README.md), [cliente](fases/fase-05-servidor-ranking/cliente/README.md)) | [docs/fase-05-tutorial.md](docs/fase-05-tutorial.md) |
 | 6 | [fases/fase-06-android/README.md](fases/fase-06-android/README.md) (e [servidor](fases/fase-06-android/servidor/README.md), [cliente](fases/fase-06-android/cliente/README.md)) | [docs/fase-06-tutorial.md](docs/fase-06-tutorial.md) |
+| 7 | [fases/fase-07-evolucao/README.md](fases/fase-07-evolucao/README.md) (e [servidor](fases/fase-07-evolucao/servidor/README.md), [cliente](fases/fase-07-evolucao/cliente/README.md)) | [docs/fase-07-tutorial.md](docs/fase-07-tutorial.md) |
 
 Outros documentos em `docs/`: [arquitetura.md](docs/arquitetura.md) (evolução, regras de dependência e decisões de arquitetura), [contratos.md](docs/contratos.md) (contratos entre as trilhas) e [fase-00-arquitetura.md](docs/fase-00-arquitetura.md) (análise da Fase 0 e proposta de camadas).
 
 ## Requisitos
 
 - **JDK 17** (`java -version` deve mostrar 17). Aponte o `JAVA_HOME` para ele quando o do `PATH` for outro (no macOS: `brew install openjdk@17` e `export JAVA_HOME=$(/usr/libexec/java_home -v 17)`).
-- O Gradle 8.7 (Fases 2 a 6, cliente) **não roda em JDKs mais novos**: no JDK 25 ou 26 falha com "Unsupported class file major version". O servidor (Gradle 9.8.2) também deve ser rodado com o JDK 17.
+- O Gradle 8.7 (Fases 2 a 7, cliente) **não roda em JDKs mais novos**: no JDK 25 ou 26 falha com "Unsupported class file major version". O servidor (Gradle 9.8.2) também deve ser rodado com o JDK 17.
 - Não é preciso instalar o Gradle: o `./gradlew` de cada projeto baixa a versão certa.
-- **Android SDK** (plataforma 35, build-tools 34.0.0 e `ANDROID_HOME`) só para gerar o APK da Fase 6. Sem o SDK o módulo `android` é ignorado com um aviso e o resto compila.
-- Placa de vídeo/driver com OpenGL e saída de áudio para as Fases 3 a 6 (desktop).
+- **Android SDK** (plataforma 35, build-tools 34.0.0 e `ANDROID_HOME`) só para gerar os APKs das Fases 6 e 7. Sem o SDK o módulo `android` é ignorado com um aviso e o resto compila.
+- Placa de vídeo/driver com OpenGL e saída de áudio para as Fases 3 a 7 (desktop).
 - No macOS, o `-XstartOnFirstThread` que o libGDX exige já é passado pelo `run` do `lwjgl3/build.gradle`; não é preciso fazer nada.
 
 ## Como executar
@@ -131,6 +132,32 @@ adb install -r fases/fase-06-android/cliente/android/build/outputs/apk/debug/and
 
 Para o celular falar com o servidor no Mac, gere o APK com `-PservidorPadrao=http://<ip-do-mac>:8080` e suba o servidor com `SERVER_ADDRESS=0.0.0.0`. Detalhes em [fases/fase-06-android/README.md](fases/fase-06-android/README.md) e [docs/fase-06-tutorial.md](docs/fase-06-tutorial.md).
 
+### Fase 7 (evolução livre: escudo)
+
+A Fase 7 é uma cópia independente da Fase 6. A melhoria adiciona um escudo
+coletável que absorve uma única colisão. A regra fica em `domain`/`application`;
+o cliente continua disponível para desktop e Android, e o servidor/ranking
+permanece compatível.
+
+```bash
+cd fases/fase-07-evolucao/cliente
+./gradlew clean build
+./gradlew :lwjgl3:run
+./gradlew :android:assembleDebug       # opcional, requer Android SDK
+```
+
+O servidor continua sendo um projeto Gradle separado:
+
+```bash
+cd fases/fase-07-evolucao/servidor
+./gradlew clean build
+./gradlew bootRun
+```
+
+Detalhes em [fases/fase-07-evolucao/README.md](fases/fase-07-evolucao/README.md),
+[docs/fase-07-escopo.md](docs/fase-07-escopo.md) e
+[docs/fase-07-tutorial.md](docs/fase-07-tutorial.md).
+
 ### Servidor (Fases 5 e 6)
 
 API REST em Spring Boot 4 (Java 17, H2 em arquivo). O README do servidor traz todos os detalhes ([Fase 5](fases/fase-05-servidor-ranking/servidor/README.md), [Fase 6](fases/fase-06-android/servidor/README.md)) e o `requests.http` da pasta tem exemplos prontos de cada chamada.
@@ -164,7 +191,7 @@ export MISSAOMARTE_JWT_SEGREDO="$(head -c 48 /dev/urandom | base64)"
 | Propriedade | Para que serve | Como passar |
 |---|---|---|
 | `missaomarte.servidor` | Endereço do servidor (padrão `http://localhost:8080`) | `./gradlew :lwjgl3:run -Pmissaomarte.servidor=http://outro-pc:8080` (ou `-Dmissaomarte.servidor=...` ao rodar o jar) |
-| `missaomarte.semente` | Semente do sorteio, para repetir o mesmo mapa (inteiro; valor inválido volta ao sorteio com um aviso no `System.err`) | `./gradlew :lwjgl3:run -Pmissaomarte.semente=42` (Fases 4 a 6) |
+| `missaomarte.semente` | Semente do sorteio, para repetir o mesmo mapa (inteiro; valor inválido volta ao sorteio com um aviso no `System.err`) | `./gradlew :lwjgl3:run -Pmissaomarte.semente=42` (Fases 4 a 7) |
 | `servidorPadrao` | Endereço do servidor embutido no APK (padrão `http://10.0.2.2:8080`, o Mac visto do emulador) | `./gradlew :android:assembleDebug -PservidorPadrao=http://<ip-do-mac>:8080` |
 
 ## Equipe
