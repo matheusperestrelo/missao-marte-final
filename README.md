@@ -171,7 +171,7 @@ export MISSAOMARTE_JWT_SEGREDO="$(head -c 48 /dev/urandom | base64)"
 
 | Integrante | github |
 |---|---|
-| Matheus Correia | <!-- preencher --> |
-| André Felipe | <!-- preencher --> |
-| João Gabriel Rocha | <!-- preencher --> |
+| Matheus Correia | [matheusperestrelo](https://github.com/matheusperestrelo) |
+| André Felipe | [Felipepss27](https://github.com/Felipepss27) |
+| João Gabriel Rocha | [JoaoRochaC](https://github.com/JoaoRochaC) |
 
