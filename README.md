@@ -43,10 +43,10 @@ Outros documentos em `docs/`: [arquitetura.md](docs/arquitetura.md) (evolução,
 ## Requisitos
 
 - **JDK 17** (`java -version` deve mostrar 17). Aponte o `JAVA_HOME` para ele quando o do `PATH` for outro (no macOS: `brew install openjdk@17` e `export JAVA_HOME=$(/usr/libexec/java_home -v 17)`).
-- O Gradle 8.7 (Fases 2 a 6, cliente) **não roda em JDKs mais novos**: no JDK 25 ou 26 falha com "Unsupported class file major version". O servidor (Gradle 9.8.2) também deve ser rodado com o JDK 17.
+- O Gradle 8.7 (Fases 2 a 7, cliente) **não roda em JDKs mais novos**: no JDK 25 ou 26 falha com "Unsupported class file major version". O servidor (Gradle 9.8.2) também deve ser rodado com o JDK 17.
 - Não é preciso instalar o Gradle: o `./gradlew` de cada projeto baixa a versão certa.
-- **Android SDK** (plataforma 35, build-tools 34.0.0 e `ANDROID_HOME`) só para gerar o APK da Fase 6. Sem o SDK o módulo `android` é ignorado com um aviso e o resto compila.
-- Placa de vídeo/driver com OpenGL e saída de áudio para as Fases 3 a 6 (desktop).
+- **Android SDK** (plataforma 35, build-tools 34.0.0 e `ANDROID_HOME`) só para gerar os APKs das Fases 6 e 7. Sem o SDK o módulo `android` é ignorado com um aviso e o resto compila.
+- Placa de vídeo/driver com OpenGL e saída de áudio para as Fases 3 a 7 (desktop).
 - No macOS, o `-XstartOnFirstThread` que o libGDX exige já é passado pelo `run` do `lwjgl3/build.gradle`; não é preciso fazer nada.
 
 ## Como executar
@@ -191,7 +191,7 @@ export MISSAOMARTE_JWT_SEGREDO="$(head -c 48 /dev/urandom | base64)"
 | Propriedade | Para que serve | Como passar |
 |---|---|---|
 | `missaomarte.servidor` | Endereço do servidor (padrão `http://localhost:8080`) | `./gradlew :lwjgl3:run -Pmissaomarte.servidor=http://outro-pc:8080` (ou `-Dmissaomarte.servidor=...` ao rodar o jar) |
-| `missaomarte.semente` | Semente do sorteio, para repetir o mesmo mapa (inteiro; valor inválido volta ao sorteio com um aviso no `System.err`) | `./gradlew :lwjgl3:run -Pmissaomarte.semente=42` (Fases 4 a 6) |
+| `missaomarte.semente` | Semente do sorteio, para repetir o mesmo mapa (inteiro; valor inválido volta ao sorteio com um aviso no `System.err`) | `./gradlew :lwjgl3:run -Pmissaomarte.semente=42` (Fases 4 a 7) |
 | `servidorPadrao` | Endereço do servidor embutido no APK (padrão `http://10.0.2.2:8080`, o Mac visto do emulador) | `./gradlew :android:assembleDebug -PservidorPadrao=http://<ip-do-mac>:8080` |
 
 ## Equipe
