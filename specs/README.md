@@ -11,6 +11,7 @@
 
 | Ordem | Spec | Issue | Trilha | Depende de | Status | Resumo |
 |---|---|---|---|---|---|---|
+| 20 | ajuste-fechamento-entrega | #27, #28, #29 | A | — | na fila | Sprint 5: `bin/` no `.gitignore`, coleção do Insomnia versionada na Fase 6, lacunas do README/relatório/retrospectiva preenchidas (exceto Fase 7) e GitHub Project acertado (responsáveis, status, milestones, projects vazios com confirmação) |
 
 ## Backlog (planned/)
 
