@@ -1,3 +1,5 @@
+> **Concluída em 2026-12-01.** Diferenças do planejado: o JSON da coleção do Insomnia tinha uma quebra de linha crua dentro de uma string e foi corrigido (trocada por espaço) para importar; #24 e #25 foram fechadas neste ajuste (as notas da tarefa 3 dizem "já estavam fechadas"); os projects "untitled" vazios (nº 1 a 11) foram mantidos por decisão do usuário; a sugestão de redação em `docs/relatorio-tecnico.md:126-127` não foi aplicada; por decisão do usuário, os commits das tarefas foram feitos só no fim da spec.
+
 # Tarefas: ajuste-fechamento-entrega
 
 Ajuste da Sprint 5, alinhado com o usuário em 2026-12-01. Fecha o que a
