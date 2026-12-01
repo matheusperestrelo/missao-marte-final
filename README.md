@@ -17,7 +17,7 @@ fases/
   fase-04-interface-grafica/  imagens, sons e animações; módulo tools gera os assets
   fase-05-servidor-ranking/   servidor Spring Boot (servidor/) e jogo conectado (cliente/)
   fase-06-android/            servidor/ e cliente/ com o módulo android (APK de debug)
-  fase-07-evolucao-livre/     em andamento (melhoria própria da equipe)
+  fase-07-evolucao/           melhoria própria: escudo que absorve a próxima colisão
 docs/                         análises, arquitetura e tutoriais de cada fase
 specs/                        specs do workflow de desenvolvimento (active, planned, done)
 ESCOPO-PROJETO.md             guia de escopo do projeto
@@ -36,6 +36,7 @@ Cada fase nova é criada numa pasta própria em `fases/`, sem alterar as anterio
 | 4 | [fases/fase-04-interface-grafica/README.md](fases/fase-04-interface-grafica/README.md) | [docs/fase-04-tutorial.md](docs/fase-04-tutorial.md) |
 | 5 | [fases/fase-05-servidor-ranking/README.md](fases/fase-05-servidor-ranking/README.md) (e [servidor](fases/fase-05-servidor-ranking/servidor/README.md), [cliente](fases/fase-05-servidor-ranking/cliente/README.md)) | [docs/fase-05-tutorial.md](docs/fase-05-tutorial.md) |
 | 6 | [fases/fase-06-android/README.md](fases/fase-06-android/README.md) (e [servidor](fases/fase-06-android/servidor/README.md), [cliente](fases/fase-06-android/cliente/README.md)) | [docs/fase-06-tutorial.md](docs/fase-06-tutorial.md) |
+| 7 | [fases/fase-07-evolucao/README.md](fases/fase-07-evolucao/README.md) (e [servidor](fases/fase-07-evolucao/servidor/README.md), [cliente](fases/fase-07-evolucao/cliente/README.md)) | [docs/fase-07-tutorial.md](docs/fase-07-tutorial.md) |
 
 Outros documentos em `docs/`: [arquitetura.md](docs/arquitetura.md) (evolução, regras de dependência e decisões de arquitetura), [contratos.md](docs/contratos.md) (contratos entre as trilhas) e [fase-00-arquitetura.md](docs/fase-00-arquitetura.md) (análise da Fase 0 e proposta de camadas).
 
@@ -130,6 +131,32 @@ adb install -r fases/fase-06-android/cliente/android/build/outputs/apk/debug/and
 ```
 
 Para o celular falar com o servidor no Mac, gere o APK com `-PservidorPadrao=http://<ip-do-mac>:8080` e suba o servidor com `SERVER_ADDRESS=0.0.0.0`. Detalhes em [fases/fase-06-android/README.md](fases/fase-06-android/README.md) e [docs/fase-06-tutorial.md](docs/fase-06-tutorial.md).
+
+### Fase 7 (evolução livre: escudo)
+
+A Fase 7 é uma cópia independente da Fase 6. A melhoria adiciona um escudo
+coletável que absorve uma única colisão. A regra fica em `domain`/`application`;
+o cliente continua disponível para desktop e Android, e o servidor/ranking
+permanece compatível.
+
+```bash
+cd fases/fase-07-evolucao/cliente
+./gradlew clean build
+./gradlew :lwjgl3:run
+./gradlew :android:assembleDebug       # opcional, requer Android SDK
+```
+
+O servidor continua sendo um projeto Gradle separado:
+
+```bash
+cd fases/fase-07-evolucao/servidor
+./gradlew clean build
+./gradlew bootRun
+```
+
+Detalhes em [fases/fase-07-evolucao/README.md](fases/fase-07-evolucao/README.md),
+[docs/fase-07-escopo.md](docs/fase-07-escopo.md) e
+[docs/fase-07-tutorial.md](docs/fase-07-tutorial.md).
 
 ### Servidor (Fases 5 e 6)
 

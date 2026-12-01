@@ -1,0 +1,36 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}
+
+application {
+    mainClass = 'missaomarte.lwjgl3.Lwjgl3Launcher'
+}
+
+run {
+    // O ranking.json fica na raiz da fase, não em lwjgl3/.
+    workingDir = rootProject.projectDir
+
+    // Endereço do servidor: ./gradlew :lwjgl3:run -Pmissaomarte.servidor=http://localhost:8080
+    if (project.hasProperty('missaomarte.servidor')) {
+        systemProperty 'missaomarte.servidor', project.property('missaomarte.servidor')
+    }
+
+    // Semente reproduzível: ./gradlew :lwjgl3:run -Pmissaomarte.semente=42
+    if (project.hasProperty('missaomarte.semente')) {
+        systemProperty 'missaomarte.semente', project.property('missaomarte.semente')
+    }
+
+    // No macOS o LWJGL3 só funciona se a JVM iniciar na primeira thread.
+    if (System.getProperty('os.name').toLowerCase().contains('mac')) {
+        jvmArgs '-XstartOnFirstThread'
+    }
+}
+
+// Os assets ficam em core/assets; no classpath, o Gdx.files.internal os encontra.
+sourceSets.main.resources.srcDirs += [rootProject.file("core/assets")]

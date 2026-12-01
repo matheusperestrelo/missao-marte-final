@@ -1,0 +1,86 @@
+plugins {
+    id 'com.android.application'
+}
+
+configurations {
+    natives
+}
+
+android {
+    namespace 'missaomarte.android'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'missaomarte.android'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+
+        // Endereço do servidor embutido no build:
+        //   ./gradlew :android:assembleDebug -PservidorPadrao=http://192.168.0.10:8080
+        // O padrão 10.0.2.2 é o Mac visto de dentro do emulador.
+        def servidor = project.findProperty('servidorPadrao') ?: 'http://10.0.2.2:8080'
+        buildConfigField 'String', 'SERVIDOR_PADRAO', "\"${servidor}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            // Os assets são os do core, sem cópia; o ícone vem do tools.
+            assets.srcDirs = ['../core/assets']
+            res.srcDirs = ['res']
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
+
+    natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-armeabi-v7a"
+    natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-arm64-v8a"
+    natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86"
+    natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86_64"
+}
+
+// Extrai as bibliotecas nativas do libGDX para libs/<abi>/ (como no template do libGDX).
+tasks.register('copyAndroidNatives') {
+    doFirst {
+        def abis = ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64']
+        abis.each { file("libs/${it}/").mkdirs() }
+        configurations.natives.copy().files.each { jar ->
+            def abi = abis.find { jar.name.endsWith("natives-${it}.jar") }
+            if (abi != null) {
+                copy {
+                    from zipTree(jar)
+                    into file("libs/${abi}")
+                    include '*.so'
+                }
+            }
+        }
+    }
+}
+
+tasks.matching { it.name.contains('merge') && it.name.contains('JniLibFolders') }.configureEach {
+    dependsOn 'copyAndroidNatives'
+}
