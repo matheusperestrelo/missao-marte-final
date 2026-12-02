@@ -60,6 +60,11 @@ public class Nave implements ElementoMapa {
         }
     }
 
+    /** Tira o último passageiro que embarcou; nulo se a nave está vazia. */
+    public Passageiro perderUltimoPassageiro() {
+        return aBordo.isEmpty() ? null : aBordo.remove(aBordo.size() - 1);
+    }
+
     public List<Passageiro> desembarcarTodos() {
         List<Passageiro> desembarcados = new ArrayList<>(aBordo);
         aBordo.clear();

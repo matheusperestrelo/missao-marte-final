@@ -35,6 +35,19 @@ class DificuldadeTest {
         assertEquals(esperada, Dificuldade.deString(texto));
     }
 
+    @ParameterizedTest(name = "{0}: patrulheiros {1}, caçadores {2}, piratas {3}")
+    @CsvSource({
+            "FACIL,   1, 0, 0",
+            "MEDIO,   1, 1, 0",
+            "DIFICIL, 1, 1, 1"
+    })
+    @DisplayName("Inimigos novos entram aos poucos: Fácil só patrulheiro, Médio + caçador, Difícil + pirata")
+    void inimigosNovosPorDificuldade(Dificuldade d, int patrulheiros, int cacadores, int piratas) {
+        assertEquals(patrulheiros, d.patrulheiros());
+        assertEquals(cacadores, d.cacadores());
+        assertEquals(piratas, d.piratas());
+    }
+
     @Test
     @DisplayName("R3.3 nulo vira MEDIO")
     void r3_3_nuloViraMedio() {

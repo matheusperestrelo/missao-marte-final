@@ -3,6 +3,9 @@ package missaomarte.domain;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
+import java.util.OptionalInt;
+import java.util.function.IntUnaryOperator;
 import java.util.function.Supplier;
 
 public class Missao {
@@ -12,8 +15,8 @@ public class Missao {
     private final Base base = new Base();
     private final List<Passageiro> passageirosNoMapa = new ArrayList<>();
     private final List<Passageiro> entregues = new ArrayList<>();
-    private final List<Asteroide> asteroides = new ArrayList<>();
-    private final List<Inimigo> inimigos = new ArrayList<>();
+    // Todos os perigos, na ordem em que entraram (é a ordem em que agem no turno).
+    private final List<Perigo> perigos = new ArrayList<>();
     private Escudo escudo;
     private int total;
 
@@ -36,11 +39,16 @@ public class Missao {
     }
 
     public void adicionarAsteroide(Asteroide asteroide) {
-        asteroides.add(asteroide);
+        adicionarPerigo(asteroide);
     }
 
     public void adicionarInimigo(Inimigo inimigo) {
-        inimigos.add(inimigo);
+        adicionarPerigo(inimigo);
+    }
+
+    public void adicionarPerigo(Perigo perigo) {
+        if (perigo == null) throw new IllegalArgumentException("perigo não pode ser nulo");
+        perigos.add(perigo);
     }
 
     /** Adiciona o único escudo da missão em uma célula livre do mapa. */
@@ -91,15 +99,98 @@ public class Missao {
         return desembarcados.size();
     }
 
+    /**
+     * Cada perigo age uma vez, na ordem em que entrou na missão. Só quem anda ao
+     * acaso consome o sorteio, então asteroides não mudam a sequência aleatória.
+     */
     public void moverInimigos(Supplier<Direcao> direcoes) {
-        for (Inimigo inimigo : inimigos) {
-            inimigo.mover(direcoes.get(), mapa);
+        for (Perigo perigo : perigos) {
+            perigo.agir(new ContextoTurno(mapa, nave.posicao(), direcoes));
         }
     }
 
     public boolean haColisao() {
-        return asteroides.stream().anyMatch(a -> a.colideCom(nave.posicao()))
-                || inimigos.stream().anyMatch(i -> i.colideCom(nave.posicao()));
+        return !perigosNaPosicaoDaNave().isEmpty();
+    }
+
+    /** Perigos na célula da nave, na ordem da missão. */
+    public List<Perigo> perigosNaPosicaoDaNave() {
+        List<Perigo> encontrados = new ArrayList<>();
+        for (Perigo perigo : perigos) {
+            if (perigo.colideCom(nave.posicao())) {
+                encontrados.add(perigo);
+            }
+        }
+        return Collections.unmodifiableList(encontrados);
+    }
+
+    /** Há na célula da nave algum perigo cujo efeito é o pedido. */
+    public boolean haColisao(EfeitoColisao efeito) {
+        return perigosNaPosicaoDaNave().stream().anyMatch(p -> p.efeito() == efeito);
+    }
+
+    /**
+     * O pirata da célula da nave leva o último passageiro embarcado: o passageiro
+     * volta ao mapa numa célula livre e o pirata foge para outra. Vazio quando não
+     * há pirata, a nave está vazia ou não sobra célula livre. {@code sorteio} recebe
+     * a quantidade de opções e devolve um índice (por exemplo, {@code random::nextInt}).
+     */
+    public Optional<Passageiro> sofrerRoubo(IntUnaryOperator sorteio) {
+        Optional<Pirata> pirata = piratasNaPosicaoDaNave().stream().findFirst();
+        if (pirata.isEmpty() || nave.getABordo().isEmpty()) {
+            return Optional.empty();
+        }
+        List<Posicao> livres = celulasLivres();
+        if (livres.size() < 2) {
+            return Optional.empty();
+        }
+        Passageiro roubado = nave.perderUltimoPassageiro();
+        roubado.reposicionar(livres.remove(sorteio.applyAsInt(livres.size())));
+        passageirosNoMapa.add(roubado);
+        pirata.get().fugirPara(livres.get(sorteio.applyAsInt(livres.size())));
+        return Optional.of(roubado);
+    }
+
+    /** O pirata da célula da nave foge sem levar ninguém (o escudo o repeliu). */
+    public void repelirPirata(IntUnaryOperator sorteio) {
+        Optional<Pirata> pirata = piratasNaPosicaoDaNave().stream().findFirst();
+        List<Posicao> livres = celulasLivres();
+        if (pirata.isPresent() && !livres.isEmpty()) {
+            pirata.get().fugirPara(livres.get(sorteio.applyAsInt(livres.size())));
+        }
+    }
+
+    private List<Pirata> piratasNaPosicaoDaNave() {
+        List<Pirata> piratas = new ArrayList<>();
+        for (Perigo perigo : perigosNaPosicaoDaNave()) {
+            if (perigo instanceof Pirata pirata) {
+                piratas.add(pirata);
+            }
+        }
+        return piratas;
+    }
+
+    /** Células do mapa fora da base e sem nenhum elemento, em ordem de linha e coluna. */
+    public List<Posicao> celulasLivres() {
+        List<Posicao> livres = new ArrayList<>();
+        for (int y = mapa.getMin(); y <= mapa.getMax(); y++) {
+            for (int x = mapa.getMin(); x <= mapa.getMax(); x++) {
+                Posicao candidata = new Posicao(x, y);
+                if (!candidata.equals(base.posicao()) && !candidata.equals(nave.posicao())
+                        && !estaOcupada(candidata)) {
+                    livres.add(candidata);
+                }
+            }
+        }
+        return livres;
+    }
+
+    /** Distância em casas do caçador mais próximo até a nave; vazio se não há caçador. */
+    public OptionalInt distanciaDoCacadorMaisProximo() {
+        return perigos.stream()
+                .filter(p -> p instanceof Cacador)
+                .mapToInt(p -> ((Cacador) p).distanciaAte(nave.posicao()))
+                .min();
     }
 
     public int getABordo() {
@@ -130,8 +221,7 @@ public class Missao {
         List<ElementoMapa> elementos = new ArrayList<>();
         elementos.add(nave);
         elementos.addAll(passageirosNoMapa);
-        elementos.addAll(asteroides);
-        elementos.addAll(inimigos);
+        elementos.addAll(perigos);
         if (escudo != null) elementos.add(escudo);
         elementos.add(base);
         return Collections.unmodifiableList(new ArrayList<>(elementos));

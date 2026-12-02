@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-import missaomarte.domain.Direcao;
+import missaomarte.domain.EfeitoColisao;
 import missaomarte.domain.Missao;
 import missaomarte.domain.Nave;
 import missaomarte.domain.Passageiro;
@@ -78,9 +78,9 @@ public class GameSession {
             eventos.add(new EventoJogo(TipoEvento.ESCUDO_COLETADO, null, 0));
         }
 
-        missao.moverInimigos(() -> direcaoSorteada(random.nextInt(4)));
+        missao.moverInimigos(() -> MissaoFactory.direcaoSorteada(random.nextInt(4)));
 
-        if (missao.haColisao()) {
+        if (missao.haColisao(EfeitoColisao.DANO)) {
             if (placar.consumirEscudo()) {
                 eventos.add(new EventoJogo(TipoEvento.COLISAO_ABSORBIDA, null, nave.getVidas()));
             } else {
@@ -91,6 +91,8 @@ public class GameSession {
                     resultado = ResultadoPartida.DERROTA;
                 }
             }
+        } else if (missao.haColisao(EfeitoColisao.ROUBO) && missao.getABordo() > 0) {
+            sofrerRoubo(eventos);
         }
         if (placar.getPontos() <= 0) {
             eventos.add(new EventoJogo(TipoEvento.DERROTA_PONTUACAO_ZERADA, null, 0));
@@ -119,14 +121,18 @@ public class GameSession {
         }
     }
 
-    // Mapeamento da Fase 0: 0 direita, 1 esquerda, 2 baixo, 3 cima.
-    private static Direcao direcaoSorteada(int sorteio) {
-        switch (sorteio) {
-            case 0: return Direcao.DIREITA;
-            case 1: return Direcao.ESQUERDA;
-            case 2: return Direcao.BAIXO;
-            default: return Direcao.CIMA;
+    // Pirata com gente a bordo: o escudo o repele; sem escudo, ele leva o último
+    // passageiro de volta ao mapa e os pontos do embarque vão junto (evita farmar pontos).
+    private void sofrerRoubo(List<EventoJogo> eventos) {
+        if (placar.consumirEscudo()) {
+            missao.repelirPirata(random::nextInt);
+            eventos.add(new EventoJogo(TipoEvento.ROUBO_REPELIDO, null, 0));
+            return;
         }
+        missao.sofrerRoubo(random::nextInt).ifPresent(roubado -> {
+            placar.adicionarPontos(-roubado.pontuacao());
+            eventos.add(new EventoJogo(TipoEvento.ROUBO, roubado.getNome(), roubado.pontuacao()));
+        });
     }
 
     private void congelarDuracao() {

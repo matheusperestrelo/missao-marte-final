@@ -2,7 +2,9 @@ package missaomarte.application;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Random;
 import java.util.stream.Collectors;
 
@@ -25,7 +27,7 @@ import missaomarte.domain.TipoElemento;
 class CompatibilidadeSementeTest {
 
     @Test
-    @DisplayName("A Fase 7 preserva os elementos antigos para as mesmas sementes")
+    @DisplayName("A Fase 7 preserva os elementos antigos para as mesmas sementes (escudo e inimigos novos vêm depois)")
     void elementosAntigosMantemAsMesmasPosicoes() {
         for (long semente : new long[] { 7, 42, 123, 2026 }) {
             for (Dificuldade dificuldade : Dificuldade.values()) {
@@ -36,6 +38,8 @@ class CompatibilidadeSementeTest {
                         "a semente " + semente + " mudou o cenário em " + dificuldade);
                 assertEquals(1, depois.elementos().stream()
                         .filter(e -> e.tipo() == TipoElemento.ESCUDO).count());
+                assertEquals(dificuldade.patrulheiros() + dificuldade.cacadores() + dificuldade.piratas(),
+                        depois.elementos().stream().filter(e -> NOVOS.contains(e.tipo())).count());
             }
         }
     }
@@ -85,9 +89,12 @@ class CompatibilidadeSementeTest {
                 .collect(Collectors.toList());
     }
 
+    private static final Set<TipoElemento> NOVOS =
+            EnumSet.of(TipoElemento.PATRULHEIRO, TipoElemento.CACADOR, TipoElemento.PIRATA);
+
     private static List<String> descreverSemEscudo(Missao missao) {
         return missao.elementos().stream()
-                .filter(e -> e.tipo() != TipoElemento.ESCUDO)
+                .filter(e -> e.tipo() != TipoElemento.ESCUDO && !NOVOS.contains(e.tipo()))
                 .map(e -> e.tipo() + "@" + e.posicao())
                 .collect(Collectors.toList());
     }

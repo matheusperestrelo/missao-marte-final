@@ -1,5 +1,10 @@
 package missaomarte.domain;
 
+/**
+ * Algo que fere a nave ao ocupar a mesma célula. Cada subtipo decide como age no
+ * turno ({@link #agir}) e o que a colisão provoca ({@link #efeito}); a missão
+ * trata todos do mesmo jeito, sem perguntar o tipo.
+ */
 public abstract class Perigo implements ElementoMapa {
 
     protected Posicao posicao;
@@ -15,5 +20,24 @@ public abstract class Perigo implements ElementoMapa {
 
     public boolean colideCom(Posicao outra) {
         return posicao.equals(outra);
+    }
+
+    /** Ação do perigo depois da jogada da nave. O padrão é ficar parado. */
+    public void agir(ContextoTurno contexto) {
+    }
+
+    /** O que a colisão provoca. O padrão é dano (tira vida). */
+    public EfeitoColisao efeito() {
+        return EfeitoColisao.DANO;
+    }
+
+    /** Dá um passo na direção, se o destino estiver dentro do mapa. */
+    protected boolean passo(Direcao direcao, Mapa mapa) {
+        Posicao destino = posicao.mover(direcao);
+        if (!mapa.contem(destino)) {
+            return false;
+        }
+        posicao = destino;
+        return true;
     }
 }
