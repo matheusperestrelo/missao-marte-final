@@ -6,10 +6,12 @@ import java.util.List;
 import java.util.Optional;
 
 import missaomarte.application.Dificuldade;
+import missaomarte.domain.Cenario;
 
 /**
  * Formulário da tela Nova partida, sem libGDX: primeiro o nome do piloto
- * (até 20 caracteres) e depois a dificuldade, escolhida com as setas.
+ * (até 20 caracteres) e depois a dificuldade (setas cima/baixo) e o cenário
+ * (setas esquerda/direita), escolhidos na mesma etapa.
  * O nome vazio vira "Piloto Anônimo" na {@code GameSession}, não aqui.
  *
  * No modo logado o nome é o da conta: o formulário começa direto na
@@ -22,11 +24,13 @@ public class FormularioNovaPartida {
     public enum Etapa { NOME, DIFICULDADE }
 
     private static final List<Dificuldade> OPCOES = Collections.unmodifiableList(Arrays.asList(Dificuldade.values()));
+    private static final List<Cenario> CENARIOS = Collections.unmodifiableList(Arrays.asList(Cenario.values()));
 
     private final StringBuilder nome = new StringBuilder();
     private final boolean nomeDaConta;
     private Etapa etapa = Etapa.NOME;
     private int selecionada = 0; // começa em FACIL
+    private int cenario = 0; // começa em MARTE, o clássico
 
     /** Modo convidado: o jogador digita o nome. */
     public FormularioNovaPartida() {
@@ -79,6 +83,20 @@ public class FormularioNovaPartida {
     /** Toque na dificuldade: passa para a próxima, voltando à primeira depois da última. */
     public void proximaDificuldade() {
         selecionada = (selecionada + 1) % OPCOES.size();
+    }
+
+    /** Seta para a direita (ou toque no cenário): próximo cenário, voltando ao primeiro. */
+    public void proximoCenario() {
+        if (etapa == Etapa.DIFICULDADE) {
+            cenario = (cenario + 1) % CENARIOS.size();
+        }
+    }
+
+    /** Seta para a esquerda: cenário anterior, indo ao último a partir do primeiro. */
+    public void cenarioAnterior() {
+        if (etapa == Etapa.DIFICULDADE) {
+            cenario = (cenario + CENARIOS.size() - 1) % CENARIOS.size();
+        }
     }
 
     /** Toque em Começar: o mesmo resultado do Enter na etapa da dificuldade, em qualquer etapa. */
@@ -140,5 +158,13 @@ public class FormularioNovaPartida {
 
     public Dificuldade selecionada() {
         return OPCOES.get(selecionada);
+    }
+
+    public List<Cenario> cenarios() {
+        return CENARIOS;
+    }
+
+    public Cenario cenario() {
+        return CENARIOS.get(cenario);
     }
 }

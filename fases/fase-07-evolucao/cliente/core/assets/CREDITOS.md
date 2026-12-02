@@ -12,6 +12,13 @@ Para gerá-los de novo, na pasta da fase:
 
 - `imagens/fundo.png`
 - `imagens/terreno.png`
+- `imagens/fundo_deserto.png`
+- `imagens/fundo_gelo.png`
+- `imagens/fundo_fortaleza.png`
+- `imagens/terreno_deserto.png`
+- `imagens/terreno_gelo.png`
+- `imagens/terreno_fortaleza.png`
+- `imagens/pilar.png`
 - `imagens/nave.png`
 - `imagens/propulsor.png`
 - `imagens/base.png`

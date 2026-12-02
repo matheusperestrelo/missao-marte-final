@@ -12,6 +12,13 @@ import java.util.Map;
 public enum Imagem {
     FUNDO("fundo", 1, 800, 600, false),
     TERRENO("terreno", 1, 48, 48, false),
+    FUNDO_DESERTO("fundo_deserto", 1, 800, 600, false),
+    FUNDO_GELO("fundo_gelo", 1, 800, 600, false),
+    FUNDO_FORTALEZA("fundo_fortaleza", 1, 800, 600, false),
+    TERRENO_DESERTO("terreno_deserto", 1, 48, 48, false),
+    TERRENO_GELO("terreno_gelo", 1, 48, 48, false),
+    TERRENO_FORTALEZA("terreno_fortaleza", 1, 48, 48, false),
+    PILAR("pilar", 1, 48, 48, false),
     NAVE("nave", 1, 48, 48, false),
     PROPULSOR("propulsor", 2, 48, 48, true),
     BASE("base", 2, 48, 48, true),

@@ -48,6 +48,9 @@ public final class MensagensPainel {
                     frases.add("Pirata espacial! Ele levou " + evento.passageiro()
                             + " de volta ao mapa. -" + evento.valor() + " pontos!");
                     break;
+                case VENTANIA:
+                    frases.add("Ventania! A nave foi empurrada uma casa para leste.");
+                    break;
                 case ROUBO_REPELIDO:
                     frases.add("Escudo ativado! O pirata fugiu sem levar ninguém.");
                     break;

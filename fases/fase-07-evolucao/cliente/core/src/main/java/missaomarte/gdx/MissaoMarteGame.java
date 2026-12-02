@@ -22,6 +22,7 @@ import missaomarte.application.MissaoFactory;
 import missaomarte.application.ResumoPartida;
 import missaomarte.application.ranking.RankingService;
 import missaomarte.application.servidor.ServidorDoJogo;
+import missaomarte.domain.Cenario;
 import missaomarte.gdx.telas.TelaConta;
 import missaomarte.gdx.telas.TelaMenu;
 import missaomarte.gdx.telas.TelaNovaPartida;
@@ -146,9 +147,9 @@ public class MissaoMarteGame extends Game {
      * Cria uma sessão nova (partida do zero) e abre a tela da Partida. Logado, o
      * resultado vai para o servidor; convidado, a vitória vai para o ranking local.
      */
-    public void iniciarPartida(String piloto, Dificuldade dificuldade) {
+    public void iniciarPartida(String piloto, Dificuldade dificuldade, Cenario cenario) {
         GameSession sessao = new GameSession(fabrica, random, clock);
-        sessao.iniciar(piloto, dificuldade, TAMANHO_MAPA);
+        sessao.iniciar(piloto, dificuldade, TAMANHO_MAPA, cenario);
         ControlePartida controle = conta.logado()
                 ? new ControlePartida(sessao, ranking, new EnvioPartida(servidor, conta))
                 : new ControlePartida(sessao, ranking);

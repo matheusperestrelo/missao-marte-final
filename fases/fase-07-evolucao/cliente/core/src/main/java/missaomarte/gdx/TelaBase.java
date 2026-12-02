@@ -51,8 +51,13 @@ public abstract class TelaBase extends ScreenAdapter {
 
     /** Desenha a imagem de fundo em 0,0, atrás dos textos. Abre e fecha o próprio batch. */
     protected void desenharFundo() {
+        desenharFundo(Imagem.FUNDO);
+    }
+
+    /** Desenha o fundo dado (por exemplo, o do cenário escolhido). */
+    protected void desenharFundo(Imagem fundo) {
         game.getBatch().begin();
-        game.getBatch().draw(game.getRecursos().textura(Imagem.FUNDO), 0, 0);
+        game.getBatch().draw(game.getRecursos().textura(fundo), 0, 0);
         game.getBatch().end();
     }
 

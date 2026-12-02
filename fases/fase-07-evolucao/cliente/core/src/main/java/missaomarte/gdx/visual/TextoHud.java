@@ -42,7 +42,16 @@ public final class TextoHud {
                 "Movimentos: " + sessao.getMovimentos(),
                 "Escudo: " + (sessao.isEscudoCarregado() ? "carregado" : "sem carga")));
         missao.distanciaDoCacadorMaisProximo().ifPresent(d -> linhas.add(radarCacador(d)));
+        sessao.turnosAteVentania().ifPresent(t -> linhas.add(avisoVentania(t)));
         return Collections.unmodifiableList(linhas);
+    }
+
+    /** Contagem da ventania do deserto. */
+    public static String avisoVentania(int turnos) {
+        if (turnos == 1) {
+            return "Ventania no próximo turno!";
+        }
+        return "Ventania em " + turnos + " turnos";
     }
 
     /** Linha do radar: distância em casas até o caçador mais próximo. */

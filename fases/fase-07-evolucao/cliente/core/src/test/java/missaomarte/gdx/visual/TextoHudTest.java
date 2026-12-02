@@ -19,6 +19,7 @@ import missaomarte.application.GameSession;
 import missaomarte.application.MissaoFactory;
 import missaomarte.application.ResultadoPartida;
 import missaomarte.domain.Cacador;
+import missaomarte.domain.Cenario;
 import missaomarte.domain.Mapa;
 import missaomarte.domain.Missao;
 import missaomarte.domain.Nave;
@@ -61,7 +62,7 @@ class TextoHudTest {
     private static GameSession sessao(Missao missao, Clock relogio) {
         MissaoFactory fabrica = new MissaoFactory(new Random(0)) {
             @Override
-            public Missao criar(Dificuldade dificuldade, int tamanho) {
+            public Missao criar(Dificuldade dificuldade, int tamanho, Cenario cenario) {
                 return missao;
             }
         };
@@ -221,5 +222,18 @@ class TextoHudTest {
         assertEquals("Caçador: a 3 casas", TextoHud.painel(comCacador).get(6));
         assertEquals("Caçador: a 1 casa", TextoHud.radarCacador(1));
         assertEquals("Caçador: ALCANCE!", TextoHud.radarCacador(0));
+    }
+
+    @Test
+    @DisplayName("Deserto: o painel conta os turnos até a ventania")
+    void avisoDeVentania() {
+        assertEquals("Ventania em 3 turnos", TextoHud.avisoVentania(3));
+        assertEquals("Ventania no próximo turno!", TextoHud.avisoVentania(1));
+
+        Missao missao = new Missao(new Mapa(5), new Nave(4), Cenario.DESERTO);
+        missao.adicionarPassageiro(new Professor("Dr. Silva", new Posicao(4, 4)));
+        GameSession sessao = sessao(missao, new RelogioManual());
+
+        assertEquals("Ventania em 4 turnos", TextoHud.painel(sessao).get(6));
     }
 }

@@ -8,6 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import missaomarte.application.Dificuldade;
+import missaomarte.domain.Cenario;
 import missaomarte.gdx.FormularioNovaPartida.Etapa;
 
 class FormularioNovaPartidaTest {
@@ -165,5 +166,38 @@ class FormularioNovaPartidaTest {
         form.baixo();
 
         assertEquals(Dificuldade.FACIL, form.selecionada());
+    }
+
+    @Test
+    @DisplayName("Cenário começa em Marte e troca com esquerda/direita, dando a volta")
+    void cenarioComSetasLaterais() {
+        FormularioNovaPartida f = new FormularioNovaPartida();
+        assertEquals(Cenario.MARTE, f.cenario());
+
+        f.proximoCenario();
+        assertEquals(Cenario.MARTE, f.cenario(), "na etapa do nome as setas laterais não trocam o cenário");
+
+        f.enter();
+        f.proximoCenario();
+        assertEquals(Cenario.DESERTO, f.cenario());
+        f.cenarioAnterior();
+        f.cenarioAnterior();
+        assertEquals(Cenario.FORTALEZA, f.cenario());
+        f.proximoCenario();
+        assertEquals(Cenario.MARTE, f.cenario());
+        assertEquals(List.of(Cenario.values()), f.cenarios());
+    }
+
+    @Test
+    @DisplayName("Trocar o cenário não mexe na dificuldade")
+    void cenarioIndependenteDaDificuldade() {
+        FormularioNovaPartida f = new FormularioNovaPartida();
+        f.enter();
+        f.baixo();
+        f.proximoCenario();
+        f.proximoCenario();
+
+        assertEquals(Dificuldade.MEDIO, f.selecionada());
+        assertEquals(Cenario.GELO, f.cenario());
     }
 }
