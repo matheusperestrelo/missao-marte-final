@@ -40,5 +40,9 @@ Os controles permanecem os da Fase 6: `W A S D` ou setas para mover,
 `E` para embarcar e `Q`/`Esc` para abandonar. Ao passar pela célula `S`,
 o escudo é coletado automaticamente. A próxima colisão é absorvida uma única vez.
 
+Inimigos novos: patrulheiro `R` (ronda em linha reta), caçador `H` (persegue a
+nave a cada 2 turnos; o HUD mostra a distância) e pirata espacial `$` (leva um
+passageiro de bordo de volta ao mapa). Detalhes no [README da fase](../README.md).
+
 O modo de conta/ranking continua igual ao da Fase 6; consulte
 [README do servidor](../servidor/README.md) para a API.

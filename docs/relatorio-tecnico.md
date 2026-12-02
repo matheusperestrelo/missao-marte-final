@@ -15,7 +15,7 @@ O Missão Marte é um jogo de resgate em mapa quadrado: a nave embarca passageir
 | 4 | Imagens, sons, animação e HUD; assets gerados por programa | [tutorial](fase-04-tutorial.md) |
 | 5 | Servidor Spring Boot (contas, partidas, ranking global) e cliente integrado | [tutorial](fase-05-tutorial.md) |
 | 6 | Módulo Android com modo toque e servidor configurável | [tutorial](fase-06-tutorial.md) |
-| 7 | Evolução livre: escudo coletável que absorve a próxima colisão | [tutorial](fase-07-tutorial.md) e seção 6 |
+| 7 | Evolução livre: escudo coletável que absorve a próxima colisão e três inimigos novos (patrulheiro, caçador e pirata espacial) | [tutorial](fase-07-tutorial.md) e seção 6 |
 
 Cada fase é uma pasta nova em `fases/`, copiada da anterior; as anteriores não são alteradas. O `.workflow/check.sh` compila e testa todas e confere que a Fase 0 não mudou.
 
@@ -118,10 +118,10 @@ O tutorial da Fase 1 também registra o que **não** é Strategy (a tabela de `A
 | 5 | `fases/fase-05-servidor-ranking/servidor` | 107 |
 | 6 | `fases/fase-06-android/cliente` (`core` 320, `tools` 21) | 341 |
 | 6 | `fases/fase-06-android/servidor` | 111 |
-| 7 | `fases/fase-07-evolucao/cliente` (`core` 329, `tools` 21) | 350 |
+| 7 | `fases/fase-07-evolucao/cliente` (`core` 355, `tools` 21) | 376 |
 | 7 | `fases/fase-07-evolucao/servidor` | 111 |
 
-Na versão final (Fase 7) são **461 testes** (350 no cliente e 111 no servidor); na Fase 6 eram 452. As fases copiam os testes da anterior, então os totais não se somam entre fases. Os números de 2, 4 e 5 conferem com o que os tutoriais registraram nas datas deles (75, 221 mais 18, e 299 mais 107).
+Na versão final (Fase 7, com o escudo e os inimigos novos) são **487 testes** (376 no cliente e 111 no servidor); na Fase 6 eram 452. As fases copiam os testes da anterior, então os totais não se somam entre fases. Os números de 2, 4 e 5 conferem com o que os tutoriais registraram nas datas deles (75, 221 mais 18, e 299 mais 107).
 
 **O que é automático.** Regras de `domain` e `application`, controles e lógica de apresentação sem libGDX, JSON e adaptador do cliente com servidor falso, o servidor inteiro (MockMvc com H2 em memória: cadastro, login, token expirado, partidas, ranking) e os assets gerados (os testes do `tools` falham se o commitado diferir do gerado; na Fase 7, a comparação das imagens aceita até 32 por canal em cada pixel, porque o antialiasing do Java2D muda um pouco entre máquinas). Os testes dos critérios das specs levam o ID no nome; os do cliente da Fase 5, feito fora da fila de specs, usam `@DisplayName` descritivo.
 
@@ -164,7 +164,9 @@ if (missao.haColisao()) {
 
 A camada libGDX só ganhou a imagem `escudo.png` (gerada pelo `tools`) e as mensagens do painel e do HUD. O escudo é sorteado depois de passageiros, asteroides e inimigos, então a mesma semente gera as mesmas posições da Fase 6. O servidor foi copiado sem mudança funcional.
 
-**Testes.** 9 testes novos no `core` (`MissaoEscudoTest`, `GameSessionEscudoTest`, `PlacarTest` e `CompatibilidadeSementeTest`, além de um caso novo em cada um de `TextoHudTest`, `MensagensPainelTest` e `ImagemTest`), cobrindo coleta, colisão absorvida, colisão sem escudo, uso único e compatibilidade da geração aleatória. O workflow `.github/workflows/fase-07.yml` roda `clean build` do cliente e do servidor com JDK 17.
+**Inimigos novos.** Em seguida, a fase ganhou três perigos com comportamento próprio: o **patrulheiro** (`R`) faz ronda em linha reta e dá meia-volta na borda; o **caçador** (`H`) dá um passo em direção à nave a cada 2 turnos, e o HUD mostra a distância; o **pirata espacial** (`$`) não tira vida, mas leva o último passageiro de bordo de volta ao mapa, junto com os pontos do embarque, e foge. A extensão aproveitou o polimorfismo de `Perigo`: cada subtipo sobrescreve `agir(ContextoTurno)` e `efeito()`, e a `Missao` passou a guardar uma única lista de perigos. Eles são sorteados depois do escudo, então a mesma semente mantém as posições antigas. Com eles vieram 26 testes no `core` (`CacadorTest`, `PatrulheiroTest`, `MissaoPirataTest`, `GameSessionInimigosTest` e casos nas classes de apresentação).
+
+**Testes do escudo.** 9 testes novos no `core` (`MissaoEscudoTest`, `GameSessionEscudoTest`, `PlacarTest` e `CompatibilidadeSementeTest`, além de um caso novo em cada um de `TextoHudTest`, `MensagensPainelTest` e `ImagemTest`), cobrindo coleta, colisão absorvida, colisão sem escudo, uso único e compatibilidade da geração aleatória. O workflow `.github/workflows/fase-07.yml` roda `clean build` do cliente e do servidor com JDK 17.
 
 ## 7. Participação de cada integrante
 

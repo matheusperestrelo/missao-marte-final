@@ -34,6 +34,21 @@ fase. Nenhum arquivo da Fase 6 foi alterado.
 A regra fica em `domain`/`application`; libGDX apenas desenha o elemento,
 mostra o estado do placar e traduz os eventos.
 
+## Inimigos novos
+
+Cada um tem um comportamento que o jogador pode aprender e contornar:
+
+| Inimigo | Símbolo | Como age | Efeito ao encontrar a nave | Como despistar |
+|---|---|---|---|---|
+| Patrulheiro | `R` | Anda uma casa por turno em linha reta e dá meia-volta na borda; o desenho aponta para o sentido da ronda | Tira uma vida | É previsível: espere ele passar para cruzar a linha |
+| Caçador | `H` | A cada 2 turnos dá um passo em direção à nave, pelo eixo mais distante (empate: horizontal) | Tira uma vida | Anda na metade do seu ritmo; o radar do HUD (`Caçador: a N casas`) mostra a distância |
+| Pirata espacial | `$` | Anda ao acaso, como o inimigo `X` | Com gente a bordo, leva o último passageiro de volta a uma casa livre do mapa (com os pontos do embarque) e foge; não tira vida. Com a nave vazia, só passa | Entregue antes de encher a nave; o escudo o repele |
+
+Distribuição: Fácil tem 1 patrulheiro; Médio, 1 patrulheiro e 1 caçador; Difícil, os três. O escudo absorve a colisão com qualquer um deles.
+
+Eles são sorteados depois do escudo, então as posições dos elementos das Fases 6
+e 7 continuam iguais para a mesma semente.
+
 ## Comandos
 
 No Windows, use `gradlew.bat`; no macOS/Linux, `./gradlew`.

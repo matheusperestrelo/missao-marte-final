@@ -30,6 +30,36 @@ da Fase 6 em `fases/fase-07-evolucao/`; a pasta da Fase 6 permanece intacta.
   Assim, a sequência aleatória que posiciona os elementos da Fase 6 não muda
   para uma mesma semente.
 
+## Extensão: três inimigos novos
+
+Depois do escudo, a fase ganhou três perigos com comportamentos distintos, para
+que desviar seja uma decisão de rota e não só sorte:
+
+| Inimigo | Símbolo | Como age | Efeito ao encontrar a nave | Como despistar |
+|---|---|---|---|---|
+| Patrulheiro | `R` | Anda uma casa por turno em linha reta e dá meia-volta na borda; o desenho aponta para o sentido da ronda | Tira uma vida | É previsível: espere ele passar para cruzar a linha |
+| Caçador | `H` | A cada 2 turnos dá um passo em direção à nave, pelo eixo mais distante (empate: horizontal) | Tira uma vida | Anda na metade do seu ritmo; o radar do HUD (`Caçador: a N casas`) mostra a distância |
+| Pirata espacial | `$` | Anda ao acaso, como o inimigo `X` | Com gente a bordo, leva o último passageiro de volta a uma casa livre do mapa (com os pontos do embarque) e foge; não tira vida. Com a nave vazia, só passa | Entregue antes de encher a nave; o escudo o repele |
+
+Distribuição: Fácil tem 1 patrulheiro; Médio, 1 patrulheiro e 1 caçador; Difícil, os três. O escudo absorve a colisão com qualquer um deles.
+
+Decisões:
+
+- `domain/Perigo` ganhou `agir(ContextoTurno)` e `efeito()`. Cada subtipo
+  (`Asteroide`, `Inimigo`, `Patrulheiro`, `Cacador`, `Pirata`) decide como se move
+  e o que a colisão provoca; a `Missao` guarda uma única lista de perigos e chama
+  `agir` em todos, na ordem em que entraram.
+- Só quem anda ao acaso consome o sorteio (`ContextoTurno.sorteio`), então
+  asteroides, patrulheiros e caçadores não alteram a sequência do `Random`.
+- O roubo é regra do domínio (`Missao.sofrerRoubo`); a `GameSession` decide a
+  prioridade (dano antes de roubo), gasta o escudo e desconta os pontos do
+  passageiro roubado, para que reembarcar não renda pontos de novo.
+- Os perigos novos são sorteados depois do escudo: o `CompatibilidadeSementeTest`
+  continua provando que os elementos antigos não mudam para a mesma semente.
+- Na apresentação: imagens novas geradas pelo `tools`, o patrulheiro desenhado
+  no sentido da ronda (`Orientado`), o radar do caçador no HUD e o teletransporte
+  visual da fuga do pirata (`MovimentoSuave`).
+
 ## Fora do escopo
 
 Não foram adicionados áudio, animação especial, controles novos, regras no

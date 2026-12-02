@@ -26,6 +26,29 @@ chamadas a `Random` que posicionavam os elementos antigos permanecem na mesma
 ordem, e os testes de compatibilidade comparam as posições da Fase 6 para
 várias sementes e dificuldades.
 
+## Três inimigos novos
+
+| Inimigo | Símbolo | Como age | Efeito ao encontrar a nave | Como despistar |
+|---|---|---|---|---|
+| Patrulheiro | `R` | Anda uma casa por turno em linha reta e dá meia-volta na borda; o desenho aponta para o sentido da ronda | Tira uma vida | É previsível: espere ele passar para cruzar a linha |
+| Caçador | `H` | A cada 2 turnos dá um passo em direção à nave, pelo eixo mais distante (empate: horizontal) | Tira uma vida | Anda na metade do seu ritmo; o radar do HUD (`Caçador: a N casas`) mostra a distância |
+| Pirata espacial | `$` | Anda ao acaso, como o inimigo `X` | Com gente a bordo, leva o último passageiro de volta a uma casa livre do mapa (com os pontos do embarque) e foge; não tira vida. Com a nave vazia, só passa | Entregue antes de encher a nave; o escudo o repele |
+
+Distribuição: Fácil tem 1 patrulheiro; Médio, 1 patrulheiro e 1 caçador; Difícil, os três. O escudo absorve a colisão com qualquer um deles.
+
+A extensão usou o mesmo ponto de apoio do escudo: a regra no `domain` e na
+`application`, testada sem janela. Cada inimigo é uma subclasse de `Perigo` que
+sobrescreve `agir` (como se move) e, no caso do pirata, `efeito` (roubo em vez de
+dano). A `Missao` só chama `agir` em cada perigo, sem saber o tipo (polimorfismo).
+O pirata é o único caso em que a `Missao` precisa do tipo concreto, para fazê-lo
+fugir depois do roubo.
+
+Testes novos: `CacadorTest`, `PatrulheiroTest`, `MissaoPirataTest` e
+`GameSessionInimigosTest` (perseguição, ronda e meia-volta, roubo, repelido pelo
+escudo, nave vazia), além de casos em `DificuldadeTest`, `MissaoFactoryTest`,
+`TextoHudTest`, `MensagensPainelTest`, `ReacaoTurnoTest`, `MovimentoSuaveTest`,
+`DirecaoVisualTest` e `ImagemTest`.
+
 ## Como verificar
 
 Na pasta `fases/fase-07-evolucao/cliente`:
@@ -47,6 +70,10 @@ Os testes novos cobrem coleta, colisão absorvida, colisão sem escudo, uso
 da geração aleatória.
 
 ## Limitações
+
+O caçador e o patrulheiro podem atravessar a nave sem colidir quando os dois
+trocam de casa no mesmo turno (a colisão é checada só na posição final, como no
+inimigo da Fase 6). O pirata não tem som próprio: o roubo usa o som de colisão.
 
 A melhoria oferece uma única carga por missão. Não existe recarga, escolha
 manual de ativação, escudo permanente, som ou animação dedicada. O servidor
