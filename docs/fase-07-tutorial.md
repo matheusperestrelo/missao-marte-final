@@ -81,6 +81,26 @@ com viseira dourada. O escudo já seguia esse padrão e foi mantido. Como antes,
 todos os PNGs são gerados por `./gradlew :tools:gerarAssets` e os testes do
 `tools` conferem que os arquivos commitados batem com o gerador.
 
+## Tela inicial
+
+A tela inicial ganhou cara de menu de jogo espacial de ação, com arte e nome
+próprios:
+
+- **Logotipo:** "MISSÃO MARTE" com letras geométricas inclinadas, acabamento
+  metálico e brilho laranja. É desenhado em vetor pelo `tools` (`ArteMenu`),
+  sem fonte do sistema, para sair igual em qualquer máquina.
+- **Fundo:** nebulosa, Marte com atmosfera e calota polar, uma lua, uma nave-mãe
+  no horizonte e um esquadrão.
+- **Menu:** fica à esquerda, com as opções em maiúsculas e uma barra laranja
+  pulsando na opção destacada.
+- **Navegação:** as setas e o Enter passaram a funcionar, e os atalhos
+  numéricos e o toque continuam iguais.
+- **Movimento:** estrelas próximas passam devagar e, de tempos em tempos, a
+  nave do jogo cruza a tela.
+
+A navegação fica no `ControleMenu` (testada em `ControleMenuTest`), e o texto
+das opções em `TextoMenu`. A tela só desenha.
+
 ## Como verificar
 
 Na pasta `fases/fase-07-evolucao/cliente`:

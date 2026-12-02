@@ -58,6 +58,8 @@ public final class GeradorImagens {
     private static void desenharQuadro(Imagem imagem, int quadro, Graphics2D g) {
         switch (imagem) {
             case FUNDO -> fundo(g);
+            case FUNDO_MENU -> ArteMenu.fundo(g);
+            case TITULO -> ArteMenu.titulo(g);
             case TERRENO -> terreno(g);
             case FUNDO_DESERTO -> fundoDeserto(g);
             case FUNDO_GELO -> fundoGelo(g);

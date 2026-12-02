@@ -11,6 +11,8 @@ import java.util.Map;
  */
 public enum Imagem {
     FUNDO("fundo", 1, 800, 600, false),
+    FUNDO_MENU("fundo_menu", 1, 800, 600, false),
+    TITULO("titulo", 1, 600, 120, false),
     TERRENO("terreno", 1, 48, 48, false),
     FUNDO_DESERTO("fundo_deserto", 1, 800, 600, false),
     FUNDO_GELO("fundo_gelo", 1, 800, 600, false),

@@ -11,6 +11,8 @@ Para gerá-los de novo, na pasta da fase:
 ## Imagens
 
 - `imagens/fundo.png`
+- `imagens/fundo_menu.png`
+- `imagens/titulo.png`
 - `imagens/terreno.png`
 - `imagens/fundo_deserto.png`
 - `imagens/fundo_gelo.png`

@@ -36,6 +36,7 @@ public class ControleMenu {
     private final ContaAtual conta;
     private Estado estado = Estado.NORMAL;
     private String mensagem;
+    private int selecionada;
 
     /** Menu sempre em modo convidado. */
     public ControleMenu(RankingService ranking) {
@@ -54,6 +55,9 @@ public class ControleMenu {
         if (estado == Estado.CONFIRMANDO_LIMPEZA) {
             tratarConfirmacao(c);
             return ComandoMenu.NADA;
+        }
+        if (c >= '1' && c <= ultimaOpcao()) {
+            selecionada = c - '1';
         }
         return conta.logado() ? logado(c) : convidado(c);
     }
@@ -112,6 +116,34 @@ public class ControleMenu {
         }
         mensagem = null;
         return ComandoMenu.SAIR;
+    }
+
+    /** Seta para cima: opção anterior, dando a volta. Parada durante a confirmação. */
+    public void cima() {
+        if (!confirmando()) {
+            int n = opcoes().size();
+            selecionada = (selecionada() + n - 1) % n;
+        }
+    }
+
+    /** Seta para baixo: próxima opção, dando a volta. Parada durante a confirmação. */
+    public void baixo() {
+        if (!confirmando()) {
+            selecionada = (selecionada() + 1) % opcoes().size();
+        }
+    }
+
+    /** Enter: executa a opção destacada, como a tecla do número. Na confirmação, não faz nada. */
+    public ComandoMenu confirmar() {
+        if (confirmando()) {
+            return ComandoMenu.NADA;
+        }
+        return caractere((char) ('1' + selecionada()));
+    }
+
+    /** Índice da opção destacada (0 = primeira); se a lista encolheu, fica na última. */
+    public int selecionada() {
+        return Math.min(selecionada, opcoes().size() - 1);
     }
 
     /** Opções do modo atual, na ordem das teclas. */
