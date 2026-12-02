@@ -52,4 +52,11 @@ class ImagemTest {
         assertEquals(Imagem.GENERICA, Imagem.doSimbolo(' '));
         assertEquals(Imagem.GENERICA, Imagem.doSimbolo('Z'));
     }
+
+    @Test
+    void inimigos_novos_tem_imagem_propria() {
+        assertEquals(Imagem.CACADOR, Imagem.doSimbolo('H'));
+        assertEquals(Imagem.PATRULHEIRO, Imagem.doSimbolo('R'));
+        assertEquals(Imagem.PIRATA, Imagem.doSimbolo('$'));
+    }
 }

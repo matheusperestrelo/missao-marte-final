@@ -16,6 +16,9 @@ public enum Imagem {
     PROPULSOR("propulsor", 2, 48, 48, true),
     BASE("base", 2, 48, 48, true),
     INIMIGO("inimigo", 2, 48, 48, true),
+    CACADOR("cacador", 2, 48, 48, true),
+    PATRULHEIRO("patrulheiro", 1, 48, 48, false),
+    PIRATA("pirata", 2, 48, 48, true),
     ASTEROIDE("asteroide", 1, 48, 48, false),
     ESCUDO("escudo", 1, 48, 48, false),
     PROFESSOR("professor", 1, 48, 48, false),
@@ -39,6 +42,9 @@ public enum Imagem {
         mapa.put('#', ASTEROIDE);
         mapa.put('S', ESCUDO);
         mapa.put('X', INIMIGO);
+        mapa.put('H', CACADOR);
+        mapa.put('R', PATRULHEIRO);
+        mapa.put('$', PIRATA);
         mapa.put('L', BASE);
         return Collections.unmodifiableMap(mapa);
     }

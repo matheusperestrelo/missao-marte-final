@@ -138,4 +138,13 @@ class MensagensPainelTest {
     void sanidade() {
         assertEquals("Fácil", Dificuldade.FACIL.toString());
     }
+
+    @Test
+    @DisplayName("Pirata: roubo com nome e pontos perdidos; repelido pelo escudo")
+    void pirata() {
+        assertEquals(List.of("Pirata espacial! Ele levou Dr. Silva de volta ao mapa. -10 pontos!"),
+                traduzir(new EventoJogo(TipoEvento.ROUBO, "Dr. Silva", 10)));
+        assertEquals(List.of("Escudo ativado! O pirata fugiu sem levar ninguém."),
+                traduzir(new EventoJogo(TipoEvento.ROUBO_REPELIDO, null, 0)));
+    }
 }

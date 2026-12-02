@@ -16,6 +16,9 @@ Para gerá-los de novo, na pasta da fase:
 - `imagens/propulsor.png`
 - `imagens/base.png`
 - `imagens/inimigo.png`
+- `imagens/cacador.png`
+- `imagens/patrulheiro.png`
+- `imagens/pirata.png`
 - `imagens/asteroide.png`
 - `imagens/escudo.png`
 - `imagens/professor.png`

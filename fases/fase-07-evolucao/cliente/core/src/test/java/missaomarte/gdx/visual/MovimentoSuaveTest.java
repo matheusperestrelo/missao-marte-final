@@ -117,4 +117,19 @@ class MovimentoSuaveTest {
         assertTrue(movimento.todosChegaram());
         assertEquals(null, movimento.posicao(passageiro));
     }
+
+    @Test
+    @DisplayName("Salto de mais de uma casa (fuga do pirata) é teletransporte, não deslize")
+    void saltoTeletransporta() {
+        Movel pirata = new Movel(1, 0);
+        MovimentoSuave movimento = new MovimentoSuave();
+        movimento.sincronizar(List.of(pirata));
+
+        pirata.irPara(-4, 3);
+        movimento.sincronizar(List.of(pirata));
+
+        assertEquals(-4f, movimento.posicao(pirata).x(), DELTA);
+        assertEquals(3f, movimento.posicao(pirata).y(), DELTA);
+        assertTrue(movimento.todosChegaram());
+    }
 }

@@ -1,5 +1,6 @@
 package missaomarte.gdx.visual;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -33,13 +34,23 @@ public final class TextoHud {
 
     public static List<String> painel(GameSession sessao) {
         Missao missao = sessao.getMissao();
-        return Collections.unmodifiableList(Arrays.asList(
+        List<String> linhas = new ArrayList<>(Arrays.asList(
                 "Piloto: " + sessao.getPiloto(),
                 "Dificuldade: " + sessao.getDificuldade(),
                 "Entregues: " + missao.getEntregues() + "/" + missao.getTotal(),
                 "Restantes: " + missao.getRestantes(),
                 "Movimentos: " + sessao.getMovimentos(),
                 "Escudo: " + (sessao.isEscudoCarregado() ? "carregado" : "sem carga")));
+        missao.distanciaDoCacadorMaisProximo().ifPresent(d -> linhas.add(radarCacador(d)));
+        return Collections.unmodifiableList(linhas);
+    }
+
+    /** Linha do radar: distância em casas até o caçador mais próximo. */
+    public static String radarCacador(int distancia) {
+        if (distancia == 0) {
+            return "Caçador: ALCANCE!";
+        }
+        return "Caçador: a " + distancia + (distancia == 1 ? " casa" : " casas");
     }
 
     public static int vagasOcupadas(GameSession sessao) {

@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 import missaomarte.domain.ElementoMapa;
 import missaomarte.domain.Missao;
+import missaomarte.domain.Orientado;
 import missaomarte.domain.TipoElemento;
 import missaomarte.gdx.catalogo.Imagem;
 import missaomarte.gdx.visual.DirecaoVisual;
@@ -46,7 +47,9 @@ public class MundoRenderer {
             if (elemento.tipo() == TipoElemento.NAVE) {
                 nave = elemento;
             } else {
-                desenharElemento(batch, Imagem.doSimbolo(elemento.simbolo()), elemento, movimento, relogio, 0f);
+                // Quem tem sentido de deslocamento (patrulheiro) aparece virado para ele.
+                float graus = elemento instanceof Orientado orientado ? DirecaoVisual.graus(orientado.direcao()) : 0f;
+                desenharElemento(batch, Imagem.doSimbolo(elemento.simbolo()), elemento, movimento, relogio, graus);
             }
         }
         if (nave != null && efeitos.naveVisivel()) {

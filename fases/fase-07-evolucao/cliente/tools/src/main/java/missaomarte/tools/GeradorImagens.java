@@ -70,6 +70,9 @@ public final class GeradorImagens {
             case BASE -> base(g, quadro);
             case INIMIGO -> inimigo(g, quadro);
             case ASTEROIDE -> asteroide(g);
+            case CACADOR -> cacador(g, quadro);
+            case PATRULHEIRO -> patrulheiro(g);
+            case PIRATA -> pirata(g, quadro);
             case ESCUDO -> escudo(g);
             case PROFESSOR -> pessoa(g, new Color(0x7A4FC4), true);
             case ENGENHEIRO -> pessoa(g, LARANJA, false);
@@ -184,6 +187,81 @@ public final class GeradorImagens {
         g.setColor(Color.BLACK);
         g.fill(new Ellipse2D.Double(16 + deslocamento / 3, 19, 4, 4));
         g.fill(new Ellipse2D.Double(28 + deslocamento / 3, 19, 4, 4));
+    }
+
+    /** Drone caçador: casco escuro com olho vermelho que pulsa (2 quadros). */
+    private static void cacador(Graphics2D g, int quadro) {
+        Path2D casco = new Path2D.Double();
+        casco.moveTo(24, 6);
+        casco.lineTo(42, 24);
+        casco.lineTo(24, 42);
+        casco.lineTo(6, 24);
+        casco.closePath();
+        g.setColor(new Color(0x2B2F3A));
+        g.fill(casco);
+        g.setColor(VERMELHO);
+        g.setStroke(new BasicStroke(2f));
+        g.draw(casco);
+        g.setColor(CINZA_ESCURO);
+        g.fill(new Rectangle2D.Double(2, 22, 8, 4));
+        g.fill(new Rectangle2D.Double(38, 22, 8, 4));
+        double r = quadro == 0 ? 7 : 10;
+        g.setColor(new Color(0xFF, 0x30, 0x30, quadro == 0 ? 200 : 110));
+        g.fill(new Ellipse2D.Double(24 - r, 24 - r, 2 * r, 2 * r));
+        g.setColor(new Color(0xFFD0D0));
+        g.fill(new Ellipse2D.Double(21, 21, 6, 6));
+    }
+
+    /** Patrulheiro: sentinela em forma de seta (aponta para cima; o jogo gira no sentido da ronda). */
+    private static void patrulheiro(Graphics2D g) {
+        Path2D seta = new Path2D.Double();
+        seta.moveTo(24, 4);
+        seta.lineTo(42, 26);
+        seta.lineTo(32, 26);
+        seta.lineTo(32, 44);
+        seta.lineTo(16, 44);
+        seta.lineTo(16, 26);
+        seta.lineTo(6, 26);
+        seta.closePath();
+        g.setColor(AMARELO);
+        g.fill(seta);
+        g.setColor(new Color(0x1E1E1E));
+        g.setStroke(new BasicStroke(4f));
+        g.draw(new java.awt.geom.Line2D.Double(16, 32, 32, 32));
+        g.draw(new java.awt.geom.Line2D.Double(16, 40, 32, 40));
+        g.setStroke(new BasicStroke(1.5f));
+        g.draw(seta);
+        g.setColor(VERMELHO);
+        g.fill(new Ellipse2D.Double(20, 14, 8, 8));
+    }
+
+    /** Pirata espacial: disco roxo com caveira e bandeira tremulando (2 quadros). */
+    private static void pirata(Graphics2D g, int quadro) {
+        g.setColor(new Color(0x5E2B97));
+        g.fill(new Ellipse2D.Double(4, 22, 40, 16));
+        g.setColor(new Color(0x8E5BD0));
+        g.fill(new java.awt.geom.Arc2D.Double(12, 12, 24, 24, 0, 180, java.awt.geom.Arc2D.PIE));
+        g.setColor(Color.WHITE);
+        g.fill(new Ellipse2D.Double(19, 15, 10, 9));
+        g.setColor(Color.BLACK);
+        g.fill(new Ellipse2D.Double(21, 18, 2.5, 2.5));
+        g.fill(new Ellipse2D.Double(25, 18, 2.5, 2.5));
+        g.setColor(new Color(0x2E2E2E));
+        g.setStroke(new BasicStroke(1.5f));
+        g.draw(new java.awt.geom.Line2D.Double(36, 4, 36, 22));
+        Path2D bandeira = new Path2D.Double();
+        bandeira.moveTo(36, 4);
+        bandeira.lineTo(quadro == 0 ? 46 : 44, quadro == 0 ? 7 : 9);
+        bandeira.lineTo(36, 12);
+        bandeira.closePath();
+        g.setColor(Color.BLACK);
+        g.fill(bandeira);
+        g.setColor(new Color(0x3FE07A));
+        for (int i = 0; i < 4; i++) {
+            boolean acesa = (i + quadro) % 2 == 0;
+            g.setColor(acesa ? new Color(0x3FE07A) : new Color(0x1E6B3A));
+            g.fill(new Ellipse2D.Double(9 + i * 8, 28, 5, 5));
+        }
     }
 
     private static void asteroide(Graphics2D g) {

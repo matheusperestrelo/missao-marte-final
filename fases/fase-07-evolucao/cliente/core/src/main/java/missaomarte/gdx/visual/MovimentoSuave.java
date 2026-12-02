@@ -13,12 +13,16 @@ public class MovimentoSuave {
 
     private final Map<ElementoMapa, PosicaoVisual> posicoes = new IdentityHashMap<>();
 
-    /** Elemento novo nasce no lugar; conhecido passa a mirar a posição lógica; ausente é esquecido. */
+    /**
+     * Elemento novo nasce no lugar; conhecido passa a mirar a posição lógica; ausente é
+     * esquecido. Um salto de mais de uma casa (o pirata fugindo) é teletransporte: o
+     * elemento reaparece no destino em vez de deslizar pelo mapa.
+     */
     public void sincronizar(Iterable<ElementoMapa> elementos) {
         Map<ElementoMapa, PosicaoVisual> atuais = new IdentityHashMap<>();
         for (ElementoMapa elemento : elementos) {
             PosicaoVisual visual = posicoes.get(elemento);
-            if (visual == null) {
+            if (visual == null || visual.saltoAte(elemento.posicao().x(), elemento.posicao().y())) {
                 visual = new PosicaoVisual(elemento.posicao().x(), elemento.posicao().y());
             } else {
                 visual.mirar(elemento.posicao().x(), elemento.posicao().y());

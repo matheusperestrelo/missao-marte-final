@@ -8,6 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import missaomarte.application.Acao;
+import missaomarte.domain.Direcao;
 
 class DirecaoVisualTest {
 
@@ -43,5 +44,14 @@ class DirecaoVisualTest {
         d.registrar(Optional.of(Acao.INVALIDA));
 
         assertEquals(180f, d.graus());
+    }
+
+    @Test
+    @DisplayName("A rotação de uma direção qualquer serve para o patrulheiro")
+    void grausDeUmaDirecao() {
+        assertEquals(0f, DirecaoVisual.graus(Direcao.CIMA));
+        assertEquals(90f, DirecaoVisual.graus(Direcao.ESQUERDA));
+        assertEquals(180f, DirecaoVisual.graus(Direcao.BAIXO));
+        assertEquals(270f, DirecaoVisual.graus(Direcao.DIREITA));
     }
 }

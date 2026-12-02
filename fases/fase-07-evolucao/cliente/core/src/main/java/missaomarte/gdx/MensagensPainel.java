@@ -44,6 +44,13 @@ public final class MensagensPainel {
                 case COLISAO_ABSORBIDA:
                     frases.add("Escudo ativado! Colisão absorvida. Vidas preservadas.");
                     break;
+                case ROUBO:
+                    frases.add("Pirata espacial! Ele levou " + evento.passageiro()
+                            + " de volta ao mapa. -" + evento.valor() + " pontos!");
+                    break;
+                case ROUBO_REPELIDO:
+                    frases.add("Escudo ativado! O pirata fugiu sem levar ninguém.");
+                    break;
                 case COLISAO:
                     if (evento.valor() > 0) {
                         frases.add("Alerta! Colisão detectada! Vidas restantes: " + evento.valor());

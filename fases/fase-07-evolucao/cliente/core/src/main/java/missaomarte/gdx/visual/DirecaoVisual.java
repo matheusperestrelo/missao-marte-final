@@ -22,6 +22,11 @@ public class DirecaoVisual {
 
     /** Rotação anti-horária, em graus, como o {@code SpriteBatch.draw} espera. */
     public float graus() {
+        return graus(direcao);
+    }
+
+    /** Rotação de um desenho que, sem girar, aponta para cima. */
+    public static float graus(Direcao direcao) {
         switch (direcao) {
             case ESQUERDA:
                 return 90f;
