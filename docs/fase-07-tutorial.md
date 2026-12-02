@@ -68,6 +68,19 @@ entrega pelo vento, Marte inalterado, fábrica sem nada sobre pilar), além de
 casos em `FormularioNovaPartidaTest`, `TextoHudTest`, `MensagensPainelTest` e
 `VisualCenarioTest`.
 
+## Guia visual dos sprites
+
+Unidades, itens e ícones do HUD seguem um único guia de estilo, centralizado em
+`tools/.../Sprites.java`: luz vinda do alto à esquerda (degradê do claro ao
+escuro e um reflexo branco), contorno escuro de 2 px (1,5 px nos ícones de
+24 px), sombra elíptica sob o que está pousado e cor por papel (aliados em tons
+quentes e neutros, inimigos em vermelho e magenta, perigos em cinza, itens em
+ciano). Cada passageiro tem um acessório que o identifica: o professor tem
+óculos e livro, o engenheiro tem capacete e chave, e o astronauta tem capacete
+com viseira dourada. O escudo já seguia esse padrão e foi mantido. Como antes,
+todos os PNGs são gerados por `./gradlew :tools:gerarAssets` e os testes do
+`tools` conferem que os arquivos commitados batem com o gerador.
+
 ## Como verificar
 
 Na pasta `fases/fase-07-evolucao/cliente`:

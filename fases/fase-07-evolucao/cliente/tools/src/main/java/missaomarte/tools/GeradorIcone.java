@@ -46,7 +46,7 @@ public final class GeradorIcone {
             double margem = lado * 0.15;
             g.translate(margem, margem);
             g.scale(escala, escala);
-            GeradorImagens.nave(g);
+            Sprites.nave(g);
         } finally {
             g.dispose();
         }
