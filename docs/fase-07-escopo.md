@@ -60,6 +60,30 @@ Decisões:
   no sentido da ronda (`Orientado`), o radar do caçador no HUD e o teletransporte
   visual da fuga do pirata (`MovimentoSuave`).
 
+## Extensão: cenários
+
+| Cenário | Clima | Regra |
+|---|---|---|
+| Marte (padrão) | Terreno vermelho e céu estrelado | A de sempre, sem mudança |
+| Deserto de Sóis Gêmeos | Crepúsculo com dois sóis e dunas | A cada 4 turnos uma ventania empurra a nave uma casa para leste; o HUD conta os turnos (`Ventania em N turnos`). Ser soprado para a base entrega os passageiros |
+| Planeta Gelado | Noite polar com aurora e piso de gelo | Gelo escorregadio: cada movimento leva a nave duas casas (uma se a segunda estiver bloqueada), pelo custo de um ponto. Só a casa final conta para embarque, escudo e colisão |
+| Fortaleza Orbital | Casco de estação com placas de metal | Pilares de aço nas casas com x e y pares e diferentes de zero; nave e inimigos não atravessam. O patrulheiro dá meia-volta no pilar e o caçador contorna pelo outro eixo |
+
+A escolha fica na tela Nova partida: setas para cima e para baixo trocam a dificuldade, setas para a esquerda e para a direita trocam o cenário (no toque, basta tocar no cenário). O fundo da tela já mostra o cenário escolhido.
+
+Decisões:
+
+- `domain/Cenario` guarda a regra de cada cenário (intervalo da ventania, gelo,
+  pilares). `Mapa` ganhou células bloqueadas e `transitavel`; nave e perigos só
+  entram em células transitáveis.
+- `Missao.moverNave` aplica o gelo; `Missao.empurrarNave` aplica o vento; a
+  `GameSession` conta os turnos e decide quando a ventania sopra.
+- Marte é o padrão e não muda nada: a mesma semente gera o mesmo mapa, e
+  `MissaoFactory.criar(dificuldade, tamanho)` continua existindo. Na Fortaleza, o
+  sorteio pula os pilares.
+- A aparência (fundo e terreno) fica em `gdx/visual/VisualCenario`; o domínio
+  não conhece imagens.
+
 ## Fora do escopo
 
 Não foram adicionados áudio, animação especial, controles novos, regras no

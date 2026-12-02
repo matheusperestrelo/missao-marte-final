@@ -49,6 +49,25 @@ escudo, nave vazia), além de casos em `DificuldadeTest`, `MissaoFactoryTest`,
 `TextoHudTest`, `MensagensPainelTest`, `ReacaoTurnoTest`, `MovimentoSuaveTest`,
 `DirecaoVisualTest` e `ImagemTest`.
 
+## Cenários
+
+| Cenário | Clima | Regra |
+|---|---|---|
+| Marte (padrão) | Terreno vermelho e céu estrelado | A de sempre, sem mudança |
+| Deserto de Sóis Gêmeos | Crepúsculo com dois sóis e dunas | A cada 4 turnos uma ventania empurra a nave uma casa para leste; o HUD conta os turnos (`Ventania em N turnos`). Ser soprado para a base entrega os passageiros |
+| Planeta Gelado | Noite polar com aurora e piso de gelo | Gelo escorregadio: cada movimento leva a nave duas casas (uma se a segunda estiver bloqueada), pelo custo de um ponto. Só a casa final conta para embarque, escudo e colisão |
+| Fortaleza Orbital | Casco de estação com placas de metal | Pilares de aço nas casas com x e y pares e diferentes de zero; nave e inimigos não atravessam. O patrulheiro dá meia-volta no pilar e o caçador contorna pelo outro eixo |
+
+A escolha fica na tela Nova partida: setas para cima e para baixo trocam a dificuldade, setas para a esquerda e para a direita trocam o cenário (no toque, basta tocar no cenário). O fundo da tela já mostra o cenário escolhido.
+
+As regras ficam no domínio (`Cenario`, `Mapa`, `Missao`) e na `GameSession`;
+a tela só escolhe o cenário e desenha o fundo, o terreno e os pilares.
+
+Testes novos: `CenarioTest` e `GameSessionCenariosTest` (pilares, gelo, vento,
+entrega pelo vento, Marte inalterado, fábrica sem nada sobre pilar), além de
+casos em `FormularioNovaPartidaTest`, `TextoHudTest`, `MensagensPainelTest` e
+`VisualCenarioTest`.
+
 ## Como verificar
 
 Na pasta `fases/fase-07-evolucao/cliente`:
@@ -70,6 +89,9 @@ Os testes novos cobrem coleta, colisão absorvida, colisão sem escudo, uso
 da geração aleatória.
 
 ## Limitações
+
+O cenário não vai para o ranking local nem para o servidor: partidas em
+cenários diferentes disputam o mesmo ranking.
 
 O caçador e o patrulheiro podem atravessar a nave sem colidir quando os dois
 trocam de casa no mesmo turno (a colisão é checada só na posição final, como no

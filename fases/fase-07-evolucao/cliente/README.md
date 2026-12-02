@@ -44,5 +44,9 @@ Inimigos novos: patrulheiro `R` (ronda em linha reta), caçador `H` (persegue a
 nave a cada 2 turnos; o HUD mostra a distância) e pirata espacial `$` (leva um
 passageiro de bordo de volta ao mapa). Detalhes no [README da fase](../README.md).
 
+Na tela Nova partida, as setas para a esquerda e para a direita escolhem o
+cenário: Marte (clássico), Deserto de Sóis Gêmeos (ventania), Planeta Gelado
+(gelo escorregadio) ou Fortaleza Orbital (pilares).
+
 O modo de conta/ranking continua igual ao da Fase 6; consulte
 [README do servidor](../servidor/README.md) para a API.

@@ -16,7 +16,7 @@ Escrita em 2026-11-29 e atualizada em 2026-12-01 com a Fase 7 (escudo que absorv
 - **Camadas desde a Fase 1.** Trocar a interface sem mexer nas regras: o `domain` do cliente da Fase 5 é idêntico ao da Fase 4, e o console, o libGDX e o Android usam a mesma `GameSession`. A Fase 2 só trocou o build, e o `comparar-hash.sh` confirmou 33 arquivos idênticos (tutorial da Fase 2, seção 10).
 - **Regras de camadas no `check.sh`.** Um `grep` de `import` impede libGDX e Android em `domain`, `application` e `infrastructure` em todas as fases, e o mesmo script confere que a Fase 0 não mudou.
 - **Specs com revisão por tarefa.** Cada tarefa foi revisada e o resultado ficou em `reviews/` (por exemplo, `specs/done/fase6-android-build/reviews/`), e as specs fecharam com uma verificação final.
-- **Contagem de testes.** 487 testes automáticos na Fase 7 (376 no cliente e 111 no servidor), todos passando em 2026-12-01; eram 452 na Fase 6 (origem e detalhe em [relatorio-tecnico.md](relatorio-tecnico.md), seção 4).
+- **Contagem de testes.** 505 testes automáticos na Fase 7 (394 no cliente e 111 no servidor), todos passando em 2026-12-01; eram 452 na Fase 6 (origem e detalhe em [relatorio-tecnico.md](relatorio-tecnico.md), seção 4).
 - **Camadas na Fase 7.** O escudo entrou só em `domain` e `application` (`Escudo`, `Missao`, `Placar`, `GameSession`); a camada libGDX só ganhou o desenho e as mensagens, e as regras foram testadas sem janela.
 
 ## 3. O que faríamos diferente _(sugestão — revisar)_
