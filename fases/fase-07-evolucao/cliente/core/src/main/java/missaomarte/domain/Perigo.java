@@ -31,10 +31,10 @@ public abstract class Perigo implements ElementoMapa {
         return EfeitoColisao.DANO;
     }
 
-    /** Dá um passo na direção, se o destino estiver dentro do mapa. */
+    /** Dá um passo na direção, se o destino for transitável (no mapa e sem pilar). */
     protected boolean passo(Direcao direcao, Mapa mapa) {
         Posicao destino = posicao.mover(direcao);
-        if (!mapa.contem(destino)) {
+        if (!mapa.transitavel(destino)) {
             return false;
         }
         posicao = destino;

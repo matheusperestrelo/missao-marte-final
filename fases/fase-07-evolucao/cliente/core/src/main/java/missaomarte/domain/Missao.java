@@ -12,6 +12,7 @@ public class Missao {
 
     private final Mapa mapa;
     private final Nave nave;
+    private final Cenario cenario;
     private final Base base = new Base();
     private final List<Passageiro> passageirosNoMapa = new ArrayList<>();
     private final List<Passageiro> entregues = new ArrayList<>();
@@ -21,8 +22,37 @@ public class Missao {
     private int total;
 
     public Missao(Mapa mapa, Nave nave) {
+        this(mapa, nave, Cenario.MARTE);
+    }
+
+    public Missao(Mapa mapa, Nave nave, Cenario cenario) {
         this.mapa = mapa;
         this.nave = nave;
+        this.cenario = cenario == null ? Cenario.MARTE : cenario;
+    }
+
+    public Cenario getCenario() {
+        return cenario;
+    }
+
+    /**
+     * Move a nave pela regra do cenário: uma casa e, no gelo, mais uma deslizando
+     * se der. Só a célula final conta (embarque, escudo e colisão). Devolve as
+     * casas andadas (0 quando bateu na borda ou num pilar).
+     */
+    public int moverNave(Direcao direcao) {
+        if (!nave.mover(direcao, mapa)) {
+            return 0;
+        }
+        if (cenario.escorregadio() && nave.mover(direcao, mapa)) {
+            return 2;
+        }
+        return 1;
+    }
+
+    /** Ventania: empurra a nave uma casa no sentido do vento, se der. */
+    public boolean empurrarNave() {
+        return nave.mover(Cenario.DIRECAO_VENTANIA, mapa);
     }
 
     public Mapa getMapa() {
@@ -54,7 +84,7 @@ public class Missao {
     /** Adiciona o único escudo da missão em uma célula livre do mapa. */
     public void adicionarEscudo(Escudo escudo) {
         if (escudo == null) throw new IllegalArgumentException("escudo não pode ser nulo");
-        if (!mapa.contem(escudo.posicao()) || estaOcupada(escudo.posicao())) {
+        if (!mapa.transitavel(escudo.posicao()) || estaOcupada(escudo.posicao())) {
             throw new IllegalArgumentException("posição do escudo inválida ou ocupada");
         }
         if (this.escudo != null) throw new IllegalStateException("a missão já possui um escudo");
@@ -177,7 +207,7 @@ public class Missao {
             for (int x = mapa.getMin(); x <= mapa.getMax(); x++) {
                 Posicao candidata = new Posicao(x, y);
                 if (!candidata.equals(base.posicao()) && !candidata.equals(nave.posicao())
-                        && !estaOcupada(candidata)) {
+                        && !mapa.bloqueada(candidata) && !estaOcupada(candidata)) {
                     livres.add(candidata);
                 }
             }

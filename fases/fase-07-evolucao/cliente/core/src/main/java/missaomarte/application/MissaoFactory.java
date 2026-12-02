@@ -5,6 +5,7 @@ import java.util.Random;
 import missaomarte.domain.Asteroide;
 import missaomarte.domain.Astronauta;
 import missaomarte.domain.Cacador;
+import missaomarte.domain.Cenario;
 import missaomarte.domain.Direcao;
 import missaomarte.domain.Engenheiro;
 import missaomarte.domain.Escudo;
@@ -26,9 +27,14 @@ public class MissaoFactory {
         this.random = random;
     }
 
+    /** Missão no cenário clássico (Marte). */
     public Missao criar(Dificuldade dificuldade, int tamanho) {
-        Mapa mapa = new Mapa(tamanho);
-        Missao missao = new Missao(mapa, new Nave(dificuldade.capacidadeNave()));
+        return criar(dificuldade, tamanho, Cenario.MARTE);
+    }
+
+    public Missao criar(Dificuldade dificuldade, int tamanho, Cenario cenario) {
+        Mapa mapa = cenario.criarMapa(tamanho);
+        Missao missao = new Missao(mapa, new Nave(dificuldade.capacidadeNave()), cenario);
 
         for (int i = 0; i < dificuldade.passageiros(); i++) {
             missao.adicionarPassageiro(criarPassageiro(i, sortearCelulaLivre(missao, mapa)));
@@ -74,7 +80,9 @@ public class MissaoFactory {
             int x = random.nextInt(faixa) + mapa.getMin();
             int y = random.nextInt(faixa) + mapa.getMin();
             Posicao candidata = new Posicao(x, y);
-            if (!candidata.equals(Posicao.ORIGEM) && !missao.estaOcupada(candidata)) {
+            // Pilar não é célula livre; em Marte não há pilares e a sequência não muda.
+            if (!candidata.equals(Posicao.ORIGEM) && !mapa.bloqueada(candidata)
+                    && !missao.estaOcupada(candidata)) {
                 return candidata;
             }
         }

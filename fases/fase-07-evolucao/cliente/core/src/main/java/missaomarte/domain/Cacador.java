@@ -31,10 +31,15 @@ public class Cacador extends Perigo {
         if (dx == 0 && dy == 0) {
             return;
         }
-        if (Math.abs(dx) >= Math.abs(dy)) {
-            passo(dx > 0 ? Direcao.DIREITA : Direcao.ESQUERDA, contexto.mapa());
-        } else {
-            passo(dy > 0 ? Direcao.BAIXO : Direcao.CIMA, contexto.mapa());
+        Direcao horizontal = dx > 0 ? Direcao.DIREITA : Direcao.ESQUERDA;
+        Direcao vertical = dy > 0 ? Direcao.BAIXO : Direcao.CIMA;
+        boolean horizontalPrimeiro = Math.abs(dx) >= Math.abs(dy);
+        Direcao preferida = horizontalPrimeiro ? horizontal : vertical;
+        Direcao alternativa = horizontalPrimeiro ? vertical : horizontal;
+        int outraDistancia = horizontalPrimeiro ? dy : dx;
+        // Pilar no caminho: contorna pelo outro eixo, se ainda faltar andar nele.
+        if (!passo(preferida, contexto.mapa()) && outraDistancia != 0) {
+            passo(alternativa, contexto.mapa());
         }
     }
 
