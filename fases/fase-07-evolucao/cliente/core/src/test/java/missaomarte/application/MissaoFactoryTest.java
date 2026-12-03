@@ -41,6 +41,9 @@ class MissaoFactoryTest {
         assertEquals(d.asteroides(), contar(missao, TipoElemento.ASTEROIDE));
         assertEquals(d.inimigos(), contar(missao, TipoElemento.INIMIGO));
         assertEquals(d.capacidadeNave(), missao.getNave().getCapacidade());
+        assertEquals(d.patrulheiros(), contar(missao, TipoElemento.PATRULHEIRO));
+        assertEquals(d.cacadores(), contar(missao, TipoElemento.CACADOR));
+        assertEquals(d.piratas(), contar(missao, TipoElemento.PIRATA));
     }
 
     @Test

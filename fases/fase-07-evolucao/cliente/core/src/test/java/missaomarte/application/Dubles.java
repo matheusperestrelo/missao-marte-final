@@ -6,6 +6,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.Random;
 
+import missaomarte.domain.Cenario;
 import missaomarte.domain.Missao;
 
 /** Dublês escritos à mão para os testes (sem Mockito). */
@@ -24,7 +25,7 @@ final class Dubles {
         }
 
         @Override
-        public Missao criar(Dificuldade dificuldade, int tamanho) {
+        public Missao criar(Dificuldade dificuldade, int tamanho, Cenario cenario) {
             return missao;
         }
     }

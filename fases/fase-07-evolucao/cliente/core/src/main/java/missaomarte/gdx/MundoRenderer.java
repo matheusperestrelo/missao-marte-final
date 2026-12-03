@@ -8,6 +8,8 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 import missaomarte.domain.ElementoMapa;
 import missaomarte.domain.Missao;
+import missaomarte.domain.Orientado;
+import missaomarte.domain.Posicao;
 import missaomarte.domain.TipoElemento;
 import missaomarte.gdx.catalogo.Imagem;
 import missaomarte.gdx.visual.DirecaoVisual;
@@ -15,6 +17,7 @@ import missaomarte.gdx.visual.EfeitosPartida;
 import missaomarte.gdx.visual.MovimentoSuave;
 import missaomarte.gdx.visual.PosicaoVisual;
 import missaomarte.gdx.visual.RelogioAnimacao;
+import missaomarte.gdx.visual.VisualCenario;
 
 /**
  * Desenha o mapa da partida: terreno, elementos e nave. Só desenha; a decisão de
@@ -35,18 +38,24 @@ public class MundoRenderer {
                           RelogioAnimacao relogio, DirecaoVisual direcao, EfeitosPartida efeitos) {
         float lado = geometria.lado();
         int n = geometria.celulasPorLado();
+        Imagem terreno = VisualCenario.terreno(missao.getCenario());
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
-                batch.draw(recursos.quadro(Imagem.TERRENO, 0),
+                batch.draw(recursos.quadro(terreno, 0),
                         geometria.origemX() + i * lado, geometria.origemY() + j * lado, lado, lado);
             }
+        }
+        for (Posicao pilar : missao.getMapa().getBloqueios()) {
+            batch.draw(recursos.quadro(Imagem.PILAR, 0), geometria.x(pilar.x()), geometria.y(pilar.y()), lado, lado);
         }
         ElementoMapa nave = null;
         for (ElementoMapa elemento : emOrdemDeDesenho(missao)) {
             if (elemento.tipo() == TipoElemento.NAVE) {
                 nave = elemento;
             } else {
-                desenharElemento(batch, Imagem.doSimbolo(elemento.simbolo()), elemento, movimento, relogio, 0f);
+                // Quem tem sentido de deslocamento (patrulheiro) aparece virado para ele.
+                float graus = elemento instanceof Orientado orientado ? DirecaoVisual.graus(orientado.direcao()) : 0f;
+                desenharElemento(batch, Imagem.doSimbolo(elemento.simbolo()), elemento, movimento, relogio, graus);
             }
         }
         if (nave != null && efeitos.naveVisivel()) {

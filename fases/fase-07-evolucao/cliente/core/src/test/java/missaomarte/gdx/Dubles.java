@@ -14,6 +14,7 @@ import missaomarte.application.ranking.RankingEntry;
 import missaomarte.application.ranking.RankingException;
 import missaomarte.application.ranking.RankingRepository;
 import missaomarte.application.ranking.RankingService;
+import missaomarte.domain.Cenario;
 import missaomarte.domain.Missao;
 
 /** Dublês dos testes do pacote gdx (os de outros pacotes são package-private). */
@@ -34,7 +35,7 @@ final class Dubles {
         }
 
         @Override
-        public Missao criar(Dificuldade dificuldade, int tamanho) {
+        public Missao criar(Dificuldade dificuldade, int tamanho, Cenario cenario) {
             return missao;
         }
     }

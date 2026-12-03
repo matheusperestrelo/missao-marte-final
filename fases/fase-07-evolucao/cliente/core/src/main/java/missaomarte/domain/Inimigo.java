@@ -1,5 +1,6 @@
 package missaomarte.domain;
 
+/** Anda uma casa ao acaso por turno. */
 public class Inimigo extends Perigo {
 
     public Inimigo(Posicao posicao) {
@@ -12,9 +13,11 @@ public class Inimigo extends Perigo {
     }
 
     public void mover(Direcao direcao, Mapa mapa) {
-        Posicao destino = posicao.mover(direcao);
-        if (mapa.contem(destino)) {
-            posicao = destino;
-        }
+        passo(direcao, mapa);
+    }
+
+    @Override
+    public void agir(ContextoTurno contexto) {
+        mover(contexto.sorteio().get(), contexto.mapa());
     }
 }

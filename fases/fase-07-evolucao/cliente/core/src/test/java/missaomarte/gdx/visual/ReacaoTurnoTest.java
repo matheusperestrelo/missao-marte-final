@@ -94,4 +94,13 @@ class ReacaoTurnoTest {
         assertEquals(Optional.of("Pontuação zerada"), reacao(TipoEvento.DERROTA_PONTUACAO_ZERADA).causa());
         assertEquals(Optional.empty(), reacao(TipoEvento.VITORIA).causa());
     }
+
+    @Test
+    @DisplayName("Roubo do pirata toca o som de colisão, mas sem explosão")
+    void rouboSemExplosao() {
+        ReacaoTurno roubo = reacao(TipoEvento.EMBARQUE, TipoEvento.ROUBO);
+
+        assertEquals(Optional.of(Som.COLISAO), roubo.efeito());
+        assertEquals(Optional.empty(), roubo.explosao());
+    }
 }

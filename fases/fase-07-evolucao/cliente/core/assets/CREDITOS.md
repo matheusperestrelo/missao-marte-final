@@ -11,11 +11,23 @@ Para gerá-los de novo, na pasta da fase:
 ## Imagens
 
 - `imagens/fundo.png`
+- `imagens/fundo_menu.png`
+- `imagens/titulo.png`
 - `imagens/terreno.png`
+- `imagens/fundo_deserto.png`
+- `imagens/fundo_gelo.png`
+- `imagens/fundo_fortaleza.png`
+- `imagens/terreno_deserto.png`
+- `imagens/terreno_gelo.png`
+- `imagens/terreno_fortaleza.png`
+- `imagens/pilar.png`
 - `imagens/nave.png`
 - `imagens/propulsor.png`
 - `imagens/base.png`
 - `imagens/inimigo.png`
+- `imagens/cacador.png`
+- `imagens/patrulheiro.png`
+- `imagens/pirata.png`
 - `imagens/asteroide.png`
 - `imagens/escudo.png`
 - `imagens/professor.png`

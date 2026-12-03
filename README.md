@@ -135,7 +135,12 @@ Para o celular falar com o servidor no Mac, gere o APK com `-PservidorPadrao=htt
 ### Fase 7 (evolução livre: escudo)
 
 A Fase 7 é uma cópia independente da Fase 6. A melhoria adiciona um escudo
-coletável que absorve uma única colisão. A regra fica em `domain`/`application`;
+coletável que absorve uma única colisão e três inimigos novos, cada um com um
+comportamento próprio: patrulheiro `R` (ronda previsível), caçador `H` (persegue
+a nave) e pirata espacial `$` (rouba passageiros em vez de vidas). Na Nova
+partida, o jogador também escolhe o cenário: Marte (clássico), Deserto de Sóis
+Gêmeos, Planeta Gelado ou Fortaleza Orbital, cada um com uma regra de movimento
+própria. A regra fica em `domain`/`application`;
 o cliente continua disponível para desktop e Android, e o servidor/ranking
 permanece compatível.
 

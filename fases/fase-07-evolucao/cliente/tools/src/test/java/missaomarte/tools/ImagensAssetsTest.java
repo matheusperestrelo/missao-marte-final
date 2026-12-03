@@ -19,7 +19,9 @@ import org.junit.jupiter.api.Test;
 /** Confere os PNG commitados em core/assets contra o catálogo. */
 class ImagensAssetsTest {
 
-    private static final Set<Imagem> OPACAS = EnumSet.of(Imagem.FUNDO, Imagem.TERRENO);
+    private static final Set<Imagem> OPACAS = EnumSet.of(Imagem.FUNDO, Imagem.FUNDO_MENU, Imagem.TERRENO,
+            Imagem.FUNDO_DESERTO, Imagem.FUNDO_GELO, Imagem.FUNDO_FORTALEZA,
+            Imagem.TERRENO_DESERTO, Imagem.TERRENO_GELO, Imagem.TERRENO_FORTALEZA);
 
     static Path pastaAssets() {
         return Paths.get(System.getProperty("missaomarte.assets"));

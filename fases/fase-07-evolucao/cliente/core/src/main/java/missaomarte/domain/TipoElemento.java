@@ -7,6 +7,9 @@ public enum TipoElemento {
     ASTRONAUTA('T', "Astronauta"),
     ASTEROIDE('#', "Asteroide"),
     INIMIGO('X', "Inimigo"),
+    CACADOR('H', "Caçador"),
+    PATRULHEIRO('R', "Patrulheiro"),
+    PIRATA('$', "Pirata Espacial"),
     ESCUDO('S', "Escudo"),
     BASE('L', "Plataforma de Pouso");
 

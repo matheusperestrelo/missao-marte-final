@@ -155,4 +155,39 @@ class ControleMenuTest {
         assertTrue(menu.confirmando());
         assertTrue(menu.mensagem().isEmpty());
     }
+
+    @Test
+    @DisplayName("Setas: começa na primeira opção e dá a volta nas duas pontas")
+    void setasNavegamComVolta() {
+        assertEquals(0, menu.selecionada());
+        menu.cima();
+        assertEquals(4, menu.selecionada());
+        menu.baixo();
+        menu.baixo();
+        assertEquals(1, menu.selecionada());
+    }
+
+    @Test
+    @DisplayName("Enter executa a opção destacada, igual à tecla do número")
+    void enterExecutaADestacada() {
+        assertEquals(ComandoMenu.NOVA_PARTIDA, menu.confirmar());
+        menu.baixo();
+        assertEquals(ComandoMenu.RANKING, menu.confirmar());
+        menu.cima();
+        menu.cima();
+        assertEquals(ComandoMenu.SAIR, menu.confirmar());
+    }
+
+    @Test
+    @DisplayName("Tecla de número também move o destaque; na confirmação, setas e Enter não fazem nada")
+    void numeroMoveDestaqueEConfirmacaoTrava() {
+        menu.caractere('3');
+        assertEquals(2, menu.selecionada());
+        assertTrue(menu.confirmando());
+
+        menu.baixo();
+        assertEquals(2, menu.selecionada());
+        assertEquals(ComandoMenu.NADA, menu.confirmar());
+        assertTrue(menu.confirmando(), "Enter não responde a pergunta: só S ou N");
+    }
 }

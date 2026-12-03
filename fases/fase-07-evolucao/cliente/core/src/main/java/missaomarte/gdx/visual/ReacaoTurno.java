@@ -32,7 +32,7 @@ public final class ReacaoTurno {
 
     /** Efeito do evento mais importante: colisão, entrega, embarque, movimento. Recusas não tocam. */
     public Optional<Som> efeito() {
-        if (tipos.contains(TipoEvento.COLISAO)) {
+        if (tipos.contains(TipoEvento.COLISAO) || tipos.contains(TipoEvento.ROUBO)) {
             return Optional.of(Som.COLISAO);
         }
         if (tipos.contains(TipoEvento.ENTREGA)) {

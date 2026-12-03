@@ -34,6 +34,36 @@ fase. Nenhum arquivo da Fase 6 foi alterado.
 A regra fica em `domain`/`application`; libGDX apenas desenha o elemento,
 mostra o estado do placar e traduz os eventos.
 
+## Inimigos novos
+
+Cada um tem um comportamento que o jogador pode aprender e contornar:
+
+| Inimigo | Símbolo | Como age | Efeito ao encontrar a nave | Como despistar |
+|---|---|---|---|---|
+| Patrulheiro | `R` | Anda uma casa por turno em linha reta e dá meia-volta na borda; o desenho aponta para o sentido da ronda | Tira uma vida | É previsível: espere ele passar para cruzar a linha |
+| Caçador | `H` | A cada 2 turnos dá um passo em direção à nave, pelo eixo mais distante (empate: horizontal) | Tira uma vida | Anda na metade do seu ritmo; o radar do HUD (`Caçador: a N casas`) mostra a distância |
+| Pirata espacial | `$` | Anda ao acaso, como o inimigo `X` | Com gente a bordo, leva o último passageiro de volta a uma casa livre do mapa (com os pontos do embarque) e foge; não tira vida. Com a nave vazia, só passa | Entregue antes de encher a nave; o escudo o repele |
+
+Distribuição: Fácil tem 1 patrulheiro; Médio, 1 patrulheiro e 1 caçador; Difícil, os três. O escudo absorve a colisão com qualquer um deles.
+
+Eles são sorteados depois do escudo, então as posições dos elementos das Fases 6
+e 7 continuam iguais para a mesma semente.
+
+## Cenários
+
+Os cenários têm nomes e arte próprios, inspirados no clima das sagas espaciais:
+
+| Cenário | Clima | Regra |
+|---|---|---|
+| Marte (padrão) | Terreno vermelho e céu estrelado | A de sempre, sem mudança |
+| Deserto de Sóis Gêmeos | Crepúsculo com dois sóis e dunas | A cada 4 turnos uma ventania empurra a nave uma casa para leste; o HUD conta os turnos (`Ventania em N turnos`). Ser soprado para a base entrega os passageiros |
+| Planeta Gelado | Noite polar com aurora e piso de gelo | Gelo escorregadio: cada movimento leva a nave duas casas (uma se a segunda estiver bloqueada), pelo custo de um ponto. Só a casa final conta para embarque, escudo e colisão |
+| Fortaleza Orbital | Casco de estação com placas de metal | Pilares de aço nas casas com x e y pares e diferentes de zero; nave e inimigos não atravessam. O patrulheiro dá meia-volta no pilar e o caçador contorna pelo outro eixo |
+
+A escolha fica na tela Nova partida: setas para cima e para baixo trocam a dificuldade, setas para a esquerda e para a direita trocam o cenário (no toque, basta tocar no cenário). O fundo da tela já mostra o cenário escolhido.
+
+O cenário não muda o ranking nem o servidor: a partida é registrada como antes.
+
 ## Comandos
 
 No Windows, use `gradlew.bat`; no macOS/Linux, `./gradlew`.

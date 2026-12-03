@@ -25,6 +25,11 @@ public class PosicaoVisual {
         this.alvoY = novoAlvoY;
     }
 
+    /** O novo alvo fica a mais de uma casa do alvo atual (não é um passo comum). */
+    public boolean saltoAte(int novoAlvoX, int novoAlvoY) {
+        return Math.abs(novoAlvoX - alvoX) + Math.abs(novoAlvoY - alvoY) > 1;
+    }
+
     public void avancar(float delta) {
         float passo = CELULAS_POR_SEGUNDO * delta;
         x = aproximar(x, alvoX, passo);

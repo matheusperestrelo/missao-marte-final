@@ -35,11 +35,14 @@ public class Nave implements ElementoMapa {
         return vidas;
     }
 
-    public void mover(Direcao direcao, Mapa mapa) {
+    /** Anda uma casa, se o destino for transitável; devolve se andou. */
+    public boolean mover(Direcao direcao, Mapa mapa) {
         Posicao destino = posicao.mover(direcao);
-        if (mapa.contem(destino)) {
-            posicao = destino;
+        if (!mapa.transitavel(destino)) {
+            return false;
         }
+        posicao = destino;
+        return true;
     }
 
     public boolean estaCheia() {
@@ -58,6 +61,11 @@ public class Nave implements ElementoMapa {
         if (vidas > 0) {
             vidas--;
         }
+    }
+
+    /** Tira o último passageiro que embarcou; nulo se a nave está vazia. */
+    public Passageiro perderUltimoPassageiro() {
+        return aBordo.isEmpty() ? null : aBordo.remove(aBordo.size() - 1);
     }
 
     public List<Passageiro> desembarcarTodos() {

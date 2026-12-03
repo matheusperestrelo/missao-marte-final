@@ -4,9 +4,11 @@ import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.Random;
 
-import missaomarte.domain.Direcao;
+import missaomarte.domain.Cenario;
+import missaomarte.domain.EfeitoColisao;
 import missaomarte.domain.Missao;
 import missaomarte.domain.Nave;
 import missaomarte.domain.Passageiro;
@@ -24,6 +26,7 @@ public class GameSession {
     private Missao missao;
     private String piloto;
     private Dificuldade dificuldade;
+    private int turnos;
     private Placar placar;
     private long inicioMillis;
     private long duracaoSegundos;
@@ -36,11 +39,16 @@ public class GameSession {
     }
 
     public void iniciar(String piloto, Dificuldade dificuldade, int tamanho) {
+        iniciar(piloto, dificuldade, tamanho, Cenario.MARTE);
+    }
+
+    public void iniciar(String piloto, Dificuldade dificuldade, int tamanho, Cenario cenario) {
         this.piloto = (piloto == null || piloto.trim().isEmpty()) ? PILOTO_PADRAO : piloto;
         this.dificuldade = dificuldade;
         int tamanhoFinal = tamanho < 1 ? TAMANHO_PADRAO : tamanho;
         // A fábrica sempre cria >= 4 passageiros; missão vazia não ocorre por aqui.
-        this.missao = fabrica.criar(dificuldade, tamanhoFinal);
+        this.missao = fabrica.criar(dificuldade, tamanhoFinal, cenario == null ? Cenario.MARTE : cenario);
+        this.turnos = 0;
         this.placar = new Placar(dificuldade.pontuacaoInicial());
         this.duracaoSegundos = 0;
         this.resultado = ResultadoPartida.EM_ANDAMENTO;
@@ -59,9 +67,10 @@ public class GameSession {
 
         List<EventoJogo> eventos = new ArrayList<>();
         Nave nave = missao.getNave();
+        turnos++;
 
         if (acao.ehMovimento()) {
-            nave.mover(acao.direcao(), missao.getMapa());
+            missao.moverNave(acao.direcao());
             placar.reduzirPonto();
             placar.registrarMovimento();
             eventos.add(new EventoJogo(TipoEvento.MOVIMENTO, null, 0));
@@ -72,15 +81,16 @@ public class GameSession {
         } else {
             embarcar(eventos);
         }
+        soprarVentania(eventos);
 
         if (missao.coletarEscudoNaPosicaoDaNave()) {
             placar.carregarEscudo();
             eventos.add(new EventoJogo(TipoEvento.ESCUDO_COLETADO, null, 0));
         }
 
-        missao.moverInimigos(() -> direcaoSorteada(random.nextInt(4)));
+        missao.moverInimigos(() -> MissaoFactory.direcaoSorteada(random.nextInt(4)));
 
-        if (missao.haColisao()) {
+        if (missao.haColisao(EfeitoColisao.DANO)) {
             if (placar.consumirEscudo()) {
                 eventos.add(new EventoJogo(TipoEvento.COLISAO_ABSORBIDA, null, nave.getVidas()));
             } else {
@@ -91,6 +101,8 @@ public class GameSession {
                     resultado = ResultadoPartida.DERROTA;
                 }
             }
+        } else if (missao.haColisao(EfeitoColisao.ROUBO) && missao.getABordo() > 0) {
+            sofrerRoubo(eventos);
         }
         if (placar.getPontos() <= 0) {
             eventos.add(new EventoJogo(TipoEvento.DERROTA_PONTUACAO_ZERADA, null, 0));
@@ -119,14 +131,44 @@ public class GameSession {
         }
     }
 
-    // Mapeamento da Fase 0: 0 direita, 1 esquerda, 2 baixo, 3 cima.
-    private static Direcao direcaoSorteada(int sorteio) {
-        switch (sorteio) {
-            case 0: return Direcao.DIREITA;
-            case 1: return Direcao.ESQUERDA;
-            case 2: return Direcao.BAIXO;
-            default: return Direcao.CIMA;
+    // Deserto: a cada N turnos o vento empurra a nave; cair na base também entrega.
+    private void soprarVentania(List<EventoJogo> eventos) {
+        int intervalo = missao.getCenario().ventaniaACada();
+        if (intervalo == 0 || turnos % intervalo != 0 || !missao.empurrarNave()) {
+            return;
         }
+        eventos.add(new EventoJogo(TipoEvento.VENTANIA, null, 0));
+        int entregues = missao.desembarcarNaBase();
+        if (entregues > 0) {
+            eventos.add(new EventoJogo(TipoEvento.ENTREGA, null, entregues));
+        }
+    }
+
+    /** Turnos até a próxima ventania (1 = no próximo turno); vazio fora do deserto. */
+    public OptionalInt turnosAteVentania() {
+        int intervalo = missao.getCenario().ventaniaACada();
+        if (intervalo == 0) {
+            return OptionalInt.empty();
+        }
+        return OptionalInt.of(intervalo - turnos % intervalo);
+    }
+
+    public Cenario getCenario() {
+        return missao.getCenario();
+    }
+
+    // Pirata com gente a bordo: o escudo o repele; sem escudo, ele leva o último
+    // passageiro de volta ao mapa e os pontos do embarque vão junto (evita farmar pontos).
+    private void sofrerRoubo(List<EventoJogo> eventos) {
+        if (placar.consumirEscudo()) {
+            missao.repelirPirata(random::nextInt);
+            eventos.add(new EventoJogo(TipoEvento.ROUBO_REPELIDO, null, 0));
+            return;
+        }
+        missao.sofrerRoubo(random::nextInt).ifPresent(roubado -> {
+            placar.adicionarPontos(-roubado.pontuacao());
+            eventos.add(new EventoJogo(TipoEvento.ROUBO, roubado.getNome(), roubado.pontuacao()));
+        });
     }
 
     private void congelarDuracao() {

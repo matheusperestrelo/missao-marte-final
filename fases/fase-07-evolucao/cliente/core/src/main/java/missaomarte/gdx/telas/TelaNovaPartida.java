@@ -18,23 +18,25 @@ import missaomarte.gdx.ModoEntrada;
 import missaomarte.gdx.ResultadoFormulario;
 import missaomarte.gdx.TelaBase;
 import missaomarte.gdx.toque.Retangulo;
+import missaomarte.gdx.visual.VisualCenario;
 
-/** Nova partida: nome do piloto e dificuldade. O estado fica no {@link FormularioNovaPartida}. */
+/** Nova partida: nome do piloto, dificuldade e cenário. O estado fica no {@link FormularioNovaPartida}. */
 public class TelaNovaPartida extends TelaBase {
 
     private static final String DICA_NOME = "Enter confirma · vazio = Piloto Anônimo · Esc volta ao Menu";
     private static final String DICA_DIFICULDADE =
-            "Setas (cima/baixo) escolhem · Enter inicia · Esc volta ao nome";
+            "Cima/baixo: dificuldade · Esquerda/direita: cenário · Enter inicia · Esc volta ao nome";
 
     private static final String DICA_CONTA = "Logado: a partida usa o nome da conta";
     private static final String DICA_DIFICULDADE_CONTA =
-            "Setas (cima/baixo) escolhem · Enter inicia · Esc volta ao Menu";
+            "Cima/baixo: dificuldade · Esquerda/direita: cenário · Enter inicia · Esc volta ao Menu";
 
     private static final String DICA_NOME_TOQUE = "Toque no nome para digitar · vazio = Piloto Anônimo";
 
     // Áreas tocáveis (mundo, y para cima): o nome, a lista de dificuldades e o botão Começar.
     private static final Retangulo AREA_NOME = new Retangulo(120, 385, 560, 60);
-    private static final Retangulo AREA_DIFICULDADE = new Retangulo(120, 185, 560, 140);
+    private static final Retangulo AREA_DIFICULDADE = new Retangulo(120, 185, 290, 140);
+    private static final Retangulo AREA_CENARIO = new Retangulo(420, 185, 340, 140);
     private static final Retangulo AREA_COMECAR = new Retangulo(300, 60, 200, 60);
 
     private final FormularioNovaPartida formulario;
@@ -74,6 +76,14 @@ public class TelaNovaPartida extends TelaBase {
                         tocarSeDificuldade();
                         formulario.baixo();
                         return true;
+                    case Keys.RIGHT:
+                        tocarSeDificuldade();
+                        formulario.proximoCenario();
+                        return true;
+                    case Keys.LEFT:
+                        tocarSeDificuldade();
+                        formulario.cenarioAnterior();
+                        return true;
                     case Keys.ENTER:
                     case Keys.NUMPAD_ENTER:
                         executar(formulario.enter());
@@ -97,6 +107,9 @@ public class TelaNovaPartida extends TelaBase {
                 } else if (AREA_DIFICULDADE.contem(ponto.x, ponto.y)) {
                     tocarSelecionar();
                     formulario.proximaDificuldade();
+                } else if (AREA_CENARIO.contem(ponto.x, ponto.y)) {
+                    tocarSelecionar();
+                    formulario.proximoCenario();
                 } else if (AREA_NOME.contem(ponto.x, ponto.y) && !formulario.nomeDaConta()) {
                     pedirNome();
                 }
@@ -135,7 +148,7 @@ public class TelaNovaPartida extends TelaBase {
         switch (resultado) {
             case INICIAR:
                 tocarSelecionar();
-                game.iniciarPartida(formulario.nome(), formulario.selecionada());
+                game.iniciarPartida(formulario.nome(), formulario.selecionada(), formulario.cenario());
                 break;
             case VOLTAR_MENU:
                 game.irParaMenu();
@@ -152,7 +165,8 @@ public class TelaNovaPartida extends TelaBase {
         Color corNome = noNome ? Color.YELLOW : Color.LIGHT_GRAY;
         Color corLista = noNome ? Color.LIGHT_GRAY : Color.YELLOW;
 
-        desenharFundo();
+        // O fundo já mostra o cenário escolhido.
+        desenharFundo(VisualCenario.fundo(formulario.cenario()));
         game.getBatch().begin();
         escrever("Nova partida", 0, 540, MissaoMarteGame.LARGURA, Align.center, Color.WHITE, 2f);
 
@@ -162,16 +176,21 @@ public class TelaNovaPartida extends TelaBase {
         escrever(formulario.nomeDaConta() ? DICA_CONTA : (toque ? DICA_NOME_TOQUE : DICA_NOME),
                 120, 375, 560, Align.left, Color.GRAY, 1f);
 
-        escrever("Dificuldade:", 120, 310, 560, Align.left, corLista, 1.2f);
+        escrever("Dificuldade:", 120, 310, 280, Align.left, corLista, 1.2f);
         float y = 280;
         for (Dificuldade opcao : formulario.opcoes()) {
             boolean marcada = opcao == formulario.selecionada();
             String texto = (marcada ? "> " : "  ") + opcao;
             Color cor = marcada ? (noNome ? Color.WHITE : Color.YELLOW) : Color.GRAY;
-            y -= escrever(texto, 140, y, 400, Align.left, cor, 1.4f) + 14;
+            y -= escrever(texto, 140, y, 270, Align.left, cor, 1.4f) + 14;
         }
+
+        escrever("Cenário:", 420, 310, 340, Align.left, corLista, 1.2f);
+        String nomeCenario = noNome ? formulario.cenario().nome() : "< " + formulario.cenario().nome() + " >";
+        float alturaNome = escrever(nomeCenario, 420, 280, 340, Align.left, noNome ? Color.WHITE : Color.YELLOW, 1.2f);
+        escrever(formulario.cenario().descricao(), 420, 280 - alturaNome - 12, 340, Align.left, Color.LIGHT_GRAY, 1f);
         if (toque) {
-            escrever("Toque na dificuldade para trocar", 120, 150, 560, Align.left, Color.GRAY, 1f);
+            escrever("Toque na dificuldade ou no cenário para trocar", 120, 150, 560, Align.left, Color.GRAY, 1f);
             desenharBotao(AREA_COMECAR, "Começar");
         } else if (!noNome) {
             escrever(formulario.nomeDaConta() ? DICA_DIFICULDADE_CONTA : DICA_DIFICULDADE,

@@ -34,6 +34,7 @@ import missaomarte.gdx.visual.EfeitosPartida;
 import missaomarte.gdx.visual.MovimentoSuave;
 import missaomarte.gdx.visual.ReacaoTurno;
 import missaomarte.gdx.visual.RelogioAnimacao;
+import missaomarte.gdx.visual.VisualCenario;
 
 /**
  * Partida: converte tecla em {@code Acao} (via {@link MapeadorTeclas} e {@link ControlePartida})
@@ -196,6 +197,7 @@ public class TelaPartida extends TelaBase {
         movimento.avancar(delta);
         relogio.avancar(delta);
         efeitos.avancar(delta);
+        desenharFundo(VisualCenario.fundo(controle.sessao().getCenario()));
         desenharGrade();
         SpriteBatch batch = game.getBatch();
         batch.begin();
