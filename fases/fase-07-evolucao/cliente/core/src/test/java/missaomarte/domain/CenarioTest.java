@@ -83,6 +83,14 @@ class CenarioTest {
         assertEquals(new Posicao(0, 2), patrulheiro.posicao());
         assertEquals(Direcao.ESQUERDA, patrulheiro.direcao());
 
+        // Patrulheiro entre dois pilares (3,2): vira 90 graus e faz a ronda na coluna livre.
+        Patrulheiro cercado = new Patrulheiro(new Posicao(3, 2), Direcao.DIREITA);
+        cercado.agir(turno);
+        assertEquals(new Posicao(3, 1), cercado.posicao());
+        assertEquals(Direcao.CIMA, cercado.direcao());
+        cercado.agir(turno);
+        assertEquals(new Posicao(3, 0), cercado.posicao());
+
         // Caçador em (1,2) quer ir para a direita (pilar em 2,2): contorna descendo.
         Cacador cacador = new Cacador(new Posicao(1, 2));
         ContextoTurno nave = new ContextoTurno(mapa, new Posicao(5, 3), () -> Direcao.CIMA);
