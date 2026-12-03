@@ -47,6 +47,7 @@ class MissaoPirataTest {
         // Células livres em ordem de linha: (-1,-1) vai para o passageiro, (0,-1) para o pirata.
         assertEquals(new Posicao(-1, -1), roubado.get().posicao());
         assertEquals(new Posicao(0, -1), pirata.posicao());
+        assertEquals(1, pirata.teletransportes(), "a fuga conta como teletransporte");
     }
 
     @Test

@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import missaomarte.domain.ElementoMapa;
 import missaomarte.domain.Posicao;
+import missaomarte.domain.Teletransportavel;
 import missaomarte.domain.TipoElemento;
 
 class MovimentoSuaveTest {
@@ -118,18 +119,71 @@ class MovimentoSuaveTest {
         assertEquals(null, movimento.posicao(passageiro));
     }
 
+    /** Elemento que conta teletransportes, como o pirata. */
+    private static final class Fujao implements ElementoMapa, Teletransportavel {
+        private Posicao posicao;
+        private int saltos;
+
+        Fujao(int x, int y) {
+            this.posicao = new Posicao(x, y);
+        }
+
+        void fugirPara(int x, int y) {
+            this.posicao = new Posicao(x, y);
+            saltos++;
+        }
+
+        void andarPara(int x, int y) {
+            this.posicao = new Posicao(x, y);
+        }
+
+        @Override
+        public Posicao posicao() {
+            return posicao;
+        }
+
+        @Override
+        public TipoElemento tipo() {
+            return TipoElemento.PIRATA;
+        }
+
+        @Override
+        public int teletransportes() {
+            return saltos;
+        }
+    }
+
     @Test
-    @DisplayName("Salto de mais de uma casa (fuga do pirata) é teletransporte, não deslize")
-    void saltoTeletransporta() {
-        Movel pirata = new Movel(1, 0);
+    @DisplayName("Teletransporte (fuga do pirata) reaparece no destino, sem deslizar")
+    void teletransporteReaparece() {
+        Fujao pirata = new Fujao(1, 0);
         MovimentoSuave movimento = new MovimentoSuave();
         movimento.sincronizar(List.of(pirata));
 
-        pirata.irPara(-4, 3);
+        pirata.fugirPara(-4, 3);
         movimento.sincronizar(List.of(pirata));
 
         assertEquals(-4f, movimento.posicao(pirata).x(), DELTA);
         assertEquals(3f, movimento.posicao(pirata).y(), DELTA);
         assertTrue(movimento.todosChegaram());
+
+        pirata.andarPara(-3, 3);
+        movimento.sincronizar(List.of(pirata));
+        assertFalse(movimento.todosChegaram(), "depois da fuga, o passo comum volta a deslizar");
+    }
+
+    @Test
+    @DisplayName("Andar duas casas de uma vez (gelo) desliza, não teletransporta")
+    void deslizeNoGeloNaoTeletransporta() {
+        Movel nave = new Movel(0, 0);
+        MovimentoSuave movimento = new MovimentoSuave();
+        movimento.sincronizar(List.of(nave));
+
+        nave.irPara(2, 0);
+        movimento.sincronizar(List.of(nave));
+        movimento.avancar(0.1f);
+
+        assertEquals(1.2f, movimento.posicao(nave).x(), DELTA);
+        assertFalse(movimento.todosChegaram());
     }
 }
