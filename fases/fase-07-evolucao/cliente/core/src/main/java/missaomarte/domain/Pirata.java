@@ -5,7 +5,9 @@ package missaomarte.domain;
  * bordo, leva um passageiro de volta ao mapa e foge para outro ponto (ver
  * {@link Missao#sofrerRoubo}). Com a nave vazia, só passa.
  */
-public class Pirata extends Perigo {
+public class Pirata extends Perigo implements Teletransportavel {
+
+    private int teletransportes;
 
     public Pirata(Posicao posicao) {
         super(posicao);
@@ -29,5 +31,11 @@ public class Pirata extends Perigo {
     /** Some de onde está e reaparece na posição dada (fuga depois do roubo). */
     void fugirPara(Posicao destino) {
         posicao = destino;
+        teletransportes++;
+    }
+
+    @Override
+    public int teletransportes() {
+        return teletransportes;
     }
 }
