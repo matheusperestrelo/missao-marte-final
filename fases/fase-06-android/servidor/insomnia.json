@@ -3,7 +3,7 @@
     "__export_format": 4,
     "__export_source": "missao-marte-qa",
     "resources": [
-      { "_id": "wrk_mm", "_type": "workspace", "name": "Missão Marte — Fase 5 (QA)", "scope": "collection" },
+      { "_id": "wrk_mm", "_type": "workspace", "name": "Missão Marte — API", "scope": "collection" },
       { "_id": "env_base", "_type": "environment", "parentId": "wrk_mm", "name": "Base", "data": {} },
       { "_id": "env_local", "_type": "environment", "parentId": "env_base", "name": "Local",
         "data": {
@@ -55,8 +55,7 @@
         "name": "6 Corpo com usuarioId/nome de outro (201, fica no Matheus)", "method": "POST", "url": "{{ _.base }}/api/partidas",
         "headers": [{ "name": "Content-Type", "value": "application/json" }],
         "authentication": { "type": "bearer", "token": "{{ _.token }}" },
-        "body": { "mimeType": "application/json", "text": "{\"usuarioId\": 999, \"nome\": \"outro\", \"dificuldade\": \"FACIL\", \"resultado\": \"DERROTA\", \"pontuacao\": 5, \"duracaoSegundos\": 10, 
-  \"movimentos\": 2}" } },
+        "body": { "mimeType": "application/json", "text": "{\"usuarioId\": 999, \"nome\": \"outro\", \"dificuldade\": \"FACIL\", \"resultado\": \"DERROTA\", \"pontuacao\": 5, \"duracaoSegundos\": 10, \"movimentos\": 2}" } },
       { "_id": "req_vit_bia", "_type": "request", "parentId": "fld_part", "metaSortKey": 4,
         "name": "9 Vitória Bia 1500 (201, posicaoRanking 1)", "method": "POST", "url": "{{ _.base }}/api/partidas",
         "headers": [{ "name": "Content-Type", "value": "application/json" }],
