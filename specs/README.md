@@ -11,7 +11,6 @@
 
 | Ordem | Spec | Issue | Trilha | Depende de | Status | Resumo |
 |---|---|---|---|---|---|---|
-| 20 | ajuste-fechamento-entrega | #27, #28, #29 | A | — | na fila | Sprint 5: `bin/` no `.gitignore`, coleção do Insomnia versionada na Fase 6, lacunas do README/relatório/retrospectiva preenchidas (exceto Fase 7) e GitHub Project acertado (responsáveis, status, milestones, projects vazios com confirmação) |
 
 ## Backlog (planned/)
 
@@ -45,3 +44,4 @@ aberto. Cada briefing vira specs em `active/` quando a fase for planejada.
 | 17 | fase6-android-build | 2026-11-29 | Fase 6 copiada da Fase 5: troca de APIs da API 26, módulo `android` opcional por SDK com APK de debug, toque mínimo (botões na partida em `ExtendViewport`, Menu, Nova partida com caixa nativa, Ranking, Voltar), servidor no build (`-PservidorPadrao`, padrão `10.0.2.2`), servidor com `SERVER_ADDRESS`/`SERVER_PORT`, JAR fixo e encerramento gracioso; README e `docs/fase-06-tutorial.md` |
 | 18 | ajuste-docs-repositorio | 2026-11-29 | `docs/arquitetura.md` (evolução da Fase 0 à 6, 4 diagramas Mermaid, regras de dependência, 10 ADRs, pontos de extensão da Fase 7) e `README.md` da raiz completo (estrutura, comandos de todas as fases, variáveis, rotas, equipe) (só documentação) |
 | 19 | ajuste-relatorio-final | 2026-11-29 | `docs/relatorio-tecnico.md` (4 páginas em A4, testes com números reais — 452 na Fase 6 —, commits e PRs pelo `git log`, participação, Fase 7 adiada) e `docs/retrospectiva.md` (as quatro dificuldades do usuário + rascunho por evidência marcado como sugestão) (só documentação) |
+| 20 | ajuste-fechamento-entrega | 2026-12-01 | Sprint 5: `bin/` no `.gitignore`, coleção do Insomnia em `fases/fase-06-android/servidor/insomnia.json` (linkada nos READMEs), lacunas do README/relatório/retrospectiva preenchidas (exceto Fase 7), GitHub Project acertado (responsáveis, status, milestones Fase 0–6 fechadas; projects vazios mantidos) |

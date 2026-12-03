@@ -165,7 +165,7 @@ Detalhes em [fases/fase-07-evolucao/README.md](fases/fase-07-evolucao/README.md)
 
 ### Servidor (Fases 5 e 6)
 
-API REST em Spring Boot 4 (Java 17, H2 em arquivo). O README do servidor traz todos os detalhes ([Fase 5](fases/fase-05-servidor-ranking/servidor/README.md), [Fase 6](fases/fase-06-android/servidor/README.md)) e o `requests.http` da pasta tem exemplos prontos de cada chamada.
+API REST em Spring Boot 4 (Java 17, H2 em arquivo). O README do servidor traz todos os detalhes ([Fase 5](fases/fase-05-servidor-ranking/servidor/README.md), [Fase 6](fases/fase-06-android/servidor/README.md)) e o `requests.http` da pasta tem exemplos prontos de cada chamada (também há a coleção do Insomnia, [`insomnia.json`](fases/fase-06-android/servidor/insomnia.json)).
 
 | Método | Rota | Token | O que faz |
 |---|---|---|---|
@@ -203,7 +203,7 @@ export MISSAOMARTE_JWT_SEGREDO="$(head -c 48 /dev/urandom | base64)"
 
 | Integrante | github |
 |---|---|
-| Matheus Correia | <!-- preencher --> |
-| André Felipe | <!-- preencher --> |
-| João Gabriel Rocha | <!-- preencher --> |
+| Matheus Correia | [matheusperestrelo](https://github.com/matheusperestrelo) |
+| André Felipe | [Felipepss27](https://github.com/Felipepss27) |
+| João Gabriel Rocha | [JoaoRochaC](https://github.com/JoaoRochaC) |
 

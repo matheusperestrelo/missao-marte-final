@@ -1,17 +1,15 @@
 # Retrospectiva da equipe
 
-Escrita em 2026-11-29 e atualizada em 2026-12-01 com a Fase 7 (escudo que absorve a próxima colisão, PR #50). A seção 1 vem do alinhamento com o integrante que conduziu o projeto; as seções 2 e 3 são **rascunhos montados a partir do repositório** e precisam ser revisados pela equipe antes da entrega; a seção 4 só usa fatos do `git log` e das specs. Relatório técnico: [relatorio-tecnico.md](relatorio-tecnico.md).
+Escrita em 2026-11-29 e atualizada em 2026-12-01 com a Fase 7 (escudo que absorve a próxima colisão, PR #50). A seção 1 vem do alinhamento com o integrante que conduziu o projeto; as seções 2 e 3 foram montadas a partir do repositório e **revisadas pela equipe em 2026-12-01**; a seção 4 só usa fatos do `git log` e das specs. Relatório técnico: [relatorio-tecnico.md](relatorio-tecnico.md).
 
 ## 1. O que foi difícil
 
-1. **A Fase 6, por ter que rodar o Android** (SDK, APK, emulador).
-2. **Decidir as melhorias extras** (Fase 7).
-3. **Lidar com um banco local com JPA/Hibernate (H2), que nunca tinha sido usado** (servidor da Fase 5).
-4. **Continuar mantendo o critério de separação dos módulos nas últimas etapas**: libGDX, rede e Android sem contaminar `domain` e `application`.
+1. **A Fase 6, por ter que rodar o Android** (SDK, APK, emulador). O Matheus, que desenvolveu a Fase 6, não conseguiu subir o emulador na máquina dele e não tinha celular Android; os testes foram feitos em conjunto com o João, no emulador dele. Lá o jogo demorou a carregar e, nas primeiras tentativas, a partida não abriu, sem erro no log.
+2. **Decidir as melhorias extras** (Fase 7). Muitas ideias possíveis e pouco prazo; escolhemos o escudo por caber nos pontos de extensão da `GameSession`.
+3. **Lidar com um banco local com JPA/Hibernate (H2), que nunca tinha sido usado** (servidor da Fase 5). Primeiro contato com entidades, repositórios e banco em arquivo; a separação entre entidade e DTO exigiu atenção.
+4. **Continuar mantendo o critério de separação dos módulos nas últimas etapas**: libGDX, rede e Android sem contaminar `domain` e `application`. Cada fase nova (libGDX, rede, Android) puxava dependências para dentro do núcleo; o `grep` de imports no `check.sh` ajudou a barrar isso.
 
-<!-- preencher: detalhes de cada dificuldade, se a equipe quiser acrescentar -->
-
-## 2. O que funcionou _(sugestão — revisar)_
+## 2. O que funcionou
 
 - **Camadas desde a Fase 1.** Trocar a interface sem mexer nas regras: o `domain` do cliente da Fase 5 é idêntico ao da Fase 4, e o console, o libGDX e o Android usam a mesma `GameSession`. A Fase 2 só trocou o build, e o `comparar-hash.sh` confirmou 33 arquivos idênticos (tutorial da Fase 2, seção 10).
 - **Regras de camadas no `check.sh`.** Um `grep` de `import` impede libGDX e Android em `domain`, `application` e `infrastructure` em todas as fases, e o mesmo script confere que a Fase 0 não mudou.
@@ -19,12 +17,14 @@ Escrita em 2026-11-29 e atualizada em 2026-12-01 com a Fase 7 (escudo que absorv
 - **Contagem de testes.** 505 testes automáticos na Fase 7 (394 no cliente e 111 no servidor), todos passando em 2026-12-01; eram 452 na Fase 6 (origem e detalhe em [relatorio-tecnico.md](relatorio-tecnico.md), seção 4).
 - **Camadas na Fase 7.** O escudo entrou só em `domain` e `application` (`Escudo`, `Missao`, `Placar`, `GameSession`); a camada libGDX só ganhou o desenho e as mensagens, e as regras foram testadas sem janela.
 
-## 3. O que faríamos diferente _(sugestão — revisar)_
+## 3. O que faríamos diferente
 
 - **Instalar o Android SDK e decidir a melhoria na Sprint 1.** O próprio `ESCOPO-PROJETO.md` pedia o SDK antes da Sprint 4 e a decisão da melhoria no início dela; a Fase 7, prevista para a Sprint 4, não tinha começado no último dia dela (29/11) e só foi integrada em 01/12 (PR #50).
 - **Distribuir commits e PRs entre os integrantes.** Dos 150 commits sem merge, 143 são do Matheus, 6 de João Gabriel Rocha e 1 de "Andre Felipe" (identidade do commit, o André Felipe da tabela de participação); dos 17 PRs integrados, 16 foram mesclados pelo Matheus e 1 por "Felipepss27" (`git log`, 2026-11-29).
-- **Mover o Kanban todo dia.** <!-- preencher: confirmar se o quadro ficou desatualizado; o repositório não registra isso -->
+- **Mover o Kanban todo dia.** O quadro ficou atrás do trabalho real: as issues da Fase 6 continuaram em Backlog depois do merge e quase todas estavam sem responsável até 01/12, quando o quadro foi acertado.
 - **Puxar todo trabalho pela fila de specs.** O cliente da Fase 5 (PR #45) foi feito fora dela, e a Fase 2 e a Fase 3 entraram por PRs de integrantes e foram regularizadas depois (`docs: inicia regularização de fase2-gradle e fase2-testes-junit`, 2026-11-21; `docs: conclui specs da fase 3 (8 a 12) e atualiza fila e contratos`, 2026-11-26).
+- **Dar mais tempo e atenção à Fase 6**, a mais difícil por depender do Android.
+- **Supabase como melhoria incremental.** Depois da versão pedida (Spring Boot, JPA e H2), integrar o banco e a autenticação do Supabase, por praticidade.
 
 ## 4. Fatos do período
 
@@ -47,6 +47,6 @@ Ou seja, as fases 1 a 4 chegaram de 11 a 13 dias depois do fim da sprint previst
 
 ## 5. Comentários pessoais
 
-- Matheus Correia: <!-- preencher -->
-- André Felipe: <!-- preencher -->
-- João Gabriel Rocha: <!-- preencher -->
+- Matheus Correia: A parte do projeto em que mais aprendi foi coordenar o desenvolvimento geral, dividindo-o em fases e criando especificações de acordo com os requisitos. Também aprendi a usar ferramentas do ecossistema Java que eu não conhecia, como o Gradle e o H2.
+- André Felipe: Aprendi a modelar melhor as telas de um jogo, a dividir melhor as responsabilidades de um projeto e a subir e testar uma aplicação Java com servidor Spring Boot.
+- João Gabriel Rocha: Aprendi a gerenciar melhor um projeto de forma colaborativa, dependendo de outros integrantes para terminar o meu trabalho, e a discutir requisitos de um projeto. Também aprendi como funcionam os testes de uma função em Java, que antes eu só tinha visto na teoria.

@@ -125,8 +125,8 @@ Na versão final (Fase 7, com o escudo, os inimigos novos e os cenários) são *
 
 **O que é automático.** Regras de `domain` e `application`, controles e lógica de apresentação sem libGDX, JSON e adaptador do cliente com servidor falso, o servidor inteiro (MockMvc com H2 em memória: cadastro, login, token expirado, partidas, ranking) e os assets gerados (os testes do `tools` falham se o commitado diferir do gerado; na Fase 7, a comparação das imagens aceita até 32 por canal em cada pixel, porque o antialiasing do Java2D muda um pouco entre máquinas). Os testes dos critérios das specs levam o ID no nome; os do cliente da Fase 5, feito fora da fila de specs, usam `@DisplayName` descritivo.
 
-**O que é manual.** Nada que dependa de janela, OpenGL, áudio ou aparelho tem teste automático: desenho das telas, animações, sons e música (README e tutorial da Fase 4), e o comportamento no Android (botões, caixa de texto, Voltar, legibilidade). Evidências registradas: o roteiro manual da Fase 1 (tutorial, seção 9, com a coluna "Resultado" em branco); o ponta a ponta da Fase 5 com o servidor rodando (cadastro 201, login, envio com `posicaoRanking: 1`, ranking 200; tutorial da Fase 5, seção 5); e o `./gradlew :android:assembleDebug` da Fase 6 (`BUILD SUCCESSFUL`, APK de 2,4 MB com as 4 ABIs, tutorial da Fase 6, seção 4).
-<!-- preencher: resultado do QA manual no celular (Fase 6) e do roteiro manual da Fase 1, se foram executados; este relatório não os afirma porque não há resultado registrado no repositório -->
+**O que é manual.** Nada que dependa de janela, OpenGL, áudio ou aparelho tem teste automático: desenho das telas, animações, sons e música (README e tutorial da Fase 4), e o comportamento no Android (botões, caixa de texto, Voltar, legibilidade). Evidências registradas: o roteiro manual da Fase 0, executado (ver abaixo); o ponta a ponta da Fase 5 com o servidor rodando (cadastro 201, login, envio com `posicaoRanking: 1`, ranking 200; tutorial da Fase 5, seção 5); e o `./gradlew :android:assembleDebug` da Fase 6 (`BUILD SUCCESSFUL`, APK de 2,4 MB com as 4 ABIs, tutorial da Fase 6, seção 4).
+O roteiro manual da **Fase 0** foi executado por Matheus Correia com JDK 17: 10 casos, todos OK, registrados em [`docs/analise-inicial.md`](analise-inicial.md), seção 6. O roteiro manual da **Fase 1** (tutorial, seção 9) não foi executado à mão, porque o comportamento é coberto pelos testes automáticos da Fase 2. No Android, os testes foram feitos somente no emulador, sem celular físico; o jogo demorou a carregar e, nas primeiras tentativas, a partida não abriu, sem nenhum erro no log; depois carregou e a partida funcionou normalmente.
 
 ## 5. Dificuldades, limitações e melhorias futuras
 
@@ -143,7 +143,7 @@ Na versão final (Fase 7, com o escudo, os inimigos novos e os cenários) são *
 
 **Cortes por prazo** (alinhamento de 2026-11-29): na Fase 4, efeitos, repetição de tecla e tecla `M`; na Fase 5, "Meu histórico"; na Fase 6, toque completo e tela de configuração do servidor.
 
-**Melhorias futuras.** Vêm das próprias limitações: validar a partida no servidor (rodar a sessão lá ou reproduzir os movimentos); limitar tentativas de login e publicar com HTTPS; tela "Meu histórico"; toque completo e configuração do servidor no aparelho; fonte TTF; APK de release; guardas de estado na `GameSession`. <!-- preencher: prioridades da equipe, se quiserem destacar algumas -->
+**Melhorias futuras.** Vêm das próprias limitações. Prioridades, nesta ordem: 1) validar a partida no servidor (rodar a sessão lá ou reproduzir os movimentos), para que a pontuação seja legítima; 2) HTTPS e limite de tentativas de login; 3) toque completo e configuração do servidor no aparelho. Outras: tela "Meu histórico", fonte TTF, APK de release e guardas de estado na `GameSession`.
 
 ## 6. Fase 7: evolução livre
 
@@ -176,6 +176,6 @@ Fontes: a tabela confirmada pelo usuário e o `git log` (150 commits sem contar 
 
 | Integrante | Participação | Outras contribuições |
 |---|---|---|
-| Matheus Correia | Fase 0 (análise e arquitetura, #2, #3); Fase 1 (domain, application, console e infra, #4 a #6, contratos e tutorial); Fase 4 (specs 15 e 16); servidor da Fase 5 (specs 13 e 14); Fase 6 (spec 17); planejamento por specs e integração dos PRs | <!-- preencher --> |
-| André Felipe (commits também como "Felipepss27") | Fase 3 (libGDX, telas, ranking Top 10, tutorial; #14, #15, #16, #35, PR #38); Fase 7 (escudo, tutorial e CI da fase; PR #50) | <!-- preencher --> |
-| João Gabriel Rocha | Fase 2 (Gradle, JUnit 5, tutorial; #8, #9, #10); cliente da Fase 5 (porta `ServidorDoJogo`, HTTP e JSON, tela de conta, envio e ranking global, tutorial; #21 a #23, PR #45) | <!-- preencher --> |
+| Matheus Correia | Fase 0 (análise e arquitetura, #2, #3); Fase 1 (domain, application, console e infra, #4 a #6, contratos e tutorial); Fase 4 (specs 15 e 16); servidor da Fase 5 (specs 13 e 14); Fase 6 (spec 17); planejamento por specs e integração dos PRs | Configuração do repositório, do GitHub Project e das milestones (#1); revisão e merge dos PRs; README final, relatório e retrospectiva (Sprint 5). |
+| André Felipe (commits também como "Felipepss27") | Fase 3 (libGDX, telas, ranking Top 10, tutorial; #14, #15, #16, #35, PR #38); Fase 7 (escudo, tutorial e CI da fase; #26, PR #50) | — |
+| João Gabriel Rocha | Fase 2 (Gradle, JUnit 5, tutorial; #8, #9, #10); cliente da Fase 5 (porta `ServidorDoJogo`, HTTP e JSON, tela de conta, envio e ranking global, tutorial; #21 a #23, PR #45) | Testes manuais do APK no emulador Android (Fase 6) |
